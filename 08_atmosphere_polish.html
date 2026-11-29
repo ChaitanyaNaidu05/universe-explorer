@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 08 Atmosphere, Audio & Polish (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-bottom {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10;
+      padding: 10px 16px; border-radius: 10px; display: flex; gap: 10px; align-items: center;
+      background: rgba(6, 13, 24, 0.82); backdrop-filter: blur(12px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+    }
+    .hud-btn {
+      background: rgba(77, 232, 224, 0.08); border: 1px solid rgba(77, 232, 224, 0.22);
+      color: #e6f2f5; font-family: monospace; font-size: 11.5px; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+    }
+    .hud-btn.active { background: rgba(77, 232, 224, 0.24); border-color: #4de8e0; color: #4de8e0; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <div id="preview-bottom"></div>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-atmosphere-polish">
+    export function installAtmospherePolish(ctx) {
+      const { THREE, scene, camera, renderer, registry, events, ui } = ctx;
+      const bottomPanel = ui && ui.roots && ui.roots.bottomPanel;
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const disposables = [];
+      const track = (x) => { if (x) disposables.push(x); return x; };
+
+      // 1. Subtle Star Lens Flare Sprites (Procedural Canvas Texture)
+      function createFlareTexture() {
+        const c = document.createElement('canvas');
+        c.width = 256;
+        c.height = 256;
+        const g = c.getContext('2d');
+        const cx = 128, cy = 128;
+
+        const rad = g.createRadialGradient(cx, cy, 2, cx, cy, 120);
+        rad.addColorStop(0, 'rgba(255, 250, 230, 0.9)');
+        rad.addColorStop(0.18, 'rgba(255, 215, 140, 0.35)');
+        rad.addColorStop(0.5, 'rgba(77, 232, 224, 0.1)');
+        rad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        g.fillStyle = rad;
+        g.fillRect(0, 0, 256, 256);
+
+        // Anamorphic horizontal diffraction streak
+        const streak = g.createLinearGradient(0, cy, 256, cy);
+        streak.addColorStop(0, 'rgba(77, 232, 224, 0)');
+        streak.addColorStop(0.35, 'rgba(180, 240, 255, 0.22)');
+        streak.addColorStop(0.5, 'rgba(255, 255, 255, 0.65)');
+        streak.addColorStop(0.65, 'rgba(180, 240, 255, 0.22)');
+        streak.addColorStop(1, 'rgba(77, 232, 224, 0)');
+        g.fillStyle = streak;
+        g.fillRect(0, cy - 2, 256, 4);
+
+        const tex = new THREE.CanvasTexture(c);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return track(tex);
+      }
+
+      const flareTex = createFlareTexture();
+      const flareSprites = [];
+      const starPositions = [
+        { pos: [0, 0, 0], color: 0xffe4a8, baseScale: 38 },
+        { pos: [950, -140, 1200], color: 0xff7055, baseScale: 24 },
+        { pos: [-1050, 180, -350], color: 0x7dd3fc, baseScale: 28 }
+      ];
+
+      for (const s of starPositions) {
+        const mat = track(new THREE.SpriteMaterial({
+          map: flareTex,
+          color: s.color,
+          transparent: true,
+          opacity: 0.45,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          depthTest: true
+        }));
+        const sprite = new THREE.Sprite(mat);
+        sprite.position.set(s.pos[0], s.pos[1], s.pos[2]);
+        sprite.scale.set(s.baseScale, s.baseScale, 1);
+        scene.add(sprite);
+        flareSprites.push({ sprite, baseScale: s.baseScale });
+      }
+
+      // 2. Selection Focus Reticle (3D Ring around selected object)
+      const reticleGeo = track(new THREE.RingGeometry(1.36, 1.385, 64));
+      const reticleMat = track(new THREE.MeshBasicMaterial({
+        color: 0x4de8e0,
+        transparent: true,
+        opacity: 0.42,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      const reticleMesh = new THREE.Mesh(reticleGeo, reticleMat);
+      reticleMesh.visible = false;
+      scene.add(reticleMesh);
+
+      let selectedTarget = null;
+      const offSel = events.on('object:selected', (entry) => {
+        selectedTarget = entry || null;
+        if (audioEnabled) playChime(520, 0.14);
+      });
+
+      // 3. Procedural Web Audio (Muted by default)
+      let audioCtx = null;
+      let masterGain = null;
+      let droneOsc1 = null;
+      let droneOsc2 = null;
+      let lfoOsc = null;
+      let audioEnabled = false;
+
+      function initAudio() {
+        if (audioCtx) return;
+        const AudioContextCls = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextCls) return;
+        audioCtx = new AudioContextCls();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0;
+        masterGain.connect(audioCtx.destination);
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 180;
+        filter.connect(masterGain);
+
+        droneOsc1 = audioCtx.createOscillator();
+        droneOsc1.type = 'sine';
+        droneOsc1.frequency.value = 55; // A1 deep hum
+
+        droneOsc2 = audioCtx.createOscillator();
+        droneOsc2.type = 'triangle';
+        droneOsc2.frequency.value = 82.41; // E2 fifth
+
+        const g1 = audioCtx.createGain();
+        g1.gain.value = 0.28;
+        const g2 = audioCtx.createGain();
+        g2.gain.value = 0.12;
+
+        lfoOsc = audioCtx.createOscillator();
+        lfoOsc.type = 'sine';
+        lfoOsc.frequency.value = 0.12;
+        const lfoGain = audioCtx.createGain();
+        lfoGain.gain.value = 70;
+        lfoOsc.connect(lfoGain);
+        lfoGain.connect(filter.frequency);
+
+        droneOsc1.connect(g1);
+        droneOsc2.connect(g2);
+        g1.connect(filter);
+        g2.connect(filter);
+
+        droneOsc1.start();
+        droneOsc2.start();
+        lfoOsc.start();
+      }
+
+      function setAudioEnabled(enabled) {
+        audioEnabled = Boolean(enabled);
+        if (audioEnabled) {
+          initAudio();
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+          if (masterGain && audioCtx) {
+            masterGain.gain.setTargetAtTime(0.32, audioCtx.currentTime, 0.35);
+          }
+          playChime(440, 0.12);
+        } else if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.2);
+        }
+        updatePolishUI();
+      }
+
+      function playChime(freq = 520, duration = 0.18) {
+        if (!audioEnabled || !audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.25, audioCtx.currentTime + duration);
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration + 0.02);
+      }
+
+      const offWarp = events.on('navigation:warpStart', () => {
+        if (audioEnabled) playChime(220, 0.45);
+      });
+
+      // 4. Performance Quality Presets
+      let qualityMode = 'balanced'; // 'high' | 'balanced' | 'performance'
+      function setQuality(mode) {
+        qualityMode = mode;
+        const dpr = window.devicePixelRatio || 1;
+        if (mode === 'high') {
+          renderer.setPixelRatio(Math.min(dpr, 2));
+        } else if (mode === 'balanced') {
+          renderer.setPixelRatio(Math.min(dpr, 1.5));
+        } else {
+          renderer.setPixelRatio(1);
+        }
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        if (ui && ui.notify) ui.notify(`Quality preset: ${mode.toUpperCase()}`);
+        updatePolishUI();
+      }
+
+      // Add Audio & Quality controls to bottom HUD
+      let audioBtn = null;
+      let qualityBtn = null;
+
+      if (bottomPanel) {
+        const div = document.createElement('div');
+        div.className = 'hud-divider';
+        bottomPanel.appendChild(div);
+
+        audioBtn = document.createElement('button');
+        audioBtn.className = 'hud-btn';
+        audioBtn.id = 'btn-audio-toggle';
+        audioBtn.textContent = 'AUDIO: OFF';
+        audioBtn.addEventListener('click', () => setAudioEnabled(!audioEnabled));
+        bottomPanel.appendChild(audioBtn);
+
+        qualityBtn = document.createElement('button');
+        qualityBtn.className = 'hud-btn';
+        qualityBtn.id = 'btn-quality-toggle';
+        qualityBtn.textContent = 'QUAL: BALANCED';
+        qualityBtn.addEventListener('click', () => {
+          const order = ['high', 'balanced', 'performance'];
+          const next = order[(order.indexOf(qualityMode) + 1) % order.length];
+          setQuality(next);
+        });
+        bottomPanel.appendChild(qualityBtn);
+      }
+
+      function updatePolishUI() {
+        if (audioBtn) {
+          audioBtn.textContent = audioEnabled ? 'AUDIO: ON' : 'AUDIO: OFF';
+          audioBtn.classList.toggle('active', audioEnabled);
+        }
+        if (qualityBtn) {
+          qualityBtn.textContent = `QUAL: ${qualityMode.toUpperCase()}`;
+        }
+      }
+
+      const targetWorldPos = new THREE.Vector3();
+      let pulseTime = 0;
+
+      return {
+        update(frame) {
+          pulseTime += frame.dt;
+
+          // Update Star Lens Flares based on camera distance
+          for (const f of flareSprites) {
+            const d = camera.position.distanceTo(f.sprite.position);
+            const scale = f.baseScale * THREE.MathUtils.clamp(d / 140, 0.65, 2.8);
+            f.sprite.scale.set(scale, scale * 0.6, 1);
+            f.sprite.material.opacity = qualityMode === 'performance' ? 0.25 : 0.45;
+          }
+
+          // Update Selection Reticle
+          if (selectedTarget && selectedTarget.object) {
+            selectedTarget.object.getWorldPosition(targetWorldPos);
+            reticleMesh.visible = true;
+            reticleMesh.position.copy(targetWorldPos);
+            reticleMesh.lookAt(camera.position);
+            const baseR = Math.max(2.2, (selectedTarget.viewDistance || 14) * 0.22);
+            const pulse = reducedMotion ? 1.0 : (1.0 + Math.sin(pulseTime * 2.8) * 0.05);
+            reticleMesh.scale.setScalar(baseR * pulse);
+          } else {
+            reticleMesh.visible = false;
+          }
+        },
+        dispose() {
+          offSel();
+          offWarp();
+          scene.remove(reticleMesh);
+          for (const f of flareSprites) {
+            scene.remove(f.sprite);
+          }
+          if (audioCtx) {
+            try { audioCtx.close(); } catch (_) {}
+          }
+          for (const item of disposables) {
+            if (item && typeof item.dispose === 'function') item.dispose();
+          }
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('atmosphere-polish', installAtmospherePolish);
+    } else {
+      window.__ABYSSAL_PREVIEW_POLISH__ = installAtmospherePolish;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_POLISH__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 12, 65);
+      camera.lookAt(0, 0, 0);
+
+      const star = new THREE.Mesh(new THREE.SphereGeometry(5, 24, 18), new THREE.MeshBasicMaterial({ color: 0xffe4a8 }));
+      scene.add(star);
+
+      const listeners = new Map();
+      const events = {
+        on(n, cb) { if (!listeners.has(n)) listeners.set(n, new Set()); listeners.get(n).add(cb); return () => {}; },
+        emit(n, d) { (listeners.get(n) || []).forEach((cb) => cb(d)); }
+      };
+
+      const mod = window.__ABYSSAL_PREVIEW_POLISH__({
+        THREE, scene, camera, renderer, registry: null, events,
+        ui: { notify: console.log, roots: { bottomPanel: document.getElementById('preview-bottom') } }
+      });
+
+      events.emit('object:selected', { id: 'asterion', object: star, viewDistance: 22 });
+
+      let last = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        mod.update({ dt, simDays: now * 0.001, deltaDays: dt, speed: 1, paused: false });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

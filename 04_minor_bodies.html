@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 04 Asteroids, Comets & Minor Bodies (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      padding: 12px 16px; border-radius: 10px;
+      background: rgba(6, 13, 24, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+      pointer-events: none;
+    }
+    #preview-hud h1 { font-size: 13px; letter-spacing: 0.22em; color: #4de8e0; margin-bottom: 4px; }
+    #preview-hud p { font-size: 12px; color: rgba(206, 228, 235, 0.72); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <div id="preview-hud">
+    <h1>04 · MINOR CELESTIAL BODIES PREVIEW</h1>
+    <p>The Shatterbelt (1,200 instanced asteroids) · June's Errand · The Unpaid Moon</p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-minor-bodies">
+    export function installMinorBodies(ctx) {
+      const { THREE, scene, registry } = ctx;
+      const rootGroup = new THREE.Group();
+      rootGroup.name = 'minor-bodies-root';
+      scene.add(rootGroup);
+
+      const disposables = [];
+      const track = (x) => { if (x) disposables.push(x); return x; };
+
+      // Deterministic PRNG
+      let seed = 7391;
+      const rand = () => {
+        seed = (seed * 1664525 + 1013904223) >>> 0;
+        return seed / 4294967296;
+      };
+
+      // Build irregular asteroid geometry
+      function createRockGeometry(radius, detail, deformSeed) {
+        const geo = new THREE.IcosahedronGeometry(radius, detail);
+        const pos = geo.attributes.position;
+        const v = new THREE.Vector3();
+        for (let i = 0; i < pos.count; i++) {
+          v.fromBufferAttribute(pos, i);
+          const n = Math.sin(v.x * 2.7 + deformSeed) * Math.cos(v.y * 3.1 - deformSeed) * 0.24
+                  + Math.sin(v.z * 4.3 + deformSeed * 1.7) * 0.14;
+          v.multiplyScalar(1 + n);
+          pos.setXYZ(i, v.x, v.y, v.z);
+        }
+        geo.computeVertexNormals();
+        return track(geo);
+      }
+
+      // ===============================================================
+      // 1. THE SHATTERBELT (1,200 InstancedMesh Asteroids)
+      // ===============================================================
+      const beltCount = 1200;
+      const rockGeo = createRockGeometry(0.42, 1, 1.8);
+      const rockMat = track(new THREE.MeshStandardMaterial({
+        color: 0xffffff,
+        roughness: 0.88,
+        metalness: 0.14,
+        flatShading: true
+      }));
+
+      const beltMesh = new THREE.InstancedMesh(rockGeo, rockMat, beltCount);
+      beltMesh.name = 'shatterbelt-asteroids';
+      rootGroup.add(beltMesh);
+
+      const beltData = [];
+      const colorPalette = [
+        new THREE.Color(0x6e6862),
+        new THREE.Color(0x8c7b6b),
+        new THREE.Color(0x4b5866),
+        new THREE.Color(0x9a8978),
+        new THREE.Color(0x52646b)
+      ];
+
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < beltCount; i++) {
+        const r = 64 + rand() * 19; // Between Myr (55) and Niveus (90)
+        const angle0 = rand() * Math.PI * 2;
+        const period = 195 + (r - 64) * 4.8 + (rand() - 0.5) * 12;
+        const yOffset = (rand() - 0.5) * 4.6;
+        const inc = (rand() - 0.5) * 0.08;
+        const scale = 0.28 + Math.pow(rand(), 2.2) * 1.85;
+
+        beltData.push({
+          r, angle0, period, yOffset, inc,
+          sx: scale * (0.7 + rand() * 0.6),
+          sy: scale * (0.6 + rand() * 0.5),
+          sz: scale * (0.7 + rand() * 0.6),
+          rx: rand() * Math.PI,
+          ry: rand() * Math.PI,
+          spinX: (rand() - 0.5) * 0.6,
+          spinY: (rand() - 0.5) * 0.8
+        });
+
+        beltMesh.setColorAt(i, colorPalette[Math.floor(rand() * colorPalette.length)]);
+      }
+      if (beltMesh.instanceColor) beltMesh.instanceColor.needsUpdate = true;
+
+      // Register Shatterbelt anchor at representative belt point
+      const shatterbeltAnchor = new THREE.Object3D();
+      shatterbeltAnchor.position.set(72, 0, 0);
+      rootGroup.add(shatterbeltAnchor);
+
+      if (registry) {
+        registry.register({
+          id: 'the-shatterbelt',
+          name: 'The Shatterbelt',
+          type: 'Asteroid Belt',
+          category: 'Asteroids',
+          system: 'Nacre System',
+          credibility: 'Observed',
+          object: shatterbeltAnchor,
+          viewDistance: 28,
+          description: 'A dense ring of fractured silicate and iron-rich planetesimals orbiting between Myr and Niveus.',
+          facts: ['Orbital band: 64 to 83 units', 'Approximately 1,200 charted major bodies', 'Likely remnants of an unformed sixth inner planet'],
+          tags: ['asteroid', 'belt', 'shatterbelt', 'nacre']
+        });
+      }
+
+      // ===============================================================
+      // 2. TROJAN ASTEROIDS (L4 & L5 of Orison at r=135)
+      // ===============================================================
+      const trojanCount = 120;
+      const trojanMesh = new THREE.InstancedMesh(rockGeo, rockMat, trojanCount);
+      rootGroup.add(trojanMesh);
+      const trojanData = [];
+      for (let i = 0; i < trojanCount; i++) {
+        const lSign = i % 2 === 0 ? 1 : -1;
+        const baseOffset = lSign * (Math.PI / 3); // +-60 deg
+        trojanData.push({
+          r: 130 + (rand() - 0.5) * 14,
+          angleOffset: baseOffset + (rand() - 0.5) * 0.35,
+          y: (rand() - 0.5) * 6,
+          scale: 0.4 + rand() * 1.1,
+          spin: (rand() - 0.5) * 0.5
+        });
+        trojanMesh.setColorAt(i, colorPalette[Math.floor(rand() * colorPalette.length)]);
+      }
+      if (trojanMesh.instanceColor) trojanMesh.instanceColor.needsUpdate = true;
+
+      // ===============================================================
+      // 3. COMET: JUNE'S ERRAND (Nucleus, Coma, Ion Tail, Dust Tail)
+      // ===============================================================
+      const cometGroup = new THREE.Group();
+      cometGroup.name = 'junes-errand';
+      rootGroup.add(cometGroup);
+
+      const nucleusGeo = createRockGeometry(0.95, 2, 5.2);
+      const nucleusMat = track(new THREE.MeshStandardMaterial({
+        color: 0x7b98a8,
+        roughness: 0.82,
+        emissive: 0x164458,
+        emissiveIntensity: 0.4
+      }));
+      const nucleusMesh = new THREE.Mesh(nucleusGeo, nucleusMat);
+      cometGroup.add(nucleusMesh);
+
+      const comaGeo = track(new THREE.SphereGeometry(2.4, 24, 18));
+      const comaMat = track(new THREE.MeshBasicMaterial({
+        color: 0x7ae8ff,
+        transparent: true,
+        opacity: 0.34,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      cometGroup.add(new THREE.Mesh(comaGeo, comaMat));
+
+      // Ion tail (blue-white cone pointing anti-solar)
+      const ionGeo = track(new THREE.ConeGeometry(2.6, 36, 20, 1, true));
+      ionGeo.translate(0, 18, 0);
+      ionGeo.rotateX(Math.PI * 0.5);
+      const ionMat = track(new THREE.MeshBasicMaterial({
+        color: 0x5eead4,
+        transparent: true,
+        opacity: 0.24,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      const ionTail = new THREE.Mesh(ionGeo, ionMat);
+      cometGroup.add(ionTail);
+
+      // Dust tail (warm gold, slightly offset angle)
+      const dustTailGeo = track(new THREE.ConeGeometry(3.4, 26, 20, 1, true));
+      dustTailGeo.translate(0, 13, 0);
+      dustTailGeo.rotateX(Math.PI * 0.5);
+      const dustTailMat = track(new THREE.MeshBasicMaterial({
+        color: 0xe8b95a,
+        transparent: true,
+        opacity: 0.16,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      const dustTail = new THREE.Mesh(dustTailGeo, dustTailMat);
+      cometGroup.add(dustTail);
+
+      // Comet elliptical orbit path
+      const cometOrbit = { a: 84, e: 0.64, i: 0.28, period: 260, m0: 0.4 };
+      const cometPts = [];
+      for (let s = 0; s < 128; s++) {
+        const E = (s / 128) * Math.PI * 2;
+        const x = cometOrbit.a * (Math.cos(E) - cometOrbit.e);
+        const z0 = cometOrbit.a * Math.sqrt(1 - cometOrbit.e * cometOrbit.e) * Math.sin(E);
+        cometPts.push(new THREE.Vector3(x, z0 * Math.sin(cometOrbit.i), z0 * Math.cos(cometOrbit.i)));
+      }
+      const cometLineGeo = track(new THREE.BufferGeometry().setFromPoints(cometPts));
+      const cometLineMat = track(new THREE.LineBasicMaterial({ color: 0x5eead4, transparent: true, opacity: 0.18 }));
+      rootGroup.add(new THREE.LineLoop(cometLineGeo, cometLineMat));
+
+      if (registry) {
+        registry.register({
+          id: 'junes-errand',
+          name: "June's Errand",
+          type: 'Long-Period Comet',
+          category: 'Comets',
+          system: 'Nacre System',
+          credibility: 'Observed',
+          object: cometGroup,
+          viewDistance: 22,
+          description: 'Expected to return shortly. Last seen several thousand simulated days ago.',
+          facts: ['Eccentricity: 0.64', 'Dual ion (cyan) and dust (amber) tails', 'Tails orient away from Asterion'],
+          tags: ['comet', 'ice', 'tail', 'nacre']
+        });
+      }
+
+      // ===============================================================
+      // 4. DWARF PLANET: VELLUM & THE UNPAID MOON & DEBRIS
+      // ===============================================================
+      const vellumGroup = new THREE.Group();
+      const vellumGeo = track(new THREE.SphereGeometry(1.1, 28, 20));
+      const vellumMat = track(new THREE.MeshStandardMaterial({ color: 0x9ab0c2, roughness: 0.72 }));
+      vellumGroup.add(new THREE.Mesh(vellumGeo, vellumMat));
+      rootGroup.add(vellumGroup);
+
+      if (registry) {
+        registry.register({
+          id: 'vellum',
+          name: 'Vellum',
+          type: 'Dwarf Planet',
+          category: 'Other discoveries',
+          system: 'Nacre System',
+          credibility: 'Observed',
+          object: vellumGroup,
+          viewDistance: 10,
+          description: 'A quiet, pale dwarf planet drifting beyond Orison’s outer ring.',
+          facts: ['Orbital radius: 162 units', 'Inclined 14° to the ecliptic'],
+          tags: ['dwarf planet', 'vellum', 'nacre']
+        });
+      }
+
+      // THE UNPAID MOON (humorous discovery)
+      const unpaidGroup = new THREE.Group();
+      const unpaidGeo = createRockGeometry(0.68, 2, 9.4);
+      const unpaidMat = track(new THREE.MeshStandardMaterial({
+        color: 0x7c8a96,
+        roughness: 0.9,
+        emissive: 0x2a1f3d,
+        emissiveIntensity: 0.3
+      }));
+      unpaidGroup.add(new THREE.Mesh(unpaidGeo, unpaidMat));
+      rootGroup.add(unpaidGroup);
+
+      if (registry) {
+        registry.register({
+          id: 'the-unpaid-moon',
+          name: 'The Unpaid Moon',
+          type: 'Unclaimed Moonlet',
+          category: 'Moons',
+          system: 'Nacre System',
+          credibility: 'Observed',
+          object: unpaidGroup,
+          viewDistance: 9,
+          description: 'Its gravitational obligations remain unresolved.',
+          facts: ['Orbits inside The Shatterbelt without a declared parent planet', 'Mildly eccentric trajectory'],
+          tags: ['moon', 'asteroid', 'easter-egg', 'nacre']
+        });
+      }
+
+      // Artificial Debris: Surveyor Buoy 7
+      const buoyGroup = new THREE.Group();
+      const buoyCore = new THREE.Mesh(
+        track(new THREE.OctahedronGeometry(0.45, 0)),
+        track(new THREE.MeshStandardMaterial({ color: 0x4de8e0, metalness: 0.85, roughness: 0.25, emissive: 0x1fa8b8, emissiveIntensity: 0.6 }))
+      );
+      const buoyRing = new THREE.Mesh(
+        track(new THREE.TorusGeometry(0.8, 0.05, 8, 24)),
+        track(new THREE.MeshStandardMaterial({ color: 0xe8b95a, metalness: 0.8, roughness: 0.3 }))
+      );
+      buoyGroup.add(buoyCore, buoyRing);
+      buoyGroup.position.set(-44, 6, 32);
+      rootGroup.add(buoyGroup);
+
+      if (registry) {
+        registry.register({
+          id: 'surveyor-buoy-7',
+          name: 'Surveyor Buoy 7',
+          type: 'Artificial Debris',
+          category: 'Other discoveries',
+          system: 'Nacre System',
+          credibility: 'Observed',
+          object: buoyGroup,
+          viewDistance: 8,
+          description: 'An old observatory relay buoy drifting lazily outside Cindervale’s orbit.',
+          facts: ['Status: Low-power beacon active', 'Position: (-44, 6, 32)'],
+          tags: ['debris', 'artificial', 'buoy', 'nacre']
+        });
+      }
+
+      // Interplanetary dust cloud in Nacre System
+      const ipDustCount = 900;
+      const ipPos = new Float32Array(ipDustCount * 3);
+      for (let i = 0; i < ipDustCount; i++) {
+        const r = 15 + rand() * 165;
+        const a = rand() * Math.PI * 2;
+        ipPos[i * 3] = Math.cos(a) * r;
+        ipPos[i * 3 + 1] = (rand() - 0.5) * 14;
+        ipPos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      const ipGeo = track(new THREE.BufferGeometry());
+      ipGeo.setAttribute('position', new THREE.BufferAttribute(ipPos, 3));
+      const ipMat = track(new THREE.PointsMaterial({
+        color: 0x99dce8,
+        size: 0.45,
+        transparent: true,
+        opacity: 0.28,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      rootGroup.add(new THREE.Points(ipGeo, ipMat));
+
+      const antiSolar = new THREE.Vector3();
+      const dustDir = new THREE.Vector3();
+
+      return {
+        update(frame) {
+          const days = frame.simDays;
+
+          // 1. Update Shatterbelt
+          for (let i = 0; i < beltCount; i++) {
+            const d = beltData[i];
+            const ang = d.angle0 + (days / d.period) * Math.PI * 2;
+            dummy.position.set(
+              Math.cos(ang) * d.r,
+              d.yOffset + Math.sin(ang) * d.r * d.inc,
+              Math.sin(ang) * d.r
+            );
+            dummy.rotation.set(d.rx + days * d.spinX, d.ry + days * d.spinY, 0);
+            dummy.scale.set(d.sx, d.sy, d.sz);
+            dummy.updateMatrix();
+            beltMesh.setMatrixAt(i, dummy.matrix);
+          }
+          beltMesh.instanceMatrix.needsUpdate = true;
+
+          // 2. Update Trojans (synced roughly to Orison period 540, m0=5.1)
+          const orisonAngle = 5.1 + (days / 540) * Math.PI * 2;
+          for (let i = 0; i < trojanCount; i++) {
+            const t = trojanData[i];
+            const a = orisonAngle + t.angleOffset;
+            dummy.position.set(Math.cos(a) * t.r, t.y, Math.sin(a) * t.r);
+            dummy.rotation.set(days * t.spin, days * t.spin * 0.7, 0);
+            dummy.scale.setScalar(t.scale);
+            dummy.updateMatrix();
+            trojanMesh.setMatrixAt(i, dummy.matrix);
+          }
+          trojanMesh.instanceMatrix.needsUpdate = true;
+
+          // 3. Update June's Errand
+          const M = cometOrbit.m0 + (days / cometOrbit.period) * Math.PI * 2;
+          let E = M;
+          for (let k = 0; k < 5; k++) E -= (E - cometOrbit.e * Math.sin(E) - M) / (1 - cometOrbit.e * Math.cos(E));
+          const cx = cometOrbit.a * (Math.cos(E) - cometOrbit.e);
+          const cz0 = cometOrbit.a * Math.sqrt(1 - cometOrbit.e * cometOrbit.e) * Math.sin(E);
+          cometGroup.position.set(cx, cz0 * Math.sin(cometOrbit.i), cz0 * Math.cos(cometOrbit.i));
+          if (!frame.paused) nucleusMesh.rotation.y += frame.deltaDays * 0.4;
+
+          // Point tails away from Asterion (0,0,0)
+          antiSolar.copy(cometGroup.position).normalize();
+          const distToSun = Math.max(12, cometGroup.position.length());
+          const tailScale = THREE.MathUtils.clamp(45 / distToSun, 0.35, 1.8);
+          ionTail.lookAt(cometGroup.position.clone().add(antiSolar));
+          ionTail.scale.set(1, 1, tailScale);
+
+          dustDir.copy(antiSolar).applyAxisAngle(new THREE.Vector3(0, 1, 0), -0.22);
+          dustTail.lookAt(cometGroup.position.clone().add(dustDir));
+          dustTail.scale.set(1, 1, tailScale * 0.85);
+
+          // 4. Update Vellum, Unpaid Moon, Buoy
+          const vAng = (days / 680) * Math.PI * 2;
+          vellumGroup.position.set(Math.cos(vAng) * 162, Math.sin(vAng) * 26, Math.sin(vAng) * 162);
+
+          const uAng = 1.9 + (days / 215) * Math.PI * 2;
+          unpaidGroup.position.set(Math.cos(uAng) * 74, Math.sin(uAng * 2) * 3.2, Math.sin(uAng) * 74);
+          if (!frame.paused) {
+            unpaidGroup.rotation.y += frame.deltaDays * 0.35;
+            buoyGroup.rotation.y += frame.deltaDays * 0.5;
+            buoyRing.rotation.x += frame.deltaDays * 0.3;
+          }
+        },
+        dispose() {
+          scene.remove(rootGroup);
+          for (const item of disposables) {
+            if (item && typeof item.dispose === 'function') item.dispose();
+          }
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('minor-bodies', installMinorBodies);
+    } else {
+      window.__ABYSSAL_PREVIEW_MINOR__ = installMinorBodies;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_MINOR__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      scene.add(new THREE.AmbientLight(0x284058, 0.8));
+      scene.add(new THREE.PointLight(0xfff0c8, 3.5, 400));
+
+      // Reference star at origin
+      scene.add(new THREE.Mesh(
+        new THREE.SphereGeometry(5, 24, 18),
+        new THREE.MeshBasicMaterial({ color: 0xffe4a0 })
+      ));
+
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 2000);
+      let angleX = 0.2, angleY = 0.52, dist = 140, dragging = false, lx = 0, ly = 0;
+
+      const mod = window.__ABYSSAL_PREVIEW_MINOR__({ THREE, scene, registry: null });
+
+      renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        angleX -= (e.clientX - lx) * 0.005;
+        angleY = THREE.MathUtils.clamp(angleY + (e.clientY - ly) * 0.005, -1.3, 1.3);
+        lx = e.clientX; ly = e.clientY;
+      });
+      renderer.domElement.addEventListener('wheel', (e) => {
+        dist = THREE.MathUtils.clamp(dist + e.deltaY * 0.1, 20, 320);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let last = performance.now(), simDays = 0;
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        const deltaDays = dt * 8;
+        simDays += deltaDays;
+        camera.position.set(
+          Math.sin(angleX) * Math.cos(angleY) * dist,
+          Math.sin(angleY) * dist,
+          Math.cos(angleX) * Math.cos(angleY) * dist
+        );
+        camera.lookAt(0, 0, 0);
+        mod.update({ dt, simDays, deltaDays, speed: 8, paused: false });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

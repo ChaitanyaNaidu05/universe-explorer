@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 05 Black Holes, Wormholes & Exotic Objects (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      padding: 12px 16px; border-radius: 10px;
+      background: rgba(6, 13, 24, 0.8); backdrop-filter: blur(10px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+    }
+    #preview-hud h1 { font-size: 13px; letter-spacing: 0.22em; color: #4de8e0; margin-bottom: 6px; }
+    .exotic-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .exotic-tabs button {
+      background: rgba(77, 232, 224, 0.1); border: 1px solid rgba(77, 232, 224, 0.25);
+      color: #e6f2f5; padding: 4px 9px; border-radius: 5px; font-size: 11px; cursor: pointer;
+    }
+    .exotic-tabs button.active { background: rgba(77, 232, 224, 0.28); border-color: #4de8e0; color: #4de8e0; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <div id="preview-hud">
+    <h1>05 · EXOTIC & THEORETICAL OBJECTS</h1>
+    <div class="exotic-tabs" id="exotic-tabs"></div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-exotic-objects">
+    export function installExoticObjects(ctx) {
+      const { THREE, scene, camera, registry } = ctx;
+      const rootGroup = new THREE.Group();
+      rootGroup.name = 'exotic-objects-root';
+      scene.add(rootGroup);
+
+      const disposables = [];
+      const updatables = [];
+      const track = (x) => { if (x) disposables.push(x); return x; };
+
+      // ===============================================================
+      // 1. THE QUIET ENGINE — BLACK HOLE (-800, 250, -1100)
+      // ===============================================================
+      const bhGroup = new THREE.Group();
+      bhGroup.position.set(-800, 250, -1100);
+      rootGroup.add(bhGroup);
+
+      const ehRadius = 18;
+      const ehGeo = track(new THREE.SphereGeometry(ehRadius, 48, 36));
+      const ehMat = track(new THREE.MeshBasicMaterial({ color: 0x000000 }));
+      bhGroup.add(new THREE.Mesh(ehGeo, ehMat));
+
+      // Photon sphere & gravitational lensing halo (billboarded toward camera)
+      const lensGeo = track(new THREE.PlaneGeometry(ehRadius * 6.2, ehRadius * 6.2));
+      const lensMat = track(new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec2 vUv;
+          void main() {
+            vec2 p = (vUv - 0.5) * 2.0;
+            float r = length(p);
+            // Event horizon silhouette mask (ehRadius / (3.1 * ehRadius) ~ 0.32)
+            float photonRing = exp(-pow((r - 0.34) * 22.0, 2.0)) * 1.1;
+            float lensingArc = exp(-pow((r - 0.42) * 10.0, 2.0)) * (0.45 + 0.55 * pow(abs(p.y / max(0.01, r)), 2.0));
+            float outerGlow = exp(-r * 3.5) * 0.35 * smoothstep(0.28, 0.45, r);
+            float shimmer = 0.85 + 0.15 * sin(atan(p.y, p.x) * 6.0 - uTime * 2.2);
+            vec3 col = mix(vec3(0.55, 0.38, 1.0), vec3(1.0, 0.72, 0.35), smoothstep(0.32, 0.5, r));
+            float alpha = (photonRing + lensingArc + outerGlow) * shimmer * step(0.30, r);
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 1.0));
+          }
+        `
+      }));
+      const lensBillboard = new THREE.Mesh(lensGeo, lensMat);
+      bhGroup.add(lensBillboard);
+
+      // Multi-band Accretion Disk
+      const diskGeo = track(new THREE.RingGeometry(ehRadius * 1.28, ehRadius * 4.4, 128, 4));
+      const diskMat = track(new THREE.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec3 vLocal;
+          void main() {
+            vLocal = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec3 vLocal;
+          void main() {
+            float r = length(vLocal.xy);
+            float normR = clamp((r - 23.0) / (79.2 - 23.0), 0.0, 1.0);
+            float ang = atan(vLocal.y, vLocal.x);
+            float spiral = sin(ang * 4.0 + normR * 18.0 - uTime * 2.4) * 0.5 + 0.5;
+            float spiral2 = sin(ang * 7.0 - normR * 26.0 - uTime * 3.1) * 0.5 + 0.5;
+            float bands = 0.45 + 0.55 * (spiral * 0.65 + spiral2 * 0.35);
+            float edgeFade = smoothstep(0.0, 0.12, normR) * (1.0 - smoothstep(0.55, 1.0, normR));
+
+            vec3 innerCol = vec3(1.0, 0.96, 0.88);
+            vec3 midCol = vec3(1.0, 0.48, 0.14);
+            vec3 outerCol = vec3(0.56, 0.34, 0.96);
+            vec3 col = normR < 0.35
+              ? mix(innerCol, midCol, normR / 0.35)
+              : mix(midCol, outerCol, (normR - 0.35) / 0.65);
+
+            gl_FragColor = vec4(col * (0.9 + bands * 0.6), edgeFade * bands * 0.92);
+          }
+        `
+      }));
+      const diskMesh = new THREE.Mesh(diskGeo, diskMat);
+      diskMesh.rotation.x = Math.PI * 0.44;
+      diskMesh.rotation.y = 0.22;
+      bhGroup.add(diskMesh);
+
+      if (registry) {
+        registry.register({
+          id: 'the-quiet-engine',
+          name: 'The Quiet Engine',
+          type: 'Supermassive Black Hole',
+          category: 'Black holes',
+          system: 'Deep Void',
+          credibility: 'Observed',
+          object: bhGroup,
+          viewDistance: 130,
+          description: 'Please maintain a respectful distance. A colossal singularity surrounded by a relativistic-looking plasma accretion disk.',
+          facts: ['Coordinates: (-800, 250, -1100)', 'Multi-band orange, white, and violet accretion disk', 'Visual gravitational lensing arcs (artistic approximation)'],
+          tags: ['black hole', 'singularity', 'accretion', 'quiet engine']
+        });
+      }
+
+      updatables.push((frame) => {
+        const tBoost = frame.paused ? 0.15 : 1.0;
+        lensMat.uniforms.uTime.value += frame.dt * tBoost;
+        diskMat.uniforms.uTime.value += frame.dt * tBoost;
+        if (camera) lensBillboard.lookAt(camera.position);
+      });
+
+      // ===============================================================
+      // 2. BELLWETHER — NEUTRON STAR / PULSAR (850, 120, -700)
+      // ===============================================================
+      const pulsarGroup = new THREE.Group();
+      pulsarGroup.position.set(850, 120, -700);
+      rootGroup.add(pulsarGroup);
+
+      const nsCore = new THREE.Mesh(
+        track(new THREE.SphereGeometry(4.2, 32, 24)),
+        track(new THREE.MeshBasicMaterial({ color: 0xe6f9ff }))
+      );
+      const nsAura = new THREE.Mesh(
+        track(new THREE.SphereGeometry(8.5, 32, 24)),
+        track(new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.42,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        }))
+      );
+      pulsarGroup.add(nsCore, nsAura);
+
+      const beamPivot = new THREE.Group();
+      beamPivot.rotation.z = 0.55;
+      pulsarGroup.add(beamPivot);
+
+      const beamGeo = track(new THREE.ConeGeometry(16, 140, 24, 1, true));
+      beamGeo.translate(0, 70, 0);
+      const beamMat = track(new THREE.MeshBasicMaterial({
+        color: 0x7dd3fc,
+        transparent: true,
+        opacity: 0.34,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      }));
+      const beamNorth = new THREE.Mesh(beamGeo, beamMat);
+      const beamSouth = new THREE.Mesh(beamGeo, beamMat);
+      beamSouth.rotation.x = Math.PI;
+      beamPivot.add(beamNorth, beamSouth);
+
+      // Magnetized particle halo
+      const nsPartCount = 320;
+      const nsPos = new Float32Array(nsPartCount * 3);
+      for (let i = 0; i < nsPartCount; i++) {
+        const r = 10 + Math.random() * 28;
+        const a = Math.random() * Math.PI * 2;
+        nsPos[i * 3] = Math.cos(a) * r;
+        nsPos[i * 3 + 1] = (Math.random() - 0.5) * 14;
+        nsPos[i * 3 + 2] = Math.sin(a) * r;
+      }
+      const nsPartGeo = track(new THREE.BufferGeometry());
+      nsPartGeo.setAttribute('position', new THREE.BufferAttribute(nsPos, 3));
+      const nsPartMat = track(new THREE.PointsMaterial({
+        color: 0x93e6ff, size: 0.9, transparent: true, opacity: 0.65,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      pulsarGroup.add(new THREE.Points(nsPartGeo, nsPartMat));
+
+      if (registry) {
+        registry.register({
+          id: 'bellwether',
+          name: 'Bellwether',
+          type: 'Millisecond Pulsar',
+          category: 'Neutron stars',
+          system: 'Deep Void',
+          credibility: 'Observed',
+          object: pulsarGroup,
+          viewDistance: 85,
+          description: 'A hyper-dense, rapidly spinning neutron star sweeping twin cerulean radiation beams across the void.',
+          facts: ['Coordinates: (850, 120, -700)', 'Twin opposing relativistic jets', 'Used by observatory navigators as a directional beacon'],
+          tags: ['neutron star', 'pulsar', 'bellwether', 'beacon']
+        });
+      }
+
+      let pulsarPhase = 0;
+      updatables.push((frame) => {
+        if (!frame.paused) {
+          pulsarPhase += frame.dt * 2.8;
+          beamPivot.rotation.y += frame.dt * 2.6;
+        }
+        const pulse = 1 + Math.sin(pulsarPhase * 3.0) * 0.14;
+        nsAura.scale.setScalar(pulse);
+      });
+
+      // ===============================================================
+      // 3. THE SEAM — WORMHOLE (-1300, 300, 500)
+      // ===============================================================
+      const seamGroup = new THREE.Group();
+      seamGroup.position.set(-1300, 300, 500);
+      seamGroup.rotation.y = 0.6;
+      rootGroup.add(seamGroup);
+
+      // Twisting tunnel cylinder/torus-funnel
+      const tunnelGeo = track(new THREE.CylinderGeometry(28, 8, 95, 48, 24, true));
+      tunnelGeo.rotateX(Math.PI * 0.5);
+      const tunnelMat = track(new THREE.ShaderMaterial({
+        transparent: true,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec2 vUv;
+          void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime;
+          varying vec2 vUv;
+          void main() {
+            float twist = vUv.x * 6.2831 * 4.0 + vUv.y * 10.0 - uTime * 2.5;
+            float streams = sin(twist) * 0.5 + 0.5;
+            float rings = sin(vUv.y * 28.0 - uTime * 3.2) * 0.5 + 0.5;
+            float fade = smoothstep(0.0, 0.15, vUv.y) * smoothstep(1.0, 0.75, vUv.y);
+            vec3 col = mix(vec3(0.3, 0.91, 0.88), vec3(0.55, 0.42, 1.0), vUv.y);
+            float alpha = (streams * 0.55 + rings * 0.45) * (1.0 - vUv.y * 0.3) * 0.65 + (1.0 - fade) * 0.15;
+            gl_FragColor = vec4(col, clamp(alpha, 0.0, 0.85));
+          }
+        `
+      }));
+      seamGroup.add(new THREE.Mesh(tunnelGeo, tunnelMat));
+
+      // Bright deep center & concentric warped rings
+      const seamCore = new THREE.Mesh(
+        track(new THREE.SphereGeometry(9, 24, 18)),
+        track(new THREE.MeshBasicMaterial({ color: 0xd8ffff }))
+      );
+      seamCore.position.z = -38;
+      seamGroup.add(seamCore);
+
+      const seamRings = [];
+      for (let i = 0; i < 4; i++) {
+        const rMesh = new THREE.Mesh(
+          track(new THREE.TorusGeometry(28 - i * 4.5, 0.45, 12, 64)),
+          track(new THREE.MeshBasicMaterial({
+            color: i % 2 === 0 ? 0x4de8e0 : 0x8b6cff,
+            transparent: true, opacity: 0.55,
+            blending: THREE.AdditiveBlending
+          }))
+        );
+        rMesh.position.z = 42 - i * 16;
+        seamGroup.add(rMesh);
+        seamRings.push(rMesh);
+      }
+
+      // Inward-flowing particles
+      const seamPartCount = 260;
+      const seamPos = new Float32Array(seamPartCount * 3);
+      for (let i = 0; i < seamPartCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const r = 10 + Math.random() * 24;
+        seamPos[i * 3] = Math.cos(ang) * r;
+        seamPos[i * 3 + 1] = Math.sin(ang) * r;
+        seamPos[i * 3 + 2] = (Math.random() - 0.3) * 80;
+      }
+      const seamPartGeo = track(new THREE.BufferGeometry());
+      seamPartGeo.setAttribute('position', new THREE.BufferAttribute(seamPos, 3));
+      const seamPartMat = track(new THREE.PointsMaterial({
+        color: 0x7ef9ff, size: 0.85, transparent: true, opacity: 0.7,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      seamGroup.add(new THREE.Points(seamPartGeo, seamPartMat));
+
+      if (registry) {
+        registry.register({
+          id: 'the-seam',
+          name: 'The Seam',
+          type: 'Traversable Wormhole',
+          category: 'Wormholes',
+          system: 'Deep Void',
+          credibility: 'Theoretical',
+          object: seamGroup,
+          viewDistance: 95,
+          description: 'A theoretical Einstein–Rosen bridge appearing as a luminous, twisting throat connecting distant sectors.',
+          facts: ['Classification: Theoretical', 'Coordinates: (-1300, 300, 500)', 'Exhibits inward-drifting exotic matter filaments'],
+          tags: ['wormhole', 'theoretical', 'tunnel', 'the seam']
+        });
+      }
+
+      updatables.push((frame) => {
+        const mult = frame.paused ? 0.1 : 1.0;
+        tunnelMat.uniforms.uTime.value += frame.dt * mult;
+        for (let i = 0; i < seamRings.length; i++) {
+          seamRings[i].rotation.z += frame.dt * (0.4 + i * 0.15) * (i % 2 === 0 ? 1 : -1) * mult;
+        }
+        const pos = seamPartGeo.getAttribute('position');
+        for (let i = 0; i < seamPartCount; i++) {
+          let z = pos.getZ(i) - frame.dt * 24 * mult;
+          if (z < -42) z = 48;
+          pos.setZ(i, z);
+        }
+        pos.needsUpdate = true;
+      });
+
+      // ===============================================================
+      // 4. CHOIR OF NEEDLES — DYSON SWARM (1600, 0, 800)
+      // ===============================================================
+      const dysonGroup = new THREE.Group();
+      dysonGroup.position.set(1600, 0, 800);
+      rootGroup.add(dysonGroup);
+
+      const dysonStar = new THREE.Mesh(
+        track(new THREE.SphereGeometry(10, 32, 24)),
+        track(new THREE.MeshBasicMaterial({ color: 0xffebb8 }))
+      );
+      const dysonGlow = new THREE.Mesh(
+        track(new THREE.SphereGeometry(15, 32, 24)),
+        track(new THREE.MeshBasicMaterial({
+          color: 0xe8b95a, transparent: true, opacity: 0.35,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        }))
+      );
+      dysonGroup.add(dysonStar, dysonGlow);
+
+      const panelCount = 420;
+      const panelGeo = track(new THREE.BoxGeometry(1.4, 2.8, 0.16));
+      const panelMat = track(new THREE.MeshStandardMaterial({
+        color: 0x162b3d,
+        emissive: 0x4de8e0,
+        emissiveIntensity: 0.75,
+        metalness: 0.9,
+        roughness: 0.2
+      }));
+      const dysonMesh = new THREE.InstancedMesh(panelGeo, panelMat, panelCount);
+      dysonGroup.add(dysonMesh);
+
+      const panelOrbits = [];
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < panelCount; i++) {
+        const ringBand = i % 5;
+        const r = 20 + ringBand * 5.5 + (Math.random() - 0.5) * 2.2;
+        const inc = (ringBand - 2) * 0.42 + (Math.random() - 0.5) * 0.18;
+        const speed = (0.35 - ringBand * 0.04) * (ringBand % 2 === 0 ? 1 : -1);
+        panelOrbits.push({ r, inc, speed, phase: Math.random() * Math.PI * 2, node: Math.random() * Math.PI * 2 });
+      }
+
+      if (registry) {
+        registry.register({
+          id: 'choir-of-needles',
+          name: 'Choir of Needles',
+          type: 'Dyson Swarm Megastructure',
+          category: 'Megastructures',
+          system: 'Deep Void',
+          credibility: 'Speculative',
+          object: dysonGroup,
+          viewDistance: 80,
+          description: 'An artificial constellation of 420 orbital collector needles harvesting energy from a yellow-gold star.',
+          facts: ['Coordinates: (1600, 0, 800)', 'Five counter-rotating orbital collector shells', 'Constructed by an unknown precursor'],
+          tags: ['dyson', 'megastructure', 'choir of needles', 'artificial']
+        });
+      }
+
+      let dysonTime = 0;
+      updatables.push((frame) => {
+        if (!frame.paused) dysonTime += frame.dt;
+        for (let i = 0; i < panelCount; i++) {
+          const p = panelOrbits[i];
+          const a = p.phase + dysonTime * p.speed;
+          const x0 = Math.cos(a) * p.r;
+          const z0 = Math.sin(a) * p.r;
+          const y = z0 * Math.sin(p.inc);
+          const z1 = z0 * Math.cos(p.inc);
+          dummy.position.set(
+            x0 * Math.cos(p.node) - z1 * Math.sin(p.node),
+            y,
+            x0 * Math.sin(p.node) + z1 * Math.cos(p.node)
+          );
+          dummy.lookAt(dysonGroup.position);
+          dummy.updateMatrix();
+          dysonMesh.setMatrixAt(i, dummy.matrix);
+        }
+        dysonMesh.instanceMatrix.needsUpdate = true;
+      });
+
+      // ===============================================================
+      // 5. COUNTER-SINK — WHITE HOLE (2200, 300, -900)
+      // ===============================================================
+      const whGroup = new THREE.Group();
+      whGroup.position.set(2200, 300, -900);
+      rootGroup.add(whGroup);
+
+      const whCore = new THREE.Mesh(
+        track(new THREE.SphereGeometry(10, 32, 24)),
+        track(new THREE.MeshBasicMaterial({ color: 0xffffff }))
+      );
+      const whHalo = new THREE.Mesh(
+        track(new THREE.SphereGeometry(20, 32, 24)),
+        track(new THREE.MeshBasicMaterial({
+          color: 0xa6f4ff, transparent: true, opacity: 0.35,
+          blending: THREE.AdditiveBlending, depthWrite: false
+        }))
+      );
+      whGroup.add(whCore, whHalo);
+
+      const whRings = [];
+      for (let i = 0; i < 4; i++) {
+        const ring = new THREE.Mesh(
+          track(new THREE.RingGeometry(14, 15.2, 64)),
+          track(new THREE.MeshBasicMaterial({
+            color: i % 2 === 0 ? 0xe0ffff : 0x4de8e0,
+            transparent: true, opacity: 0.6, side: THREE.DoubleSide,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          }))
+        );
+        whGroup.add(ring);
+        whRings.push({ mesh: ring, phase: i * 0.25 });
+      }
+
+      // Outward-streaming particles
+      const whPartCount = 300;
+      const whPos = new Float32Array(whPartCount * 3);
+      const whVel = [];
+      for (let i = 0; i < whPartCount; i++) {
+        const dir = new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize();
+        const r = 10 + Math.random() * 45;
+        whPos[i * 3] = dir.x * r;
+        whPos[i * 3 + 1] = dir.y * r;
+        whPos[i * 3 + 2] = dir.z * r;
+        whVel.push(dir);
+      }
+      const whPartGeo = track(new THREE.BufferGeometry());
+      whPartGeo.setAttribute('position', new THREE.BufferAttribute(whPos, 3));
+      const whPartMat = track(new THREE.PointsMaterial({
+        color: 0xffffff, size: 0.9, transparent: true, opacity: 0.75,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      }));
+      whGroup.add(new THREE.Points(whPartGeo, whPartMat));
+
+      if (registry) {
+        registry.register({
+          id: 'counter-sink',
+          name: 'Counter-Sink',
+          type: 'Hypothetical White Hole',
+          category: 'Theoretical objects',
+          system: 'Deep Void',
+          credibility: 'Hypothetical / Theoretical',
+          object: whGroup,
+          viewDistance: 85,
+          description: 'A hypothetical time-reversed singularity continuously expelling matter and radiant shells into space. Not an observed astronomical discovery.',
+          facts: ['Classification: Hypothetical / Theoretical', 'Coordinates: (2200, 300, -900)', 'Cannot be entered from the outside'],
+          tags: ['white hole', 'theoretical', 'hypothetical', 'counter-sink']
+        });
+      }
+
+      updatables.push((frame) => {
+        const mult = frame.paused ? 0.1 : 1.0;
+        for (const r of whRings) {
+          r.phase = (r.phase + frame.dt * 0.35 * mult) % 1.0;
+          const s = 0.8 + r.phase * 2.6;
+          r.mesh.scale.setScalar(s);
+          r.mesh.material.opacity = (1.0 - r.phase) * 0.65;
+          if (camera) r.mesh.lookAt(camera.position);
+        }
+        const pos = whPartGeo.getAttribute('position');
+        for (let i = 0; i < whPartCount; i++) {
+          let x = pos.getX(i) + whVel[i].x * frame.dt * 26 * mult;
+          let y = pos.getY(i) + whVel[i].y * frame.dt * 26 * mult;
+          let z = pos.getZ(i) + whVel[i].z * frame.dt * 26 * mult;
+          if (x * x + y * y + z * z > 3600) {
+            x = whVel[i].x * 10;
+            y = whVel[i].y * 10;
+            z = whVel[i].z * 10;
+          }
+          pos.setXYZ(i, x, y, z);
+        }
+        pos.needsUpdate = true;
+      });
+
+      // ===============================================================
+      // 6. HUSH — ROGUE PLANET (-600, -200, -1600)
+      // ===============================================================
+      const hushGroup = new THREE.Group();
+      hushGroup.position.set(-600, -200, -1600);
+      rootGroup.add(hushGroup);
+
+      const hushMesh = new THREE.Mesh(
+        track(new THREE.SphereGeometry(7.5, 48, 36)),
+        track(new THREE.MeshStandardMaterial({
+          color: 0x162438,
+          emissive: 0x0b2a3d,
+          emissiveIntensity: 0.45,
+          roughness: 0.55,
+          metalness: 0.2
+        }))
+      );
+      const hushAtmo = new THREE.Mesh(
+        track(new THREE.SphereGeometry(8.6, 36, 28)),
+        track(new THREE.MeshBasicMaterial({
+          color: 0x38bdf8, transparent: true, opacity: 0.16,
+          side: THREE.BackSide, blending: THREE.AdditiveBlending
+        }))
+      );
+      hushGroup.add(hushMesh, hushAtmo);
+
+      // Faint local rim light so Hush is visible in the dark void
+      const hushLight = new THREE.PointLight(0x4de8e0, 1.4, 55);
+      hushLight.position.set(16, 12, 18);
+      hushGroup.add(hushLight);
+
+      // Distant floating debris
+      for (let i = 0; i < 14; i++) {
+        const deb = new THREE.Mesh(
+          track(new THREE.DodecahedronGeometry(0.45 + (i % 3) * 0.25, 0)),
+          track(new THREE.MeshStandardMaterial({ color: 0x3b4d5e, roughness: 0.9 }))
+        );
+        const a = (i / 14) * Math.PI * 2;
+        const r = 13 + (i % 4) * 3.5;
+        deb.position.set(Math.cos(a) * r, (i % 5 - 2) * 1.8, Math.sin(a) * r);
+        hushGroup.add(deb);
+      }
+
+      if (registry) {
+        registry.register({
+          id: 'hush',
+          name: 'Hush',
+          type: 'Rogue Ice Planet',
+          category: 'Planets',
+          system: 'Deep Void',
+          credibility: 'Observed',
+          object: hushGroup,
+          viewDistance: 28,
+          description: 'A starless, frozen wanderer drifting silently through interstellar darkness with a faint cyan-indigo exosphere.',
+          facts: ['Coordinates: (-600, -200, -1600)', 'No host star', 'Surrounded by captured frost debris'],
+          tags: ['rogue planet', 'ice', 'hush', 'isolated']
+        });
+      }
+
+      updatables.push((frame) => {
+        if (!frame.paused) hushGroup.rotation.y += frame.deltaDays * 0.08;
+      });
+
+      return {
+        update(frame) {
+          for (let i = 0; i < updatables.length; i++) updatables[i](frame);
+        },
+        dispose() {
+          scene.remove(rootGroup);
+          for (const item of disposables) {
+            if (item && typeof item.dispose === 'function') item.dispose();
+          }
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('exotic-objects', installExoticObjects);
+    } else {
+      window.__ABYSSAL_PREVIEW_EXOTIC__ = installExoticObjects;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_EXOTIC__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      scene.add(new THREE.AmbientLight(0x284058, 0.7));
+
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 10000);
+      const targets = [
+        { name: 'The Quiet Engine', pos: [-800, 250, -1100], dist: 140 },
+        { name: 'Bellwether', pos: [850, 120, -700], dist: 95 },
+        { name: 'The Seam', pos: [-1300, 300, 500], dist: 105 },
+        { name: 'Choir of Needles', pos: [1600, 0, 800], dist: 85 },
+        { name: 'Counter-Sink', pos: [2200, 300, -900], dist: 90 },
+        { name: 'Hush', pos: [-600, -200, -1600], dist: 32 }
+      ];
+      let current = targets[0], angleX = 0.4, angleY = 0.3, dist = current.dist, dragging = false, lx = 0, ly = 0;
+
+      const tabsEl = document.getElementById('exotic-tabs');
+      targets.forEach((t, idx) => {
+        const btn = document.createElement('button');
+        btn.textContent = t.name;
+        if (idx === 0) btn.classList.add('active');
+        btn.addEventListener('click', () => {
+          current = t;
+          dist = t.dist;
+          tabsEl.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+        tabsEl.appendChild(btn);
+      });
+
+      const mod = window.__ABYSSAL_PREVIEW_EXOTIC__({ THREE, scene, camera, registry: null });
+
+      renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        angleX -= (e.clientX - lx) * 0.005;
+        angleY = THREE.MathUtils.clamp(angleY + (e.clientY - ly) * 0.005, -1.3, 1.3);
+        lx = e.clientX; ly = e.clientY;
+      });
+      renderer.domElement.addEventListener('wheel', (e) => {
+        dist = THREE.MathUtils.clamp(dist + e.deltaY * 0.1, 15, 350);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let last = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        const [tx, ty, tz] = current.pos;
+        camera.position.set(
+          tx + Math.sin(angleX) * Math.cos(angleY) * dist,
+          ty + Math.sin(angleY) * dist,
+          tz + Math.cos(angleX) * Math.cos(angleY) * dist
+        );
+        camera.lookAt(tx, ty, tz);
+        mod.update({ dt, simDays: now * 0.001, deltaDays: dt, speed: 1, paused: false });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

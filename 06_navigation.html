@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 06 Navigation & Warp Drive (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-left {
+      position: fixed; top: 16px; left: 16px; z-index: 10; width: 295px;
+      padding: 14px; border-radius: 10px;
+      background: rgba(6, 13, 24, 0.8); backdrop-filter: blur(12px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <aside id="preview-left"></aside>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-navigation-enhancements">
+    export function installNavigationEnhancements(ctx) {
+      const { THREE, scene, camera, registry, navigation, events, ui } = ctx;
+      const leftPanel = ui && ui.roots && ui.roots.leftPanel;
+
+      // Warp Streak Effect (attached to camera)
+      const streakCount = 260;
+      const streakPos = new Float32Array(streakCount * 6);
+      const streakSeeds = [];
+      for (let i = 0; i < streakCount; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const r = 4 + Math.random() * 28;
+        const z = -Math.random() * 140;
+        streakSeeds.push({ x: Math.cos(ang) * r, y: Math.sin(ang) * r, z, speed: 0.7 + Math.random() * 0.9 });
+      }
+      const streakGeo = new THREE.BufferGeometry();
+      streakGeo.setAttribute('position', new THREE.BufferAttribute(streakPos, 3));
+      const streakMat = new THREE.LineBasicMaterial({
+        color: 0x67f3ec,
+        transparent: true,
+        opacity: 0,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const streakLines = new THREE.LineSegments(streakGeo, streakMat);
+      streakLines.frustumCulled = false;
+      camera.add(streakLines);
+      if (!camera.parent) scene.add(camera);
+
+      // State
+      const baseFov = camera.fov;
+      let warpState = null; // { phase: 'prep'|'transit', timer, prepDuration, targetId, targetName, endPos, lookTarget }
+      let orbitState = null; // { targetId, radius, angle, height }
+      let selectedDestId = 'asterion';
+
+      const LANDMARKS = [
+        { id: 'asterion', label: 'Nacre System', color: '#ffd478', fallbackPos: [0, 0, 0] },
+        { id: 'vespers-lantern', label: "Vesper's Lantern", color: '#ff6b57', fallbackPos: [950, -140, 1200] },
+        { id: 'twinwake-a', label: 'Twinwake', color: '#38bdf8', fallbackPos: [-1050, 180, -350] },
+        { id: 'the-quiet-engine', label: 'The Quiet Engine', color: '#b47aff', fallbackPos: [-800, 250, -1100] },
+        { id: 'bellwether', label: 'Bellwether', color: '#7dd3fc', fallbackPos: [850, 120, -700] },
+        { id: 'the-seam', label: 'The Seam', color: '#4de8e0', fallbackPos: [-1300, 300, 500] },
+        { id: 'choir-of-needles', label: 'Choir of Needles', color: '#e8b95a', fallbackPos: [1600, 0, 800] },
+        { id: 'counter-sink', label: 'Counter-Sink', color: '#ffffff', fallbackPos: [2200, 300, -900] },
+        { id: 'hush', label: 'Hush', color: '#64748b', fallbackPos: [-600, -200, -1600] }
+      ];
+
+      function getDestinationWorldPos(id) {
+        const entry = registry ? registry.get(id) : null;
+        if (entry && entry.object) {
+          const v = new THREE.Vector3();
+          entry.object.getWorldPosition(v);
+          return { pos: v, entry };
+        }
+        const lm = LANDMARKS.find((l) => l.id === id);
+        if (lm) {
+          return { pos: new THREE.Vector3(...lm.fallbackPos), entry: { id: lm.id, name: lm.label, viewDistance: 65 } };
+        }
+        return null;
+      }
+
+      function cancelAllAuto() {
+        if (warpState) {
+          warpState = null;
+          events.emit('navigation:warpCancelled', {});
+        }
+        if (orbitState) {
+          orbitState = null;
+        }
+        navigation.cancelFlight();
+        streakMat.opacity = 0;
+        camera.fov = baseFov;
+        camera.updateProjectionMatrix();
+        updateNavUI();
+      }
+
+      function warpTo(id) {
+        const resolved = getDestinationWorldPos(id);
+        if (!resolved) {
+          ui.notify(`Destination "${id}" unavailable.`);
+          return false;
+        }
+        cancelAllAuto();
+        selectedDestId = id;
+
+        const targetPos = resolved.pos;
+        const dir = camera.position.clone().sub(targetPos);
+        if (dir.lengthSq() < 0.01) dir.set(0, 0.3, 1);
+        dir.normalize();
+        const viewDist = Math.max(12, resolved.entry.viewDistance || 40);
+        const endPos = targetPos.clone().addScaledVector(dir, viewDist);
+
+        warpState = {
+          phase: 'prep',
+          timer: 0,
+          prepDuration: 0.65,
+          targetId: id,
+          targetName: resolved.entry.name || id,
+          endPos,
+          lookTarget: targetPos.clone()
+        };
+
+        ui.notify(`WARP DRIVE CHARGING → ${warpState.targetName.toUpperCase()}`);
+        events.emit('navigation:warpStart', { id, name: warpState.targetName });
+        updateNavUI();
+        return true;
+      }
+
+      function startOrbit(id) {
+        const resolved = getDestinationWorldPos(id || selectedDestId);
+        if (!resolved) return;
+        cancelAllAuto();
+        const dist = Math.max(12, resolved.entry.viewDistance || 30);
+        orbitState = {
+          targetId: resolved.entry.id,
+          radius: dist,
+          angle: Math.atan2(camera.position.z - resolved.pos.z, camera.position.x - resolved.pos.x),
+          height: dist * 0.28
+        };
+        ui.notify(`ORBITING ${resolved.entry.name.toUpperCase()}`);
+        updateNavUI();
+      }
+
+      function returnToNacre() {
+        warpTo('asterion');
+      }
+
+      // Attach enhanced methods to ctx.navigation
+      navigation.warpTo = warpTo;
+      navigation.startOrbit = startOrbit;
+      navigation.returnToNacre = returnToNacre;
+      navigation.cancelWarp = cancelAllAuto;
+
+      // Cancel orbit/warp if user presses movement keys
+      const onKeyDown = (e) => {
+        if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'Space', 'KeyC', 'Escape'].includes(e.code)) {
+          if (warpState || orbitState) cancelAllAuto();
+        }
+      };
+      window.addEventListener('keydown', onKeyDown);
+
+      const offSelected = events.on('object:selected', (entry) => {
+        if (entry && entry.id) {
+          selectedDestId = entry.id;
+          updateNavUI();
+        }
+      });
+
+      // Build Compact 2D Spatial Map & Travel Controls in Left Panel
+      let mapCanvas = null, mapCtx = null;
+      let navDestEl = null, navDistEl = null, navModeEl = null, navWarnEl = null, btnCancelEl = null;
+
+      if (leftPanel) {
+        leftPanel.innerHTML = `
+          <div class="panel-header">
+            <span>Spatial Navigation</span>
+            <span style="color: var(--accent-cyan); font-size: 10px;">WARP</span>
+          </div>
+          <canvas id="abyssal-nav-map" width="260" height="190" style="width:100%; height:190px; border-radius:8px; border:1px solid rgba(77,232,224,0.2); background:rgba(2,5,12,0.85); cursor:pointer;"></canvas>
+          <div style="font-size:11.5px; display:flex; flex-direction:column; gap:4px; margin-top:2px;">
+            <div style="display:flex; justify-content:space-between;"><span style="color:rgba(206,228,235,0.6)">Target</span><strong id="nav-dest-name" style="color:#4de8e0">Nacre System</strong></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:rgba(206,228,235,0.6)">Distance</span><span id="nav-dest-dist" style="font-family:monospace; color:#e8b95a">0.0 u</span></div>
+            <div style="display:flex; justify-content:space-between;"><span style="color:rgba(206,228,235,0.6)">Mode</span><span id="nav-travel-mode" style="font-family:monospace;">FREE FLIGHT</span></div>
+          </div>
+          <div id="nav-prox-warn" style="display:none; font-size:11px; color:#fbbf24; background:rgba(232,185,90,0.12); border:1px solid rgba(232,185,90,0.35); border-radius:6px; padding:5px 8px;"></div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:4px;">
+            <button class="hud-btn" id="nav-btn-warp">WARP TO</button>
+            <button class="hud-btn" id="nav-btn-orbit">ORBIT</button>
+            <button class="hud-btn" id="nav-btn-nacre">NACRE</button>
+            <button class="hud-btn" id="nav-btn-cancel" disabled style="opacity:0.5;">CANCEL</button>
+          </div>
+        `;
+
+        mapCanvas = document.getElementById('abyssal-nav-map');
+        mapCtx = mapCanvas.getContext('2d');
+        navDestEl = document.getElementById('nav-dest-name');
+        navDistEl = document.getElementById('nav-dest-dist');
+        navModeEl = document.getElementById('nav-travel-mode');
+        navWarnEl = document.getElementById('nav-prox-warn');
+        btnCancelEl = document.getElementById('nav-btn-cancel');
+
+        document.getElementById('nav-btn-warp').addEventListener('click', () => warpTo(selectedDestId));
+        document.getElementById('nav-btn-orbit').addEventListener('click', () => startOrbit(selectedDestId));
+        document.getElementById('nav-btn-nacre').addEventListener('click', () => returnToNacre());
+        btnCancelEl.addEventListener('click', () => cancelAllAuto());
+
+        mapCanvas.addEventListener('click', (e) => {
+          const rect = mapCanvas.getBoundingClientRect();
+          const mx = (e.clientX - rect.left) * (mapCanvas.width / rect.width);
+          const my = (e.clientY - rect.top) * (mapCanvas.height / rect.height);
+          let best = null, bestD = 18;
+          for (const lm of LANDMARKS) {
+            const p = worldToMap(lm.fallbackPos[0], lm.fallbackPos[2]);
+            const d = Math.hypot(mx - p.x, my - p.y);
+            if (d < bestD) { bestD = d; best = lm; }
+          }
+          if (best) {
+            selectedDestId = best.id;
+            if (registry && registry.get(best.id)) ui.selectObject(best.id);
+            updateNavUI();
+          }
+        });
+      }
+
+      function worldToMap(wx, wz) {
+        const w = mapCanvas ? mapCanvas.width : 260;
+        const h = mapCanvas ? mapCanvas.height : 190;
+        const scale = 0.036;
+        return {
+          x: w * 0.39 + wx * scale,
+          y: h * 0.54 + wz * scale
+        };
+      }
+
+      function drawNavMap() {
+        if (!mapCtx || !mapCanvas) return;
+        const w = mapCanvas.width, h = mapCanvas.height;
+        mapCtx.clearRect(0, 0, w, h);
+
+        // Subtle radar rings around Nacre
+        const center = worldToMap(0, 0);
+        mapCtx.strokeStyle = 'rgba(77, 232, 224, 0.1)';
+        mapCtx.lineWidth = 1;
+        for (const r of [28, 56, 84]) {
+          mapCtx.beginPath();
+          mapCtx.arc(center.x, center.y, r, 0, Math.PI * 2);
+          mapCtx.stroke();
+        }
+
+        // Landmarks
+        for (const lm of LANDMARKS) {
+          const p = worldToMap(lm.fallbackPos[0], lm.fallbackPos[2]);
+          const isSel = lm.id === selectedDestId;
+          mapCtx.fillStyle = lm.color;
+          mapCtx.beginPath();
+          mapCtx.arc(p.x, p.y, isSel ? 4.5 : 3, 0, Math.PI * 2);
+          mapCtx.fill();
+
+          if (isSel) {
+            mapCtx.strokeStyle = '#4de8e0';
+            mapCtx.beginPath();
+            mapCtx.arc(p.x, p.y, 8, 0, Math.PI * 2);
+            mapCtx.stroke();
+          }
+
+          mapCtx.fillStyle = isSel ? '#e6f2f5' : 'rgba(206, 228, 235, 0.58)';
+          mapCtx.font = '9px Segoe UI, sans-serif';
+          const alignRight = p.x > w - 76;
+          mapCtx.textAlign = alignRight ? 'right' : 'left';
+          mapCtx.fillText(lm.label, alignRight ? p.x - 6 : p.x + 6, p.y + 3);
+        }
+        mapCtx.textAlign = 'left';
+
+        // Camera position
+        const camPt = worldToMap(camera.position.x, camera.position.z);
+        mapCtx.fillStyle = '#4de8e0';
+        mapCtx.beginPath();
+        mapCtx.arc(camPt.x, camPt.y, 3.2, 0, Math.PI * 2);
+        mapCtx.fill();
+      }
+
+      function updateNavUI() {
+        const resolved = getDestinationWorldPos(selectedDestId);
+        if (navDestEl && resolved) navDestEl.textContent = resolved.entry.name || selectedDestId;
+        if (navDistEl && resolved) {
+          const dist = camera.position.distanceTo(resolved.pos);
+          navDistEl.textContent = `${dist.toFixed(1)} u`;
+        }
+        const modeLabel = warpState
+          ? (warpState.phase === 'prep' ? 'WARP PREP' : 'WARP TRANSIT')
+          : (orbitState ? 'ORBITING' : (navigation.isFlying() ? 'AUTOPILOT' : 'FREE FLIGHT'));
+        if (navModeEl) navModeEl.textContent = modeLabel;
+        const bottomModeEl = document.getElementById('hud-flight-mode');
+        if (bottomModeEl) bottomModeEl.textContent = modeLabel;
+        if (btnCancelEl) {
+          const active = Boolean(warpState || orbitState || navigation.isFlying());
+          btnCancelEl.disabled = !active;
+          btnCancelEl.style.opacity = active ? '1' : '0.45';
+        }
+      }
+
+      const offWarpComplete = events.on('navigation:flightComplete', () => {
+        if (warpState && warpState.phase === 'transit') {
+          const live = getDestinationWorldPos(warpState.targetId);
+          if (live) camera.lookAt(live.pos);
+          ui.notify(`ARRIVED AT ${warpState.targetName.toUpperCase()}`);
+          events.emit('navigation:warpEnd', { id: warpState.targetId, name: warpState.targetName });
+          warpState = null;
+          streakMat.opacity = 0;
+          camera.fov = baseFov;
+          camera.updateProjectionMatrix();
+          updateNavUI();
+        }
+      });
+
+      return {
+        update(frame) {
+          const dt = frame.dt;
+
+          // Update Warp State
+          if (warpState) {
+            warpState.timer += dt;
+            if (warpState.phase === 'prep') {
+              const p = Math.min(1, warpState.timer / warpState.prepDuration);
+              camera.fov = baseFov + p * 8;
+              camera.updateProjectionMatrix();
+              streakMat.opacity = p * 0.45;
+              if (p >= 1) {
+                warpState.phase = 'transit';
+                warpState.timer = 0;
+                const live = getDestinationWorldPos(warpState.targetId);
+                if (live) {
+                  const dir = camera.position.clone().sub(live.pos).normalize();
+                  const viewDist = Math.max(12, live.entry.viewDistance || 40);
+                  warpState.endPos.copy(live.pos).addScaledVector(dir, viewDist);
+                  warpState.lookTarget.copy(live.pos);
+                }
+                const dist = camera.position.distanceTo(warpState.endPos);
+                const duration = THREE.MathUtils.clamp(dist / 360, 1.4, 3.8);
+                warpState.transitDuration = duration;
+                navigation.flyTo({ position: warpState.endPos, target: warpState.lookTarget, duration });
+              }
+            } else if (warpState.phase === 'transit') {
+              const p = Math.min(1, warpState.timer / (warpState.transitDuration || 2.0));
+              const intensity = Math.sin(p * Math.PI);
+              camera.fov = baseFov + intensity * 20;
+              camera.updateProjectionMatrix();
+              streakMat.opacity = intensity * 0.85;
+              const live = getDestinationWorldPos(warpState.targetId);
+              if (live) camera.lookAt(live.pos);
+            }
+
+            // Animate streak lines
+            const pos = streakGeo.getAttribute('position');
+            for (let i = 0; i < streakCount; i++) {
+              const s = streakSeeds[i];
+              s.z += dt * 260 * s.speed;
+              if (s.z > 10) s.z = -140;
+              pos.setXYZ(i * 2, s.x, s.y, s.z);
+              pos.setXYZ(i * 2 + 1, s.x, s.y, s.z - 16);
+            }
+            pos.needsUpdate = true;
+          }
+
+          // Update Orbit State
+          if (orbitState) {
+            const resolved = getDestinationWorldPos(orbitState.targetId);
+            if (resolved) {
+              orbitState.angle += dt * 0.28;
+              const targetX = resolved.pos.x + Math.cos(orbitState.angle) * orbitState.radius;
+              const targetZ = resolved.pos.z + Math.sin(orbitState.angle) * orbitState.radius;
+              const targetY = resolved.pos.y + orbitState.height;
+              camera.position.lerp(new THREE.Vector3(targetX, targetY, targetZ), 1 - Math.exp(-3 * dt));
+              camera.lookAt(resolved.pos);
+            }
+          }
+
+          // Proximity Warning
+          if (navWarnEl) {
+            let warnMsg = '';
+            const bh = getDestinationWorldPos('the-quiet-engine');
+            if (bh && camera.position.distanceTo(bh.pos) < 55) {
+              warnMsg = 'CAUTION: Approaching Event Horizon';
+            } else {
+              const star = getDestinationWorldPos('asterion');
+              if (star && camera.position.distanceTo(star.pos) < 12) {
+                warnMsg = 'CAUTION: High Stellar Thermal Flux';
+              }
+            }
+            navWarnEl.style.display = warnMsg ? 'block' : 'none';
+            navWarnEl.textContent = warnMsg;
+          }
+
+          drawNavMap();
+          updateNavUI();
+        },
+        dispose() {
+          window.removeEventListener('keydown', onKeyDown);
+          offSelected();
+          offWarpComplete();
+          camera.remove(streakLines);
+          streakGeo.dispose();
+          streakMat.dispose();
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('navigation-enhancements', installNavigationEnhancements);
+    } else {
+      window.__ABYSSAL_PREVIEW_NAV__ = installNavigationEnhancements;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_NAV__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 10000);
+      camera.position.set(0, 40, 120);
+
+      // Add landmark beacons for visual warp testing
+      const beacons = [
+        [0, 0, 0, 0xffd478],
+        [-800, 250, -1100, 0x8b6cff],
+        [850, 120, -700, 0x7dd3fc],
+        [-1300, 300, 500, 0x4de8e0],
+        [1600, 0, 800, 0xe8b95a]
+      ];
+      for (const [x, y, z, c] of beacons) {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(10, 16, 12), new THREE.MeshBasicMaterial({ color: c }));
+        m.position.set(x, y, z);
+        scene.add(m);
+      }
+
+      const listeners = new Map();
+      const events = {
+        on(n, cb) { if (!listeners.has(n)) listeners.set(n, new Set()); listeners.get(n).add(cb); return () => {}; },
+        emit(n, d) { (listeners.get(n) || []).forEach((cb) => cb(d)); }
+      };
+      let flight = null;
+      const navigation = {
+        flyTo({ position, target, duration }) {
+          const dummy = new THREE.Object3D();
+          dummy.position.copy(position);
+          if (target) dummy.lookAt(target);
+          flight = { sP: camera.position.clone(), eP: position.clone(), sQ: camera.quaternion.clone(), eQ: dummy.quaternion.clone(), t: 0, d: duration };
+        },
+        cancelFlight() { flight = null; },
+        isFlying() { return Boolean(flight); }
+      };
+
+      const mod = window.__ABYSSAL_PREVIEW_NAV__({
+        THREE, scene, camera, registry: null, navigation, events,
+        ui: { notify: console.log, selectObject: () => {}, roots: { leftPanel: document.getElementById('preview-left') } }
+      });
+
+      let last = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        if (flight) {
+          flight.t += dt;
+          const p = Math.min(1, flight.t / flight.d);
+          const ease = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          camera.position.lerpVectors(flight.sP, flight.eP, ease);
+          camera.quaternion.slerpQuaternions(flight.sQ, flight.eQ, ease);
+          if (p >= 1) { flight = null; events.emit('navigation:flightComplete', {}); }
+        }
+        mod.update({ dt, simDays: now * 0.001, deltaDays: dt, speed: 1, paused: false });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

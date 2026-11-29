@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 07 The Cosmic Atlas (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-right {
+      position: fixed; top: 16px; right: 16px; bottom: 16px; z-index: 10; width: 320px;
+      padding: 14px; border-radius: 10px; overflow-y: auto;
+      background: rgba(6, 13, 24, 0.82); backdrop-filter: blur(12px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+    }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <aside id="preview-right"></aside>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-cosmic-atlas">
+    export function installCosmicAtlas(ctx) {
+      const { THREE, camera, renderer, registry, events, navigation, ui } = ctx;
+      const rightPanel = ui && ui.roots && ui.roots.rightPanel;
+
+      const discoveredIds = new Set();
+      let activeCategory = 'All';
+      let searchQuery = '';
+      let showLogOnly = false;
+      let currentSelected = null;
+
+      const CATEGORIES = [
+        'All', 'Stars', 'Planets', 'Moons', 'Asteroids', 'Comets',
+        'Black holes', 'Neutron stars', 'Wormholes', 'Megastructures',
+        'Theoretical objects', 'Other discoveries'
+      ];
+
+      const CAT_COLORS = {
+        'Stars': '#ffd478',
+        'Planets': '#4de8e0',
+        'Moons': '#93c5fd',
+        'Asteroids': '#a89f91',
+        'Comets': '#67e8f9',
+        'Black holes': '#b47aff',
+        'Neutron stars': '#7dd3fc',
+        'Wormholes': '#2dd4bf',
+        'Megastructures': '#e8b95a',
+        'Theoretical objects': '#f472b6',
+        'Other discoveries': '#94a3b8'
+      };
+
+      // Inject Atlas styles once
+      if (!document.getElementById('abyssal-atlas-styles')) {
+        const style = document.createElement('style');
+        style.id = 'abyssal-atlas-styles';
+        style.textContent = `
+          .atlas-tabs { display:flex; gap:6px; margin-bottom:8px; }
+          .atlas-tab-btn { flex:1; padding:5px 8px; font-size:11px; border-radius:6px; border:1px solid rgba(77,232,224,0.2); background:rgba(77,232,224,0.06); color:#cde4eb; cursor:pointer; }
+          .atlas-tab-btn.active { background:rgba(77,232,224,0.22); border-color:#4de8e0; color:#4de8e0; }
+          .atlas-search { width:100%; padding:7px 10px; border-radius:6px; border:1px solid rgba(77,232,224,0.25); background:rgba(2,5,12,0.75); color:#e6f2f5; font-size:12px; outline:none; margin-bottom:8px; }
+          .atlas-search:focus { border-color:#4de8e0; }
+          .atlas-cats { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
+          .atlas-cat-pill { font-size:10px; padding:3px 7px; border-radius:999px; border:1px solid rgba(77,232,224,0.18); background:rgba(77,232,224,0.05); color:rgba(206,228,235,0.75); cursor:pointer; }
+          .atlas-cat-pill.active { background:rgba(77,232,224,0.22); border-color:#4de8e0; color:#4de8e0; }
+          .atlas-list { display:flex; flex-direction:column; gap:6px; min-height:110px; max-height:190px; flex-shrink:0; overflow-y:auto; padding-right:2px; }
+          .atlas-card { padding:8px 10px; border-radius:8px; border:1px solid rgba(77,232,224,0.14); background:rgba(6,16,30,0.65); cursor:pointer; transition:border-color 0.15s, background 0.15s; }
+          .atlas-card:hover { border-color:rgba(77,232,224,0.45); background:rgba(12,28,48,0.8); }
+          .atlas-card.selected { border-color:#4de8e0; background:rgba(18,42,66,0.85); }
+          .atlas-card-top { display:flex; justify-content:space-between; align-items:center; gap:6px; }
+          .atlas-card-name { font-size:12.5px; font-weight:600; color:#e6f2f5; display:flex; align-items:center; gap:6px; }
+          .atlas-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+          .atlas-card-meta { font-size:10.5px; color:rgba(180,210,220,0.65); margin-top:2px; }
+          .atlas-inspector { margin-top:10px; padding-top:10px; border-top:1px solid rgba(77,232,224,0.18); }
+          .atlas-cred { display:inline-block; font-size:10px; padding:2px 7px; border-radius:4px; background:rgba(139,108,255,0.18); border:1px solid rgba(139,108,255,0.4); color:#d8c8ff; margin-bottom:6px; }
+          .atlas-coords { font-family:monospace; font-size:11px; color:#e8b95a; margin:6px 0; }
+          .atlas-actions { display:flex; gap:6px; margin-top:10px; }
+          .atlas-actions button { flex:1; }
+        `;
+        document.head.appendChild(style);
+      }
+
+      if (rightPanel) {
+        rightPanel.innerHTML = `
+          <div class="panel-header">
+            <span>Cosmic Atlas</span>
+            <span id="atlas-disc-count" style="color:var(--accent-gold); font-size:10px;">0 LOGGED</span>
+          </div>
+          <div class="atlas-tabs">
+            <button class="atlas-tab-btn active" id="atlas-tab-all">Catalogue</button>
+            <button class="atlas-tab-btn" id="atlas-tab-log">Discovery Log</button>
+          </div>
+          <input type="text" class="atlas-search" id="atlas-search-input" placeholder="Search name, type, system, tag..." />
+          <div class="atlas-cats" id="atlas-cat-filters"></div>
+          <div class="atlas-list" id="atlas-object-list"></div>
+          <div class="atlas-inspector" id="atlas-inspector-box">
+            <div class="panel-placeholder">Select an object from the atlas or click one in space to inspect.</div>
+          </div>
+        `;
+      }
+
+      const searchEl = document.getElementById('atlas-search-input');
+      const catsEl = document.getElementById('atlas-cat-filters');
+      const listEl = document.getElementById('atlas-object-list');
+      const inspectorEl = document.getElementById('atlas-inspector-box');
+      const discCountEl = document.getElementById('atlas-disc-count');
+      const tabAllEl = document.getElementById('atlas-tab-all');
+      const tabLogEl = document.getElementById('atlas-tab-log');
+
+      function renderCategories() {
+        if (!catsEl) return;
+        catsEl.innerHTML = '';
+        for (const cat of CATEGORIES) {
+          const btn = document.createElement('button');
+          btn.className = 'atlas-cat-pill' + (activeCategory === cat ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderCategories();
+            renderList();
+          });
+          catsEl.appendChild(btn);
+        }
+      }
+
+      function matchesFilter(entry) {
+        if (showLogOnly && !discoveredIds.has(entry.id)) return false;
+        if (activeCategory !== 'All' && entry.category !== activeCategory) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          const hay = [
+            entry.name, entry.type, entry.category, entry.system,
+            ...(entry.tags || [])
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }
+
+      function renderList() {
+        if (!listEl) return;
+        const all = registry.getAll().filter(matchesFilter);
+        listEl.innerHTML = '';
+        if (all.length === 0) {
+          listEl.innerHTML = '<div class="panel-placeholder" style="padding:6px;">No matching discoveries.</div>';
+          return;
+        }
+        for (const entry of all) {
+          const card = document.createElement('div');
+          card.className = 'atlas-card' + (currentSelected && currentSelected.id === entry.id ? ' selected' : '');
+          const dotColor = CAT_COLORS[entry.category] || '#4de8e0';
+          const isDisc = discoveredIds.has(entry.id);
+          card.innerHTML = `
+            <div class="atlas-card-top">
+              <div class="atlas-card-name">
+                <span class="atlas-dot" style="background:${dotColor}; box-shadow:0 0 6px ${dotColor};"></span>
+                <span>${entry.name}</span>
+              </div>
+              <span style="font-size:10px; color:${isDisc ? '#e8b95a' : 'rgba(164,195,208,0.4)'};">${isDisc ? '★' : '○'}</span>
+            </div>
+            <div class="atlas-card-meta">${entry.type || entry.category} · ${entry.system || 'Deep Void'}</div>
+          `;
+          card.addEventListener('click', () => {
+            ui.selectObject(entry.id);
+          });
+          listEl.appendChild(card);
+        }
+      }
+
+      function renderInspector(entry) {
+        if (!inspectorEl) return;
+        if (!entry) {
+          inspectorEl.innerHTML = '<div class="panel-placeholder">Select an object from the atlas or click one in space.</div>';
+          return;
+        }
+        const pos = new THREE.Vector3();
+        if (entry.object) entry.object.getWorldPosition(pos);
+
+        const factsHtml = (entry.facts || []).map((f) => `<li>${f}</li>`).join('');
+        inspectorEl.innerHTML = `
+          <div class="detail-title">${entry.name}</div>
+          <div class="detail-type">${entry.type || entry.category} · ${entry.system || 'Deep Void'}</div>
+          <span class="atlas-cred">${entry.credibility || 'Observed'}</span>
+          <div class="detail-desc">${entry.description || ''}</div>
+          <div class="atlas-coords">XYZ (${pos.x.toFixed(1)}, ${pos.y.toFixed(1)}, ${pos.z.toFixed(1)})</div>
+          ${factsHtml ? `<ul class="detail-facts">${factsHtml}</ul>` : ''}
+          <div class="atlas-actions">
+            <button class="hud-btn" id="atlas-btn-focus">FOCUS</button>
+            <button class="hud-btn" id="atlas-btn-warp">WARP</button>
+            <button class="hud-btn" id="atlas-btn-orbit">ORBIT</button>
+          </div>
+        `;
+
+        document.getElementById('atlas-btn-focus').addEventListener('click', () => {
+          navigation.focusObject(entry.id);
+        });
+        document.getElementById('atlas-btn-warp').addEventListener('click', () => {
+          if (typeof navigation.warpTo === 'function') navigation.warpTo(entry.id);
+          else navigation.focusObject(entry.id);
+        });
+        document.getElementById('atlas-btn-orbit').addEventListener('click', () => {
+          if (typeof navigation.startOrbit === 'function') navigation.startOrbit(entry.id);
+          else navigation.focusObject(entry.id);
+        });
+      }
+
+      function markDiscovered(id) {
+        if (!id || discoveredIds.has(id)) return;
+        discoveredIds.add(id);
+        if (discCountEl) discCountEl.textContent = `${discoveredIds.size} LOGGED`;
+      }
+
+      // Override ui.showDetails so core & atlas stay unified
+      ui.showDetails = (entry) => {
+        currentSelected = entry;
+        if (entry) markDiscovered(entry.id);
+        renderInspector(entry);
+        renderList();
+      };
+
+      if (searchEl) {
+        searchEl.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderList();
+        });
+      }
+      if (tabAllEl && tabLogEl) {
+        tabAllEl.addEventListener('click', () => {
+          showLogOnly = false;
+          tabAllEl.classList.add('active');
+          tabLogEl.classList.remove('active');
+          renderList();
+        });
+        tabLogEl.addEventListener('click', () => {
+          showLogOnly = true;
+          tabLogEl.classList.add('active');
+          tabAllEl.classList.remove('active');
+          renderList();
+        });
+      }
+
+      // 3D Click-to-Select Raycasting
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let downX = 0, downY = 0;
+
+      const canvas = renderer.domElement;
+      const onPointerDown = (e) => { downX = e.clientX; downY = e.clientY; };
+      const onPointerUp = (e) => {
+        if (document.pointerLockElement === canvas) return;
+        if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+        pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+
+        const entries = registry.getAll();
+        const roots = entries.filter((item) => item.object).map((item) => item.object);
+        const hits = raycaster.intersectObjects(roots, true);
+        if (hits.length > 0) {
+          let obj = hits[0].object;
+          while (obj) {
+            const found = entries.find((item) => item.object === obj);
+            if (found) {
+              ui.selectObject(found.id);
+              break;
+            }
+            obj = obj.parent;
+          }
+        }
+      };
+      canvas.addEventListener('pointerdown', onPointerDown);
+      canvas.addEventListener('pointerup', onPointerUp);
+
+      const offAdded = events.on('registry:added', () => renderList());
+      const offSelected = events.on('object:selected', (entry) => {
+        if (entry) {
+          currentSelected = entry;
+          markDiscovered(entry.id);
+          renderInspector(entry);
+          renderList();
+        }
+      });
+      const offWarpEnd = events.on('navigation:warpEnd', (data) => {
+        if (data && data.id) {
+          markDiscovered(data.id);
+          renderList();
+        }
+      });
+
+      renderCategories();
+      renderList();
+
+      return {
+        update() {},
+        dispose() {
+          canvas.removeEventListener('pointerdown', onPointerDown);
+          canvas.removeEventListener('pointerup', onPointerUp);
+          offAdded();
+          offSelected();
+          offWarpEnd();
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('cosmic-atlas', installCosmicAtlas);
+    } else {
+      window.__ABYSSAL_PREVIEW_ATLAS__ = installCosmicAtlas;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_ATLAS__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 8, 28);
+      camera.lookAt(0, 0, 0);
+
+      const map = new Map();
+      const listeners = new Map();
+      const events = {
+        on(n, cb) { if (!listeners.has(n)) listeners.set(n, new Set()); listeners.get(n).add(cb); return () => {}; },
+        emit(n, d) { (listeners.get(n) || []).forEach((cb) => cb(d)); }
+      };
+      const registry = {
+        register(d) { map.set(d.id, d); events.emit('registry:added', d); return d; },
+        get(id) { return map.get(id); },
+        getAll() { return Array.from(map.values()); }
+      };
+      const ui = {
+        roots: { rightPanel: document.getElementById('preview-right') },
+        selectObject(id) { const e = map.get(id); events.emit('object:selected', e); return e; },
+        showDetails() {}
+      };
+      const navigation = { focusObject: (id) => console.log('Focus', id) };
+
+      const sphere1 = new THREE.Mesh(new THREE.SphereGeometry(2.5, 24, 18), new THREE.MeshBasicMaterial({ color: 0x4de8e0 }));
+      sphere1.position.set(-6, 0, 0);
+      scene.add(sphere1);
+
+      const sphere2 = new THREE.Mesh(new THREE.SphereGeometry(2.0, 24, 18), new THREE.MeshBasicMaterial({ color: 0x8b6cff }));
+      sphere2.position.set(5, 1, -2);
+      scene.add(sphere2);
+
+      registry.register({ id: 'pelagia', name: 'Pelagia', type: 'Ocean Planet', category: 'Planets', system: 'Nacre System', credibility: 'Observed', object: sphere1, description: 'An abyssal ocean world.', facts: ['88% water'], tags: ['ocean'] });
+      registry.register({ id: 'the-quiet-engine', name: 'The Quiet Engine', type: 'Black Hole', category: 'Black holes', system: 'Deep Void', credibility: 'Observed', object: sphere2, description: 'Please maintain a respectful distance.', facts: ['Massive singularity'], tags: ['black hole'] });
+
+      window.__ABYSSAL_PREVIEW_ATLAS__({ THREE, scene, camera, renderer, registry, events, navigation, ui });
+
+      function loop() {
+        requestAnimationFrame(loop);
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

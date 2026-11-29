@@ -1,0 +1,171 @@
+{
+  "schemaVersion": "2.0",
+  "project": "Abyssal Garden",
+  "generatedDate": "2026-11-29",
+  "coordinateConventions": {
+    "solarSystemRenderFormula": "r_render = 10.0 + 26.0 * (AU ^ 0.62)",
+    "floatingOrigin": "Float64 canonical universe coordinates rebased dynamically to camera sector",
+    "layers": ["real", "theoretical", "imaginary"]
+  },
+  "sources": [
+    { "name": "NASA NSSDCA Planetary Fact Sheets", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_ratio.html" },
+    { "name": "NASA NSSDCA Asteroid Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html" },
+    { "name": "NASA Solar System Exploration", "url": "https://science.nasa.gov/solar-system/" },
+    { "name": "NASA Exoplanet Archive (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/" },
+    { "name": "NASA Exoplanet Catalog - Kepler-16b", "url": "https://science.nasa.gov/exoplanet-catalog/kepler-16-b/" },
+    { "name": "NASA Science - Alpha Centauri", "url": "https://science.nasa.gov/universe/stars/alpha-centauri/" },
+    { "name": "NASA Science - Milky Way & Andromeda", "url": "https://science.nasa.gov/universe/galaxies/andromeda-galaxy-m31/" },
+    { "name": "NASA Science - Messier 87", "url": "https://science.nasa.gov/universe/black-holes/m87/" },
+    { "name": "ESO Press Releases (EHT M87*, Sgr A*, HL Tauri, M33, Magellanic Clouds)", "url": "https://www.eso.org/public/news/eso2208/" },
+    { "name": "Event Horizon Telescope Collaboration", "url": "https://eventhorizontelescope.org/press-release-april-10-2019" },
+    { "name": "LIGO Caltech GW150914", "url": "https://www.ligo.caltech.edu/news/ligo20160211" },
+    { "name": "Morris & Thorne (1988) / DNEG Ray-Traced Wormhole Optics", "url": "https://www.iau.org/public/themes/measuring_the_universe/" }
+  ],
+  "solarSystem": {
+    "canonical": [4200, 120, 2600],
+    "distanceLy": 0,
+    "star": { "id": "sun", "name": "Sun (Sol)", "spectral": "G2V", "teffK": 5778, "massSolar": 1.0, "radiusKm": 696340 },
+    "planets": [
+      { "id": "mercury", "name": "Mercury", "au": 0.387, "periodDays": 88.0, "e": 0.206, "iDeg": 7.0, "tiltDeg": 0.03 },
+      { "id": "venus", "name": "Venus", "au": 0.723, "periodDays": 224.7, "e": 0.007, "iDeg": 3.39, "tiltDeg": 177.3 },
+      { "id": "earth", "name": "Earth", "au": 1.000, "periodDays": 365.25, "e": 0.017, "iDeg": 0.0, "tiltDeg": 23.44, "moons": [{ "id": "moon", "name": "Moon", "km": 384400, "periodDays": 27.322, "e": 0.0549, "iDeg": 5.145 }] },
+      { "id": "mars", "name": "Mars", "au": 1.524, "periodDays": 687.0, "e": 0.094, "iDeg": 1.85, "tiltDeg": 25.19 },
+      { "id": "ceres", "name": "Ceres", "au": 2.77, "periodDays": 1680.0, "e": 0.076, "iDeg": 10.6, "tiltDeg": 4.0, "type": "dwarf" },
+      { "id": "jupiter", "name": "Jupiter", "au": 5.20, "periodDays": 4331.0, "e": 0.049, "iDeg": 1.31, "tiltDeg": 3.13, "moons": [
+        { "id": "io", "name": "Io", "km": 421700, "periodDays": 1.769 },
+        { "id": "europa", "name": "Europa", "km": 671034, "periodDays": 3.551 },
+        { "id": "ganymede", "name": "Ganymede", "km": 1070412, "periodDays": 7.155 },
+        { "id": "callisto", "name": "Callisto", "km": 1882700, "periodDays": 16.689 }
+      ]},
+      { "id": "saturn", "name": "Saturn", "au": 9.57, "periodDays": 10747.0, "e": 0.052, "iDeg": 2.49, "tiltDeg": 26.73, "moons": [
+        { "id": "enceladus", "name": "Enceladus", "km": 238037, "periodDays": 1.37 },
+        { "id": "titan", "name": "Titan", "km": 1221870, "periodDays": 15.95 }
+      ]},
+      { "id": "uranus", "name": "Uranus", "au": 19.17, "periodDays": 30589.0, "e": 0.047, "iDeg": 0.77, "tiltDeg": 97.77 },
+      { "id": "neptune", "name": "Neptune", "au": 30.18, "periodDays": 59800.0, "e": 0.010, "iDeg": 1.77, "tiltDeg": 28.32 },
+      { "id": "pluto", "name": "Pluto", "au": 39.48, "periodDays": 90560.0, "e": 0.249, "iDeg": 17.16, "tiltDeg": 122.5, "type": "dwarf", "moons": [
+        { "id": "charon", "name": "Charon", "km": 19640, "periodDays": 6.387 }
+      ]}
+    ],
+    "belts": [
+      { "id": "solar-asteroid-belt", "name": "Main Asteroid Belt", "innerAU": 2.2, "outerAU": 3.2 },
+      { "id": "kuiper-belt", "name": "Kuiper Belt", "innerAU": 30.0, "outerAU": 50.0 }
+    ]
+  },
+  "realStarAndExoplanetSystems": [
+    {
+      "id": "alpha-centauri", "name": "Alpha Centauri", "distanceLy": 4.34, "canonical": [5200, 210, 3400],
+      "binary": { "aAU": 23.5, "e": 0.518, "periodDays": 29187, "star1": { "id": "alpha-centauri-a", "massSolar": 1.10, "spectral": "G2V", "teffK": 5790 }, "star2": { "id": "alpha-centauri-b", "massSolar": 0.91, "spectral": "K1V", "teffK": 5260 } },
+      "companion": { "id": "proxima-centauri", "massSolar": 0.12, "spectral": "M5.5Ve", "teffK": 3042, "distanceLy": 4.24, "planets": [
+        { "id": "proxima-d", "name": "Proxima Centauri d", "au": 0.029, "periodDays": 5.12 },
+        { "id": "proxima-b", "name": "Proxima Centauri b", "au": 0.0485, "periodDays": 11.186 }
+      ]}
+    },
+    {
+      "id": "sirius", "name": "Sirius", "distanceLy": 8.6, "canonical": [3100, -160, 4100],
+      "binary": { "aAU": 19.8, "e": 0.59, "periodDays": 18310, "star1": { "id": "sirius-a", "massSolar": 2.06, "spectral": "A1V", "teffK": 9940 }, "star2": { "id": "sirius-b", "massSolar": 1.00, "spectral": "DA2", "teffK": 25200 } }
+    },
+    {
+      "id": "albireo", "name": "Albireo", "distanceLy": 430, "canonical": [7100, 490, 3800],
+      "binary": { "aAU": 400, "e": 0.2, "periodDays": 36500, "star1": { "id": "albireo-a", "massSolar": 5.0, "spectral": "K2II", "teffK": 4270 }, "star2": { "id": "albireo-b", "massSolar": 3.7, "spectral": "B8Ve", "teffK": 13200 } }
+    },
+    {
+      "id": "trappist-1", "name": "TRAPPIST-1", "distanceLy": 40.7, "canonical": [6600, -320, 1900],
+      "star": { "id": "trappist-1", "massSolar": 0.0898, "spectral": "M8V", "teffK": 2566 },
+      "planets": [
+        { "id": "trappist-1b", "au": 0.0115, "periodDays": 1.51, "re": 1.12 },
+        { "id": "trappist-1c", "au": 0.0158, "periodDays": 2.42, "re": 1.10 },
+        { "id": "trappist-1d", "au": 0.0223, "periodDays": 4.05, "re": 0.79 },
+        { "id": "trappist-1e", "au": 0.0293, "periodDays": 6.10, "re": 0.92 },
+        { "id": "trappist-1f", "au": 0.0385, "periodDays": 9.21, "re": 1.05 },
+        { "id": "trappist-1g", "au": 0.0468, "periodDays": 12.35, "re": 1.13 },
+        { "id": "trappist-1h", "au": 0.0619, "periodDays": 18.77, "re": 0.77 }
+      ]
+    },
+    {
+      "id": "55-cancri", "name": "55 Cancri (Copernicus)", "distanceLy": 41.0, "canonical": [5850, -520, 5400],
+      "star": { "id": "55-cancri-a", "massSolar": 0.905, "spectral": "G8V", "teffK": 5196 },
+      "planets": [
+        { "id": "55-cancri-e", "name": "55 Cancri e (Janssen)", "au": 0.0154, "periodDays": 0.737 },
+        { "id": "55-cancri-b", "name": "55 Cancri b (Galileo)", "au": 0.113, "periodDays": 14.65 },
+        { "id": "55-cancri-c", "name": "55 Cancri c (Brahe)", "au": 0.240, "periodDays": 44.4 },
+        { "id": "55-cancri-f", "name": "55 Cancri f (Harriot)", "au": 0.781, "periodDays": 260.0 },
+        { "id": "55-cancri-d", "name": "55 Cancri d (Lipperhey)", "au": 5.74, "periodDays": 4825.0 }
+      ]
+    },
+    {
+      "id": "hd-189733", "name": "HD 189733", "distanceLy": 64.5, "canonical": [4800, 620, 7200],
+      "star": { "id": "hd-189733", "massSolar": 0.82, "spectral": "K1.5V", "teffK": 5050 },
+      "planets": [{ "id": "hd-189733b", "name": "HD 189733 b", "au": 0.031, "periodDays": 2.219 }]
+    },
+    {
+      "id": "hr-8799", "name": "HR 8799", "distanceLy": 133, "canonical": [7900, -820, 6700],
+      "star": { "id": "hr-8799", "massSolar": 1.47, "spectral": "F0V", "teffK": 7430 },
+      "planets": [
+        { "id": "hr-8799e", "au": 16.4, "periodDays": 17500 },
+        { "id": "hr-8799d", "au": 27.0, "periodDays": 36500 },
+        { "id": "hr-8799c", "au": 42.0, "periodDays": 69350 },
+        { "id": "hr-8799b", "au": 68.0, "periodDays": 164250 }
+      ]
+    },
+    {
+      "id": "kepler-16", "name": "Kepler-16", "distanceLy": 245, "canonical": [8400, 650, -1400],
+      "binary": { "aAU": 0.224, "e": 0.16, "periodDays": 41.08, "star1": { "id": "kepler-16a", "massSolar": 0.69, "spectral": "K5V", "teffK": 4450 }, "star2": { "id": "kepler-16b-star", "massSolar": 0.20, "spectral": "M3V", "teffK": 3311 } },
+      "planets": [{ "id": "kepler-16b", "name": "Kepler-16b", "au": 0.705, "periodDays": 228.78 }]
+    },
+    {
+      "id": "kepler-47", "name": "Kepler-47", "distanceLy": 3340, "canonical": [11200, 1100, -2900],
+      "binary": { "aAU": 0.081, "e": 0.02, "periodDays": 7.45, "star1": { "id": "kepler-47a", "massSolar": 1.04, "spectral": "G2V", "teffK": 5636 }, "star2": { "id": "kepler-47b-star", "massSolar": 0.36, "spectral": "M3V", "teffK": 3357 } },
+      "planets": [
+        { "id": "kepler-47b", "au": 0.296, "periodDays": 49.5 },
+        { "id": "kepler-47d", "au": 0.699, "periodDays": 187.4 },
+        { "id": "kepler-47c", "au": 0.964, "periodDays": 303.2 }
+      ]
+    },
+    {
+      "id": "kepler-186", "name": "Kepler-186", "distanceLy": 582, "canonical": [9600, -450, 2100],
+      "star": { "id": "kepler-186", "massSolar": 0.54, "spectral": "M1V", "teffK": 3755 },
+      "planets": [{ "id": "kepler-186f", "name": "Kepler-186f", "au": 0.432, "periodDays": 129.9 }]
+    },
+    {
+      "id": "psr-b1257-12", "name": "PSR B1257+12 (Lich)", "distanceLy": 2300, "canonical": [13200, 1450, 3200],
+      "pulsar": { "id": "psr-b1257-12", "periodMs": 6.22, "massSolar": 1.4 },
+      "planets": [
+        { "id": "draugr", "name": "Draugr (PSR B1257+12 b)", "au": 0.19, "periodDays": 25.26 },
+        { "id": "poltergeist", "name": "Poltergeist (PSR B1257+12 c)", "au": 0.36, "periodDays": 66.54 },
+        { "id": "phobetor", "name": "Phobetor (PSR B1257+12 d)", "au": 0.46, "periodDays": 98.2 }
+      ]
+    }
+  ],
+  "realExtremeAndGalaxies": {
+    "extreme": [
+      { "id": "hl-tauri", "type": "protostar", "distanceLy": 450, "canonical": [9100, 940, 4600] },
+      { "id": "betelgeuse", "type": "red-supergiant", "distanceLy": 600, "canonical": [10200, -680, 5200] },
+      { "id": "rigel", "type": "blue-supergiant", "distanceLy": 860, "canonical": [11400, -920, 6100] },
+      { "id": "crab-pulsar", "type": "pulsar-nebula", "distanceLy": 6500, "canonical": [14500, 1200, 6800] },
+      { "id": "cygnus-x1", "type": "xray-binary-bh", "distanceLy": 7200, "canonical": [15800, 820, -4500], "bhMassSolar": 21.2, "starMassSolar": 40.0, "periodDays": 5.6, "au": 0.2 },
+      { "id": "wr-124", "type": "wolf-rayet", "distanceLy": 15000, "canonical": [19200, 1450, -8200] },
+      { "id": "sagittarius-a-star", "type": "smbh", "distanceLy": 27000, "massSolar": 4300000, "canonical": [24000, -300, -18000] },
+      { "id": "sgr-1806-20", "type": "magnetar", "distanceLy": 46000, "canonical": [28500, -520, -21400] }
+    ],
+    "galaxies": [
+      { "id": "milky-way", "name": "Milky Way", "morphology": "SBbc", "diameterLy": 105000, "canonical": [24000, -300, -18000] },
+      { "id": "lmc", "name": "Large Magellanic Cloud", "morphology": "SB(s)m", "distanceLy": 163000, "diameterLy": 32200, "canonical": [-95000, -82000, 105000] },
+      { "id": "smc", "name": "Small Magellanic Cloud", "morphology": "SB(s)m pec", "distanceLy": 200000, "diameterLy": 18900, "canonical": [-128000, -96000, 126000] },
+      { "id": "andromeda-m31", "name": "Andromeda Galaxy (M31)", "morphology": "SAB(s)b", "distanceMly": 2.54, "diameterLy": 152000, "canonical": [420000, 140000, -680000] },
+      { "id": "triangulum-m33", "name": "Triangulum Galaxy (M33)", "morphology": "SA(s)cd", "distanceMly": 2.73, "diameterLy": 60000, "canonical": [540000, 65000, -760000] },
+      { "id": "centaurus-a", "name": "Centaurus A (NGC 5128)", "morphology": "S0/pec Active Radio", "distanceMly": 12.0, "diameterLy": 100000, "canonical": [-480000, -220000, -880000] },
+      { "id": "sombrero-m104", "name": "Sombrero Galaxy (M104)", "morphology": "SA(s)a Edge-On Bulge", "distanceMly": 31.0, "diameterLy": 100000, "canonical": [880000, -180000, -1450000] },
+      { "id": "whirlpool-m51", "name": "Whirlpool Galaxy (M51 + NGC 5195)", "morphology": "SA(s)bc pec Interacting", "distanceMly": 31.0, "diameterLy": 77000, "canonical": [1180000, 290000, -1620000] },
+      { "id": "messier-87", "name": "Messier 87 (Virgo A)", "morphology": "E+0-1 pec + Jet", "distanceMly": 54.5, "diameterLy": 126000, "canonical": [-1400000, -350000, -2400000] },
+      { "id": "hoags-object", "name": "Hoag's Object", "morphology": "Ring Galaxy (RP)E0", "distanceMly": 600.0, "diameterLy": 120000, "canonical": [1950000, 480000, -2950000] }
+    ]
+  },
+  "theoreticalSystems": [
+    { "id": "morris-thorne-throat", "name": "Morris-Thorne Spacetime Throat", "type": "Spherical Traversable Wormhole", "canonical": [14600, -950, -13500] },
+    { "id": "gargantua-blanet-system", "name": "Gargantua-Class Relativistic Horizon", "type": "Kerr SMBH + ISCO Blanets", "canonical": [-18500, 1400, -19800] },
+    { "id": "the-seam", "name": "The Seam", "type": "Einstein-Rosen Funnel", "canonical": [-1300, 300, 500] },
+    { "id": "counter-sink", "name": "Counter-Sink", "type": "White Hole", "canonical": [2200, 300, -900] },
+    { "id": "the-cold-threshold", "name": "The Cold Threshold", "type": "Tidal Disruption Event", "canonical": [32000, 4200, 16500] }
+  ]
+}

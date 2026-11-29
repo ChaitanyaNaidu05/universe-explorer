@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ABYSSAL GARDEN — Core Universe Engine</title>
+  <style>
+    :root {
+      --bg-void: #03060d;
+      --bg-panel: rgba(6, 13, 24, 0.72);
+      --bg-panel-hover: rgba(11, 22, 40, 0.86);
+      --border-subtle: rgba(77, 232, 224, 0.16);
+      --border-glow: rgba(77, 232, 224, 0.42);
+      --accent-cyan: #4de8e0;
+      --accent-teal: #1fa8b8;
+      --accent-violet: #8b6cff;
+      --accent-gold: #e8b95a;
+      --text-primary: #e6f2f5;
+      --text-secondary: rgba(206, 228, 235, 0.7);
+      --text-muted: rgba(164, 195, 208, 0.46);
+      --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+      --font-mono: 'Consolas', 'Cascadia Code', 'SFMono-Regular', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    #abyssal-canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 45%, #081426 0%, #03060d 72%, #010307 100%);
+    }
+
+    #abyssal-canvas-container canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      outline: none;
+      touch-action: none;
+    }
+
+    /* HUD Overlay Layer */
+    #abyssal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px 20px;
+    }
+
+    .hud-glass {
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(77, 232, 224, 0.08);
+      pointer-events: auto;
+    }
+
+    /* Top Bar */
+    .hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .brand-block {
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      color: var(--accent-cyan);
+      text-shadow: 0 0 16px rgba(77, 232, 224, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .clock-block {
+      padding: 10px 16px;
+      text-align: right;
+      min-width: 210px;
+    }
+
+    .clock-days {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent-gold);
+      letter-spacing: 0.06em;
+    }
+
+    .clock-status {
+      margin-top: 3px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 8px var(--accent-cyan);
+    }
+
+    .status-dot.paused {
+      background: var(--accent-gold);
+      box-shadow: 0 0 8px var(--accent-gold);
+    }
+
+    /* Middle Side Panels */
+    .hud-middle {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 16px;
+      margin: 14px 0;
+      min-height: 0;
+      pointer-events: none;
+    }
+
+    #abyssal-left-panel,
+    #abyssal-right-panel {
+      width: 290px;
+      max-width: calc(50vw - 24px);
+      max-height: 100%;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    #abyssal-left-panel::-webkit-scrollbar,
+    #abyssal-right-panel::-webkit-scrollbar {
+      width: 5px;
+    }
+    #abyssal-left-panel::-webkit-scrollbar-thumb,
+    #abyssal-right-panel::-webkit-scrollbar-thumb {
+      background: rgba(77, 232, 224, 0.25);
+      border-radius: 4px;
+    }
+
+    .panel-header {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-placeholder {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .detail-type {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-violet);
+      margin-bottom: 8px;
+    }
+
+    .detail-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .detail-facts {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 10px;
+    }
+
+    .detail-facts li {
+      font-size: 12px;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 2px solid var(--accent-teal);
+    }
+
+    .key-hints {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 6px 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .key-badge {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(77, 232, 224, 0.1);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+      color: var(--accent-cyan);
+      text-align: center;
+    }
+
+    /* Bottom Bar */
+    #abyssal-bottom-panel {
+      align-self: center;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .hud-btn {
+      background: rgba(77, 232, 224, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .hud-btn:hover {
+      background: rgba(77, 232, 224, 0.18);
+      border-color: var(--border-glow);
+    }
+
+    .hud-btn.active {
+      background: rgba(77, 232, 224, 0.24);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+      box-shadow: 0 0 12px rgba(77, 232, 224, 0.25);
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 18px;
+      background: var(--border-subtle);
+    }
+
+    .flight-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Crosshair */
+    #abyssal-crosshair {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 9;
+      opacity: 0.55;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #abyssal-crosshair::before,
+    #abyssal-crosshair::after {
+      content: '';
+      position: absolute;
+      background: var(--accent-cyan);
+    }
+
+    #abyssal-crosshair::before {
+      left: 50%;
+      top: 2px;
+      bottom: 2px;
+      width: 1px;
+      transform: translateX(-50%);
+    }
+
+    #abyssal-crosshair::after {
+      top: 50%;
+      left: 2px;
+      right: 2px;
+      height: 1px;
+      transform: translateY(-50%);
+    }
+
+    #abyssal-crosshair.locked {
+      opacity: 0.9;
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+
+    /* Toast Notification */
+    #abyssal-toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 20;
+      padding: 8px 18px;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #abyssal-toast.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Touch Controls */
+    #mobile-touch-pad {
+      display: none;
+      position: fixed;
+      left: 16px;
+      bottom: 74px;
+      z-index: 15;
+      pointer-events: auto;
+      grid-template-columns: repeat(3, 42px);
+      grid-template-rows: repeat(3, 42px);
+      gap: 4px;
+    }
+
+    .touch-btn {
+      background: rgba(6, 13, 24, 0.76);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-cyan);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .touch-btn:active {
+      background: rgba(77, 232, 224, 0.25);
+    }
+
+    /* WebGL Failure Screen */
+    #webgl-fallback {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: var(--bg-void);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #webgl-fallback .fallback-card {
+      max-width: 460px;
+      padding: 28px;
+    }
+
+    #webgl-fallback h2 {
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      font-size: 18px;
+      letter-spacing: 0.1em;
+    }
+
+    #webgl-fallback p {
+      color: var(--text-secondary);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 820px) {
+      #abyssal-overlay {
+        padding: 10px;
+      }
+      .hud-middle {
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      #abyssal-left-panel,
+      #abyssal-right-panel {
+        width: 100%;
+        max-width: 100%;
+        max-height: 160px;
+      }
+      #abyssal-left-panel {
+        display: none;
+      }
+      #mobile-touch-pad {
+        display: grid;
+      }
+    }
+  </style>
+
+  <!-- Three.js 0.170.0 via CDN Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="abyssal-canvas-container"></div>
+  <div id="abyssal-crosshair"></div>
+  <div id="abyssal-toast" class="hud-glass"></div>
+
+  <div id="abyssal-overlay">
+    <!-- Top HUD -->
+    <div class="hud-top">
+      <div class="hud-glass brand-block">
+        <div class="brand-title">ABYSSAL GARDEN</div>
+        <div class="brand-sub">Deep-Space Observatory · Core Engine</div>
+      </div>
+
+      <div class="hud-glass clock-block">
+        <div class="clock-days" id="hud-sim-days">DAY 0.00</div>
+        <div class="clock-status">
+          <span class="status-dot" id="hud-status-dot"></span>
+          <span id="hud-clock-state">RUNNING · 1x</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle Side Panels -->
+    <div class="hud-middle">
+      <aside id="abyssal-left-panel" class="hud-glass">
+        <div class="panel-header">
+          <span>Navigation</span>
+          <span style="color: var(--text-muted); font-size: 10px;">CORE</span>
+        </div>
+        <div class="panel-placeholder">
+          Click the viewport to engage mouse-look, or drag to steer.
+        </div>
+        <div class="key-hints">
+          <span class="key-badge">W A S D</span><span>Thrust / Strafe</span>
+          <span class="key-badge">SPACE / C</span><span>Ascend / Descend</span>
+          <span class="key-badge">SHIFT</span><span>Boost Thrusters</span>
+          <span class="key-badge">WHEEL</span><span>Adjust Cruise Speed</span>
+          <span class="key-badge">ESC</span><span>Release Pointer Lock</span>
+        </div>
+      </aside>
+
+      <aside id="abyssal-right-panel" class="hud-glass">
+        <div class="panel-header">
+          <span>Object Inspector</span>
+          <span style="color: var(--text-muted); font-size: 10px;">ATLAS</span>
+        </div>
+        <div id="inspector-content" class="panel-placeholder">
+          No celestial object selected. Registered discoveries will appear here.
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Time & Flight Bar -->
+    <div id="abyssal-bottom-panel" class="hud-glass">
+      <button class="hud-btn" id="btn-pause">PAUSE</button>
+      <div class="hud-divider"></div>
+      <button class="hud-btn speed-btn" data-speed="0.1">0.1x</button>
+      <button class="hud-btn speed-btn active" data-speed="1">1x</button>
+      <button class="hud-btn speed-btn" data-speed="10">10x</button>
+      <button class="hud-btn speed-btn" data-speed="50">50x</button>
+      <button class="hud-btn speed-btn" data-speed="200">200x</button>
+      <div class="hud-divider"></div>
+      <div class="flight-pill">
+        <span id="hud-flight-mode">FREE FLIGHT</span>
+        <span>·</span>
+        <span id="hud-flight-speed">SPD 24.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls -->
+  <div id="mobile-touch-pad">
+    <div></div>
+    <button class="touch-btn" data-move="forward">▲</button>
+    <button class="touch-btn" data-move="up">↑</button>
+    <button class="touch-btn" data-move="left">◀</button>
+    <button class="touch-btn" data-move="backward">▼</button>
+    <button class="touch-btn" data-move="right">▶</button>
+    <div></div>
+    <div></div>
+    <button class="touch-btn" data-move="down">↓</button>
+  </div>
+
+  <!-- WebGL Failure Fallback -->
+  <div id="webgl-fallback">
+    <div class="hud-glass fallback-card">
+      <h2>WEBGL UNAVAILABLE</h2>
+      <p>
+        Abyssal Garden requires WebGL to render its 3D cosmic environment.
+        Please enable hardware acceleration or try a modern browser.
+      </p>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- CORE UNIVERSE ENGINE                                                -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    (function initAbyssalCore() {
+      const container = document.getElementById('abyssal-canvas-container');
+      const fallbackEl = document.getElementById('webgl-fallback');
+
+      // 1. Renderer with graceful WebGL failure handling
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({
+          antialias: true,
+          powerPreference: 'high-performance',
+          alpha: false
+        });
+      } catch (err) {
+        console.error('WebGL initialization failed:', err);
+        fallbackEl.style.display = 'flex';
+        return;
+      }
+
+      if (!renderer.getContext()) {
+        fallbackEl.style.display = 'flex';
+        return;
+      }
+
+      const maxDpr = 2;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.05;
+      renderer.shadowMap.enabled = false; // Avoid expensive shadow passes by default
+      container.appendChild(renderer.domElement);
+
+      // 2. Shared Scene & Perspective Camera
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+      scene.fog = new THREE.FogExp2(0x03060d, 0.00018);
+
+      const camera = new THREE.PerspectiveCamera(
+        60,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        25000
+      );
+      camera.position.set(0, 28, 85);
+      camera.lookAt(0, 0, 0);
+
+      // Temporary deep-space reference starfield (removed automatically if deep-space module loads)
+      const tempStarCount = 1200;
+      const tempPos = new Float32Array(tempStarCount * 3);
+      for (let i = 0; i < tempStarCount; i++) {
+        const r = 1200 + Math.random() * 2500;
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        tempPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        tempPos[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        tempPos[i * 3 + 2] = r * Math.cos(phi);
+      }
+      const tempStarGeo = new THREE.BufferGeometry();
+      tempStarGeo.setAttribute('position', new THREE.BufferAttribute(tempPos, 3));
+      const tempStarMat = new THREE.PointsMaterial({
+        color: 0x8ad8e6,
+        size: 2.2,
+        sizeAttenuation: true,
+        transparent: true,
+        opacity: 0.65
+      });
+      const tempStars = new THREE.Points(tempStarGeo, tempStarMat);
+      tempStars.name = 'core-temp-stars';
+      scene.add(tempStars);
+
+      // 3. Shared Config
+      const config = {
+        PRIMARY_SYSTEM_ORIGIN: new THREE.Vector3(0, 0, 0),
+        DEFAULT_CAMERA_POS: new THREE.Vector3(0, 28, 85),
+        DEFAULT_MOVE_SPEED: 24,
+        MIN_MOVE_SPEED: 2,
+        MAX_MOVE_SPEED: 450,
+        BOOST_MULTIPLIER: 3.2,
+        DAYS_PER_REAL_SECOND: 1.0,
+        PALETTE: {
+          void: 0x03060d,
+          cyan: 0x4de8e0,
+          teal: 0x1fa8b8,
+          violet: 0x8b6cff,
+          gold: 0xe8b95a
+        }
+      };
+
+      // 4. Shared Event System
+      const listeners = new Map();
+      const events = {
+        on(eventName, callback) {
+          if (!listeners.has(eventName)) listeners.set(eventName, new Set());
+          listeners.get(eventName).add(callback);
+          return () => events.off(eventName, callback);
+        },
+        off(eventName, callback) {
+          const set = listeners.get(eventName);
+          if (set) set.delete(callback);
+        },
+        emit(eventName, data) {
+          const set = listeners.get(eventName);
+          if (!set) return;
+          for (const cb of set) {
+            try {
+              cb(data);
+            } catch (err) {
+              console.error(`Error in event listener for "${eventName}":`, err);
+            }
+          }
+        }
+      };
+
+      // 5. Simulation Clock
+      const time = {
+        simDays: 0,
+        speed: 1,
+        paused: false,
+        setSpeed(value) {
+          const v = Number(value);
+          if (!Number.isFinite(v) || v < 0) return;
+          time.speed = v;
+          events.emit('time:speed', { speed: time.speed });
+          updateClockUI();
+        },
+        setPaused(value) {
+          time.paused = Boolean(value);
+          events.emit('time:paused', { paused: time.paused });
+          updateClockUI();
+        }
+      };
+
+      // 6. Object Registry
+      const objectMap = new Map();
+      let selectedObjectId = null;
+
+      const registry = {
+        register(data) {
+          if (!data || !data.id) {
+            throw new Error('ABYSSAL.registerObject requires an object with a unique "id".');
+          }
+          const entry = {
+            facts: [],
+            tags: [],
+            description: '',
+            type: 'unknown',
+            ...data
+          };
+          objectMap.set(entry.id, entry);
+          events.emit('registry:added', entry);
+          return entry;
+        },
+        get(id) {
+          return objectMap.get(id) || null;
+        },
+        getAll() {
+          return Array.from(objectMap.values());
+        },
+        has(id) {
+          return objectMap.has(id);
+        },
+        remove(id) {
+          const removed = objectMap.delete(id);
+          if (removed) events.emit('registry:removed', { id });
+          return removed;
+        }
+      };
+
+      // 7. Navigation Controller (Smooth 6DOF First-Person + Flight Interpolation)
+      const euler = new THREE.Euler(0, 0, 0, 'YXZ');
+      euler.setFromQuaternion(camera.quaternion);
+      let targetYaw = euler.y;
+      let targetPitch = euler.x;
+
+      let moveSpeed = config.DEFAULT_MOVE_SPEED;
+      const velocity = new THREE.Vector3();
+      const keyState = Object.create(null);
+      const touchState = Object.create(null);
+
+      let activeFlight = null; // { startPos, endPos, startQuat, endQuat, elapsed, duration }
+      let isPointerLocked = false;
+      let isDragging = false;
+      let lastPointerX = 0;
+      let lastPointerY = 0;
+
+      const forwardVec = new THREE.Vector3();
+      const rightVec = new THREE.Vector3();
+      const upVec = new THREE.Vector3(0, 1, 0);
+      const wishDir = new THREE.Vector3();
+
+      function syncEulerFromCamera() {
+        euler.setFromQuaternion(camera.quaternion, 'YXZ');
+        targetYaw = euler.y;
+        targetPitch = euler.x;
+      }
+
+      const navigation = {
+        flyTo({ position, target, duration = 2.0 }) {
+          const endPos = position instanceof THREE.Vector3
+            ? position.clone()
+            : new THREE.Vector3(position.x, position.y, position.z);
+
+          let endQuat;
+          if (target) {
+            const targetVec = target instanceof THREE.Vector3
+              ? target
+              : new THREE.Vector3(target.x, target.y, target.z);
+            const lookMat = new THREE.Matrix4().lookAt(endPos, targetVec, new THREE.Vector3(0, 1, 0));
+            endQuat = new THREE.Quaternion().setFromRotationMatrix(lookMat);
+          } else {
+            endQuat = camera.quaternion.clone();
+          }
+
+          activeFlight = {
+            startPos: camera.position.clone(),
+            endPos,
+            startQuat: camera.quaternion.clone(),
+            endQuat,
+            elapsed: 0,
+            duration: Math.max(0.1, duration)
+          };
+          velocity.set(0, 0, 0);
+          events.emit('navigation:flightStart', { position: endPos, duration: activeFlight.duration });
+          updateFlightUI();
+        },
+        focusObject(id) {
+          const entry = registry.get(id);
+          if (!entry || !entry.object) {
+            ui.notify(`Object "${id}" not found.`);
+            return false;
+          }
+          const worldPos = new THREE.Vector3();
+          entry.object.getWorldPosition(worldPos);
+          const offsetDir = camera.position.clone().sub(worldPos);
+          if (offsetDir.lengthSq() < 0.001) offsetDir.set(0, 0.3, 1);
+          offsetDir.normalize();
+
+          const viewDist = Math.max(8, (entry.viewDistance || 14));
+          const dest = worldPos.clone().addScaledVector(offsetDir, viewDist);
+          navigation.flyTo({ position: dest, target: worldPos, duration: 1.8 });
+          return true;
+        },
+        cancelFlight() {
+          if (activeFlight) {
+            activeFlight = null;
+            syncEulerFromCamera();
+            events.emit('navigation:flightCancelled', {});
+            updateFlightUI();
+          }
+        },
+        getMoveSpeed() {
+          return moveSpeed;
+        },
+        setMoveSpeed(spd) {
+          moveSpeed = THREE.MathUtils.clamp(spd, config.MIN_MOVE_SPEED, config.MAX_MOVE_SPEED);
+          updateFlightUI();
+        },
+        isFlying() {
+          return Boolean(activeFlight);
+        }
+      };
+
+      // Input Listeners
+      const canvasEl = renderer.domElement;
+
+      canvasEl.addEventListener('click', () => {
+        if (!isPointerLocked && canvasEl.requestPointerLock) {
+          canvasEl.requestPointerLock();
+        }
+      });
+
+      document.addEventListener('pointerlockchange', () => {
+        isPointerLocked = document.pointerLockElement === canvasEl;
+        document.getElementById('abyssal-crosshair').classList.toggle('locked', isPointerLocked);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (isPointerLocked) {
+          navigation.cancelFlight();
+          targetYaw -= e.movementX * 0.0022;
+          targetPitch -= e.movementY * 0.0022;
+          targetPitch = THREE.MathUtils.clamp(targetPitch, -Math.PI * 0.48, Math.PI * 0.48);
+        } else if (isDragging) {
+          navigation.cancelFlight();
+          const dx = e.clientX - lastPointerX;
+          const dy = e.clientY - lastPointerY;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+          targetYaw -= dx * 0.0032;
+          targetPitch -= dy * 0.0032;
+          targetPitch = THREE.MathUtils.clamp(targetPitch, -Math.PI * 0.48, Math.PI * 0.48);
+        }
+      });
+
+      canvasEl.addEventListener('mousedown', (e) => {
+        if (e.button === 0 && !isPointerLocked) {
+          isDragging = true;
+          lastPointerX = e.clientX;
+          lastPointerY = e.clientY;
+        }
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+        keyState[e.code] = true;
+        if (e.code === 'Escape' && isPointerLocked && document.exitPointerLock) {
+          document.exitPointerLock();
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        keyState[e.code] = false;
+      });
+
+      canvasEl.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.15 : 0.87;
+        navigation.setMoveSpeed(moveSpeed * factor);
+      }, { passive: false });
+
+      // Touch Look & Mobile Buttons
+      let touchLookId = null;
+      let lastTouchX = 0;
+      let lastTouchY = 0;
+
+      canvasEl.addEventListener('touchstart', (e) => {
+        if (touchLookId === null && e.changedTouches.length > 0) {
+          const t = e.changedTouches[0];
+          touchLookId = t.identifier;
+          lastTouchX = t.clientX;
+          lastTouchY = t.clientY;
+        }
+      }, { passive: true });
+
+      canvasEl.addEventListener('touchmove', (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === touchLookId) {
+            navigation.cancelFlight();
+            const dx = t.clientX - lastTouchX;
+            const dy = t.clientY - lastTouchY;
+            lastTouchX = t.clientX;
+            lastTouchY = t.clientY;
+            targetYaw -= dx * 0.004;
+            targetPitch -= dy * 0.004;
+            targetPitch = THREE.MathUtils.clamp(targetPitch, -Math.PI * 0.48, Math.PI * 0.48);
+          }
+        }
+      }, { passive: true });
+
+      canvasEl.addEventListener('touchend', (e) => {
+        for (const t of e.changedTouches) {
+          if (t.identifier === touchLookId) touchLookId = null;
+        }
+      });
+
+      document.querySelectorAll('#mobile-touch-pad .touch-btn').forEach((btn) => {
+        const dir = btn.dataset.move;
+        btn.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          touchState[dir] = true;
+        });
+        btn.addEventListener('touchend', (e) => {
+          e.preventDefault();
+          touchState[dir] = false;
+        });
+      });
+
+      // 8. UI API
+      const toastEl = document.getElementById('abyssal-toast');
+      let toastTimer = null;
+
+      const ui = {
+        roots: {
+          overlay: document.getElementById('abyssal-overlay'),
+          leftPanel: document.getElementById('abyssal-left-panel'),
+          rightPanel: document.getElementById('abyssal-right-panel'),
+          bottomPanel: document.getElementById('abyssal-bottom-panel')
+        },
+        notify(message, durationMs = 3000) {
+          toastEl.textContent = message;
+          toastEl.classList.add('visible');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => {
+            toastEl.classList.remove('visible');
+          }, durationMs);
+        },
+        selectObject(id) {
+          const entry = registry.get(id);
+          if (!entry) return null;
+          selectedObjectId = id;
+          ui.showDetails(entry);
+          events.emit('object:selected', entry);
+          return entry;
+        },
+        showDetails(entry) {
+          const containerEl = document.getElementById('inspector-content');
+          if (!containerEl) return;
+          if (!entry) {
+            containerEl.innerHTML = '<div class="panel-placeholder">No celestial object selected.</div>';
+            return;
+          }
+          const factsHtml = (entry.facts || [])
+            .map((f) => `<li>${f}</li>`)
+            .join('');
+          containerEl.innerHTML = `
+            <div class="detail-title">${entry.name}</div>
+            <div class="detail-type">${entry.type || 'Celestial Object'}</div>
+            <div class="detail-desc">${entry.description || ''}</div>
+            ${factsHtml ? `<ul class="detail-facts">${factsHtml}</ul>` : ''}
+          `;
+        }
+      };
+
+      // HUD Clock & Speed Controls
+      const simDaysEl = document.getElementById('hud-sim-days');
+      const clockStateEl = document.getElementById('hud-clock-state');
+      const statusDotEl = document.getElementById('hud-status-dot');
+      const pauseBtn = document.getElementById('btn-pause');
+      const flightModeEl = document.getElementById('hud-flight-mode');
+      const flightSpeedEl = document.getElementById('hud-flight-speed');
+
+      function updateClockUI() {
+        simDaysEl.textContent = `DAY ${time.simDays.toFixed(2)}`;
+        statusDotEl.classList.toggle('paused', time.paused);
+        clockStateEl.textContent = time.paused ? `PAUSED · ${time.speed}x` : `RUNNING · ${time.speed}x`;
+        pauseBtn.textContent = time.paused ? 'RESUME' : 'PAUSE';
+        pauseBtn.classList.toggle('active', time.paused);
+        document.querySelectorAll('.speed-btn').forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.dataset.speed) === time.speed);
+        });
+      }
+
+      function updateFlightUI() {
+        flightModeEl.textContent = activeFlight ? 'AUTOPILOT' : 'FREE FLIGHT';
+        flightSpeedEl.textContent = `SPD ${moveSpeed.toFixed(1)}`;
+      }
+
+      pauseBtn.addEventListener('click', () => time.setPaused(!time.paused));
+      document.querySelectorAll('.speed-btn').forEach((btn) => {
+        btn.addEventListener('click', () => time.setSpeed(Number(btn.dataset.speed)));
+      });
+
+      // 9. Module Registration & Initialization
+      const factories = {};
+      const registeredModules = []; // { name, installer, instance, initialized }
+      const moduleNames = new Set();
+      let isInitialized = false;
+
+      const ctx = {
+        THREE,
+        scene,
+        camera,
+        renderer,
+        time,
+        registry,
+        events,
+        navigation,
+        ui,
+        factories,
+        config
+      };
+
+      function installModuleEntry(entry) {
+        if (entry.initialized) return;
+        if (entry.name === 'deep-space' && tempStars.parent) {
+          scene.remove(tempStars);
+          tempStarGeo.dispose();
+          tempStarMat.dispose();
+        }
+        const instance = entry.installer(ctx) || {};
+        entry.instance = {
+          update: typeof instance.update === 'function' ? instance.update : () => {},
+          dispose: typeof instance.dispose === 'function' ? instance.dispose : () => {}
+        };
+        entry.initialized = true;
+      }
+
+      window.ABYSSAL = {
+        THREE,
+        registerModule(name, installer) {
+          if (!name || typeof installer !== 'function') {
+            throw new Error('registerModule(name, installer) requires a name and installer function.');
+          }
+          if (moduleNames.has(name)) {
+            console.warn(`Module "${name}" is already registered. Skipping duplicate.`);
+            return;
+          }
+          moduleNames.add(name);
+          const entry = { name, installer, instance: null, initialized: false };
+          registeredModules.push(entry);
+          if (isInitialized) {
+            installModuleEntry(entry);
+          }
+        },
+        initializeModules() {
+          isInitialized = true;
+          for (const entry of registeredModules) {
+            installModuleEntry(entry);
+          }
+          events.emit('abyssal:ready', { modules: registeredModules.map((m) => m.name) });
+        },
+        registerObject(data) {
+          return registry.register(data);
+        },
+        getObject(id) {
+          return registry.get(id);
+        },
+        getObjects() {
+          return registry.getAll();
+        },
+        selectObject(id) {
+          return ui.selectObject(id);
+        },
+        getContext() {
+          return ctx;
+        }
+      };
+
+      // 10. Resize Handling
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // 11. Centralized Animation Loop
+      let lastTime = performance.now();
+
+      function updateCameraMovement(dt) {
+        if (activeFlight) {
+          activeFlight.elapsed += dt;
+          const t = Math.min(1, activeFlight.elapsed / activeFlight.duration);
+          // Smooth cubic ease-in-out
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          camera.position.lerpVectors(activeFlight.startPos, activeFlight.endPos, ease);
+          camera.quaternion.slerpQuaternions(activeFlight.startQuat, activeFlight.endQuat, ease);
+          if (t >= 1) {
+            activeFlight = null;
+            syncEulerFromCamera();
+            events.emit('navigation:flightComplete', {});
+            updateFlightUI();
+          }
+          return;
+        }
+
+        // Smooth mouse-look damping
+        euler.set(targetPitch, targetYaw, 0, 'YXZ');
+        const lookQuat = new THREE.Quaternion().setFromEuler(euler);
+        camera.quaternion.slerp(lookQuat, 1 - Math.exp(-14 * dt));
+
+        // Thrust vector
+        wishDir.set(0, 0, 0);
+        camera.getWorldDirection(forwardVec);
+        rightVec.crossVectors(forwardVec, upVec).normalize();
+
+        if (keyState['KeyW'] || keyState['ArrowUp'] || touchState.forward) wishDir.add(forwardVec);
+        if (keyState['KeyS'] || keyState['ArrowDown'] || touchState.backward) wishDir.sub(forwardVec);
+        if (keyState['KeyD'] || keyState['ArrowRight'] || touchState.right) wishDir.add(rightVec);
+        if (keyState['KeyA'] || keyState['ArrowLeft'] || touchState.left) wishDir.sub(rightVec);
+        if (keyState['Space'] || touchState.up) wishDir.y += 1;
+        if (keyState['KeyC'] || keyState['ControlLeft'] || keyState['ControlRight'] || touchState.down) wishDir.y -= 1;
+
+        if (wishDir.lengthSq() > 0) wishDir.normalize();
+
+        const boosting = keyState['ShiftLeft'] || keyState['ShiftRight'];
+        const targetSpeed = moveSpeed * (boosting ? config.BOOST_MULTIPLIER : 1);
+        const targetVel = wishDir.multiplyScalar(targetSpeed);
+
+        const damping = 1 - Math.exp(-6.5 * dt);
+        velocity.lerp(targetVel, damping);
+        camera.position.addScaledVector(velocity, dt);
+      }
+
+      function animate(now) {
+        requestAnimationFrame(animate);
+        const dt = Math.min(0.1, (now - lastTime) / 1000);
+        lastTime = now;
+
+        const deltaDays = time.paused ? 0 : dt * config.DAYS_PER_REAL_SECOND * time.speed;
+        time.simDays += deltaDays;
+        simDaysEl.textContent = `DAY ${time.simDays.toFixed(2)}`;
+
+        updateCameraMovement(dt);
+
+        const frame = {
+          dt,
+          simDays: time.simDays,
+          deltaDays,
+          speed: time.speed,
+          paused: time.paused
+        };
+
+        for (const entry of registeredModules) {
+          if (entry.initialized && entry.instance) {
+            entry.instance.update(frame);
+          }
+        }
+
+        if (tempStars.parent) {
+          tempStars.position.copy(camera.position);
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      // Initialize once DOM & any synchronous modules are registered
+      updateClockUI();
+      updateFlightUI();
+      window.addEventListener('DOMContentLoaded', () => {
+        window.ABYSSAL.initializeModules();
+      });
+      requestAnimationFrame(animate);
+    })();
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- ABYSSAL MODULE INTEGRATION BLOCKS                                   -->
+  <!-- Subsequent modules (01..08) register here via ABYSSAL.registerModule -->
+  <!-- =================================================================== -->
+</body>
+</html>

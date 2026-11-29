@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 03 Star Systems & Orbital Mechanics (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      padding: 12px 16px; border-radius: 10px;
+      background: rgba(6, 13, 24, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+      pointer-events: none;
+    }
+    #preview-hud h1 { font-size: 13px; letter-spacing: 0.22em; color: #4de8e0; margin-bottom: 4px; }
+    #preview-hud p { font-size: 12px; color: rgba(206, 228, 235, 0.72); }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <div id="preview-hud">
+    <h1>03 · NACRE SYSTEM & KEPLERIAN ORBITS</h1>
+    <p>Drag to orbit · Scroll to zoom · Analytical Keplerian solver</p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-star-systems">
+    export function installStarSystems(ctx) {
+      const { THREE, scene, registry, factories } = ctx;
+      if (!factories || typeof factories.createPlanet !== 'function') {
+        throw new Error('star-systems module requires planet-factory (ctx.factories.createPlanet) to be registered first.');
+      }
+
+      const rootGroup = new THREE.Group();
+      rootGroup.name = 'star-systems-root';
+      scene.add(rootGroup);
+
+      const disposables = [];
+      const updatables = [];
+      const track = (x) => { if (x) disposables.push(x); return x; };
+
+      // Ambient fill so night sides are dimly visible like an observatory
+      const ambientLight = new THREE.AmbientLight(0x16283d, 0.55);
+      rootGroup.add(ambientLight);
+
+      // Analytical Keplerian Solver (Newton-Raphson for M = E - e*sin(E))
+      function solveKepler(meanAnomaly, eccentricity) {
+        let E = meanAnomaly;
+        for (let iter = 0; iter < 6; iter++) {
+          const f = E - eccentricity * Math.sin(E) - meanAnomaly;
+          const fp = 1 - eccentricity * Math.cos(E);
+          E -= f / Math.max(1e-5, fp);
+        }
+        return E;
+      }
+
+      function computeOrbitalPosition(orbit, simDays, outVec) {
+        const { a, e = 0, i = 0, omega = 0, lan = 0, period = 100, m0 = 0 } = orbit;
+        const n = (Math.PI * 2) / period;
+        const M = (m0 + n * simDays) % (Math.PI * 2);
+        const E = e > 0.0001 ? solveKepler(M, e) : M;
+
+        const cosE = Math.cos(E);
+        const sinE = Math.sin(E);
+        const xOrb = a * (cosE - e);
+        const zOrb = a * Math.sqrt(Math.max(0, 1 - e * e)) * sinE;
+
+        // Rotate by argument of periapsis (omega), inclination (i), longitude of ascending node (lan)
+        const cosW = Math.cos(omega), sinW = Math.sin(omega);
+        const x1 = xOrb * cosW - zOrb * sinW;
+        const z1 = xOrb * sinW + zOrb * cosW;
+
+        const cosI = Math.cos(i), sinI = Math.sin(i);
+        const y2 = z1 * sinI;
+        const z2 = z1 * cosI;
+
+        const cosL = Math.cos(lan), sinL = Math.sin(lan);
+        outVec.set(
+          x1 * cosL - z2 * sinL,
+          y2,
+          x1 * sinL + z2 * cosL
+        );
+        return outVec;
+      }
+
+      function createOrbitLine(orbit, colorHex = 0x4de8e0, opacity = 0.22, segments = 128) {
+        const pts = [];
+        const tmp = new THREE.Vector3();
+        for (let s = 0; s < segments; s++) {
+          const fakeDays = (s / segments) * orbit.period;
+          computeOrbitalPosition({ ...orbit, m0: 0 }, fakeDays, tmp);
+          pts.push(tmp.clone());
+        }
+        const geo = track(new THREE.BufferGeometry().setFromPoints(pts));
+        const mat = track(new THREE.LineBasicMaterial({
+          color: colorHex,
+          transparent: true,
+          opacity,
+          depthWrite: false
+        }));
+        return new THREE.LineLoop(geo, mat);
+      }
+
+      // Procedural Star Builder (Core plasma shader + Corona + Flares + PointLight)
+      function createStar({ id, name, position, radius, colorCore, colorEdge, colorCorona, lightIntensity, lightDistance, systemName, description, facts, tags }) {
+        const starGroup = new THREE.Group();
+        starGroup.position.set(position[0], position[1], position[2]);
+
+        const coreGeo = track(new THREE.SphereGeometry(radius, 48, 36));
+        const coreMat = track(new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uColorCore: { value: new THREE.Color(colorCore) },
+            uColorEdge: { value: new THREE.Color(colorEdge) }
+          },
+          vertexShader: `
+            varying vec3 vNormal;
+            varying vec3 vPos;
+            varying vec3 vViewDir;
+            void main() {
+              vPos = position;
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vNormal = normalize(normalMatrix * normal);
+              vViewDir = normalize(-mv.xyz);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform float uTime;
+            uniform vec3 uColorCore;
+            uniform vec3 uColorEdge;
+            varying vec3 vNormal;
+            varying vec3 vPos;
+            varying vec3 vViewDir;
+
+            float hash(vec3 p) {
+              return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+            }
+            float noise(vec3 p) {
+              vec3 i = floor(p);
+              vec3 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x),
+                    mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+                mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
+                    mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
+                f.z
+              );
+            }
+
+            void main() {
+              vec3 p = normalize(vPos) * 4.5 + vec3(uTime * 0.12, -uTime * 0.08, uTime * 0.05);
+              float gran = noise(p) * 0.6 + noise(p * 2.3) * 0.4;
+              float rim = 1.0 - max(0.0, dot(vNormal, vViewDir));
+              vec3 col = mix(uColorCore, uColorEdge, clamp(rim * 0.85 + (1.0 - gran) * 0.35, 0.0, 1.0));
+              gl_FragColor = vec4(col * (1.1 + gran * 0.35), 1.0);
+            }
+          `
+        }));
+        starGroup.add(new THREE.Mesh(coreGeo, coreMat));
+
+        // Outer Corona Shell
+        const coronaGeo = track(new THREE.SphereGeometry(radius * 1.48, 36, 28));
+        const coronaMat = track(new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uColor: { value: new THREE.Color(colorCorona) }
+          },
+          vertexShader: `
+            varying vec3 vNormal;
+            varying vec3 vViewDir;
+            void main() {
+              vec4 mv = modelViewMatrix * vec4(position, 1.0);
+              vNormal = normalize(normalMatrix * normal);
+              vViewDir = normalize(-mv.xyz);
+              gl_Position = projectionMatrix * mv;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColor;
+            varying vec3 vNormal;
+            varying vec3 vViewDir;
+            void main() {
+              float g = pow(clamp(1.0 + dot(vNormal, vViewDir), 0.0, 1.0), 2.2);
+              gl_FragColor = vec4(uColor, g * 0.72);
+            }
+          `
+        }));
+        starGroup.add(new THREE.Mesh(coronaGeo, coronaMat));
+
+        // Subtle Solar Flare Rings
+        const flareGeo = track(new THREE.TorusGeometry(radius * 1.12, radius * 0.035, 10, 48, Math.PI * 0.7));
+        const flareMat = track(new THREE.MeshBasicMaterial({
+          color: colorEdge,
+          transparent: true,
+          opacity: 0.42,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false
+        }));
+        const flare1 = new THREE.Mesh(flareGeo, flareMat);
+        flare1.rotation.set(0.4, 0.8, 0.2);
+        const flare2 = new THREE.Mesh(flareGeo, flareMat);
+        flare2.rotation.set(-0.7, 2.2, -0.4);
+        starGroup.add(flare1, flare2);
+
+        if (lightIntensity > 0) {
+          const light = new THREE.PointLight(colorCore, lightIntensity, lightDistance, 0.35);
+          starGroup.add(light);
+        }
+
+        if (registry) {
+          registry.register({
+            id,
+            name,
+            type: 'Star',
+            category: 'Stars',
+            system: systemName,
+            credibility: 'Observed',
+            object: starGroup,
+            viewDistance: radius * 4.5,
+            description,
+            facts,
+            tags
+          });
+        }
+
+        updatables.push((frame) => {
+          coreMat.uniforms.uTime.value += frame.dt;
+          if (!frame.paused) {
+            flare1.rotation.z += frame.deltaDays * 0.08;
+            flare2.rotation.y -= frame.deltaDays * 0.06;
+          }
+        });
+
+        return starGroup;
+      }
+
+      function addOrbitingBody({ spec, orbit, parentGroup, systemName, orbitColor, orbitOpacity }) {
+        const body = factories.createPlanet(spec);
+        parentGroup.add(body.group);
+
+        const orbitLine = createOrbitLine(orbit, orbitColor, orbitOpacity);
+        parentGroup.add(orbitLine);
+
+        const posVec = new THREE.Vector3();
+        computeOrbitalPosition(orbit, 0, posVec);
+        body.group.position.copy(posVec);
+
+        if (registry) {
+          registry.register({
+            id: spec.id,
+            name: spec.name,
+            type: spec.displayType || spec.type,
+            category: spec.category || 'Planets',
+            system: systemName,
+            credibility: 'Observed',
+            object: body.group,
+            viewDistance: (spec.radius || 2) * 4.2,
+            description: spec.description,
+            facts: spec.facts || [],
+            tags: spec.tags || []
+          });
+        }
+
+        updatables.push((frame) => {
+          computeOrbitalPosition(orbit, frame.simDays, posVec);
+          body.group.position.copy(posVec);
+          body.update(frame);
+        });
+
+        disposables.push(body);
+        return body;
+      }
+
+      // ===============================================================
+      // 1. PRIMARY SYSTEM: NACRE SYSTEM at (0, 0, 0)
+      // ===============================================================
+      const nacreGroup = new THREE.Group();
+      nacreGroup.name = 'nacre-system';
+      rootGroup.add(nacreGroup);
+
+      createStar({
+        id: 'asterion',
+        name: 'Asterion',
+        position: [0, 0, 0],
+        radius: 6.2,
+        colorCore: 0xfff6d8,
+        colorEdge: 0xf4a842,
+        colorCorona: 0xffc66b,
+        lightIntensity: 4.2,
+        lightDistance: 420,
+        systemName: 'Nacre System',
+        description: 'A luminous golden-white main-sequence star anchoring the Nacre System. Its steady radiance sustains Pelagia and Myr.',
+        facts: ['Spectral class: G1V golden-white', 'Anchor of the Nacre System at (0, 0, 0)', 'Surrounded by six major worlds and the Shatterbelt'],
+        tags: ['star', 'nacre', 'primary', 'asterion']
+      });
+      // Add Asterion star group into nacreGroup
+      const asterionEntry = registry ? registry.get('asterion') : null;
+      if (asterionEntry) nacreGroup.add(asterionEntry.object);
+
+      // Sere (18)
+      addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0xe8b95a,
+        orbitOpacity: 0.18,
+        orbit: { a: 18, e: 0.08, i: 0.06, omega: 0.4, lan: 0.2, period: 36, m0: 0.5 },
+        spec: {
+          id: 'sere', name: 'Sere', type: 'rocky', displayType: 'Desert Rocky Planet',
+          radius: 1.45, seed: 101, clouds: false, axialTilt: 0.08, rotationSpeed: 0.28,
+          description: 'A scorched ochre world scarred by ancient impact basins and wind-carved canyons.',
+          facts: ['Orbital radius: 18 units', 'Orbital period: 36 sim days', 'Thin silicate-dust haze'],
+          tags: ['planet', 'desert', 'rocky', 'nacre']
+        }
+      });
+
+      // Pelagia (27) + Moon (Thalassa Minor)
+      const pelagia = addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0x4de8e0,
+        orbitOpacity: 0.22,
+        orbit: { a: 27, e: 0.03, i: 0.03, omega: 1.1, lan: 0.9, period: 62, m0: 2.1 },
+        spec: {
+          id: 'pelagia', name: 'Pelagia', type: 'ocean', displayType: 'Ocean Planet',
+          radius: 2.35, seed: 202, clouds: true, axialTilt: 0.22, rotationSpeed: 0.35,
+          description: 'An abyssal water world wrapped in sapphire trenches, teal shallows, and drifting storm fronts.',
+          facts: ['Orbital radius: 27 units', 'Over 88% global ocean coverage', 'Orbited by tidal moon Virel'],
+          tags: ['planet', 'ocean', 'water', 'nacre']
+        }
+      });
+      addOrbitingBody({
+        parentGroup: pelagia.group,
+        systemName: 'Nacre System',
+        orbitColor: 0x7dd3fc,
+        orbitOpacity: 0.2,
+        orbit: { a: 4.5, e: 0.02, i: 0.08, omega: 0, lan: 0.5, period: 11, m0: 1.2 },
+        spec: {
+          id: 'virel', name: 'Virel', type: 'ice', displayType: 'Tidal Ice Moon', category: 'Moons',
+          radius: 0.58, seed: 212, clouds: false, atmosphere: false, rotationSpeed: 0.2,
+          description: 'A fractured pale moon driving towering abyssal tides across Pelagia.',
+          facts: ['Parent: Pelagia', 'Orbital period: 11 sim days'],
+          tags: ['moon', 'ice', 'pelagia', 'nacre']
+        }
+      });
+
+      // Cindervale (39)
+      addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0xff7847,
+        orbitOpacity: 0.18,
+        orbit: { a: 39, e: 0.05, i: 0.09, omega: 2.2, lan: 1.4, period: 98, m0: 4.0 },
+        spec: {
+          id: 'cindervale', name: 'Cindervale', type: 'volcanic', displayType: 'Volcanic Planet',
+          radius: 2.0, seed: 303, clouds: false, axialTilt: 0.12, rotationSpeed: 0.24,
+          description: 'A dark basaltic world split by glowing magma rifts and sulfur-rich volcanic plumes.',
+          facts: ['Orbital radius: 39 units', 'Tectonically hyperactive crust'],
+          tags: ['planet', 'volcanic', 'lava', 'nacre']
+        }
+      });
+
+      // Myr (55) + Moon (Lumen)
+      const myr = addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0x3be8b0,
+        orbitOpacity: 0.24,
+        orbit: { a: 55, e: 0.02, i: 0.02, omega: 0.6, lan: 2.4, period: 155, m0: 0.9 },
+        spec: {
+          id: 'myr', name: 'Myr', type: 'terrestrial', displayType: 'Living Terrestrial Planet',
+          radius: 2.6, seed: 404, clouds: true, axialTilt: 0.35, rotationSpeed: 0.32,
+          description: 'A lush garden world where turquoise seas meet bioluminescent reefs and emerald continents.',
+          facts: ['Orbital radius: 55 units', 'Rich biosphere with night-side bioluminescence', 'Orbited by moon Sallow'],
+          tags: ['planet', 'living', 'terrestrial', 'bioluminescent', 'nacre']
+        }
+      });
+      addOrbitingBody({
+        parentGroup: myr.group,
+        systemName: 'Nacre System',
+        orbitColor: 0x3be8b0,
+        orbitOpacity: 0.18,
+        orbit: { a: 5.2, e: 0.04, i: 0.12, omega: 0.4, lan: 1.1, period: 14, m0: 2.8 },
+        spec: {
+          id: 'sallow', name: 'Sallow', type: 'rocky', displayType: 'Silicate Moon', category: 'Moons',
+          radius: 0.62, seed: 414, clouds: false, atmosphere: false, rotationSpeed: 0.18,
+          description: 'A cratered silver-ochre moon stabilizing Myr’s axial tilt.',
+          facts: ['Parent: Myr', 'Orbital period: 14 sim days'],
+          tags: ['moon', 'rocky', 'myr', 'nacre']
+        }
+      });
+
+      // Niveus (90)
+      addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0x99d8ff,
+        orbitOpacity: 0.18,
+        orbit: { a: 90, e: 0.04, i: 0.07, omega: 1.7, lan: 0.5, period: 310, m0: 3.4 },
+        spec: {
+          id: 'niveus', name: 'Niveus', type: 'ice', displayType: 'Ice World',
+          radius: 2.25, seed: 505, clouds: false, axialTilt: 0.42, rotationSpeed: 0.22,
+          description: 'A crystalline frost world etched with deep cerulean nitrogen-ice fractures.',
+          facts: ['Orbital radius: 90 units', 'Surface temperature near 65 K'],
+          tags: ['planet', 'ice', 'frost', 'nacre']
+        }
+      });
+
+      // Orison (135) + 3 Moons
+      const orison = addOrbitingBody({
+        parentGroup: nacreGroup,
+        systemName: 'Nacre System',
+        orbitColor: 0x8b6cff,
+        orbitOpacity: 0.22,
+        orbit: { a: 135, e: 0.03, i: 0.04, omega: 2.8, lan: 1.9, period: 540, m0: 5.1 },
+        spec: {
+          id: 'orison', name: 'Orison', type: 'gas', displayType: 'Ringed Gas Giant',
+          radius: 5.4, seed: 606, rings: { inner: 7.4, outer: 12.2, color: 0x98e6f0 }, clouds: false, axialTilt: 0.26, rotationSpeed: 0.52,
+          description: 'A towering cyan-and-indigo gas giant encircled by gossamer ice rings and a retinue of moons.',
+          facts: ['Orbital radius: 135 units', 'Ring span: 7.4 to 12.2 units', 'Three major moons in resonant orbits'],
+          tags: ['planet', 'gas giant', 'rings', 'orison', 'nacre']
+        }
+      });
+      const orisonMoons = [
+        { id: 'canto', name: 'Canto', type: 'ice', r: 0.55, a: 14.5, period: 16, m0: 0.4, seed: 611 },
+        { id: 'brine', name: 'Brine', type: 'ocean', r: 0.72, a: 18.2, period: 24, m0: 2.5, seed: 612 },
+        { id: 'vesper-m', name: 'Nocturne', type: 'volcanic', r: 0.52, a: 22.4, period: 34, m0: 4.7, seed: 613 }
+      ];
+      for (const m of orisonMoons) {
+        addOrbitingBody({
+          parentGroup: orison.group,
+          systemName: 'Nacre System',
+          orbitColor: 0x8b6cff,
+          orbitOpacity: 0.16,
+          orbit: { a: m.a, e: 0.02, i: 0.05, omega: 0.2, lan: 0.3, period: m.period, m0: m.m0 },
+          spec: {
+            id: m.id, name: m.name, type: m.type, displayType: 'Gas Giant Moon', category: 'Moons',
+            radius: m.r, seed: m.seed, clouds: false, atmosphere: true, rotationSpeed: 0.2,
+            description: `An outer moon in resonant orbit around Orison.`,
+            facts: ['Parent: Orison', `Orbital radius: ${m.a} units`],
+            tags: ['moon', 'orison', 'nacre']
+          }
+        });
+      }
+
+      // ===============================================================
+      // 2. NEIGHBORING SYSTEM: VESPER'S LANTERN
+      // ===============================================================
+      const vesperGroup = new THREE.Group();
+      vesperGroup.name = 'vespers-lantern-system';
+      vesperGroup.position.set(950, -140, 1200);
+      rootGroup.add(vesperGroup);
+
+      const vesperStar = createStar({
+        id: 'vespers-lantern',
+        name: "Vesper's Lantern",
+        position: [0, 0, 0],
+        radius: 4.2,
+        colorCore: 0xff8a65,
+        colorEdge: 0xb8291e,
+        colorCorona: 0xff4530,
+        lightIntensity: 2.8,
+        lightDistance: 220,
+        systemName: "Vesper's Lantern",
+        description: 'A dim, long-lived red dwarf burning like a deep-sea ember on the outer frontier.',
+        facts: ['Spectral class: M3V Red Dwarf', 'Coordinates: (950, -140, 1200)', 'Hosts a single tidally baked rocky world'],
+        tags: ['star', 'red dwarf', 'vesper']
+      });
+      vesperGroup.add(vesperStar);
+
+      const cinderRock = addOrbitingBody({
+        parentGroup: vesperGroup,
+        systemName: "Vesper's Lantern",
+        orbitColor: 0xff6b57,
+        orbitOpacity: 0.2,
+        orbit: { a: 22, e: 0.05, i: 0.05, omega: 0.3, lan: 0.7, period: 48, m0: 1.4 },
+        spec: {
+          id: 'emberfall', name: 'Emberfall', type: 'rocky', displayType: 'Rocky Planet',
+          radius: 1.9, seed: 707, clouds: false, rotationSpeed: 0.14,
+          description: 'A rusty silicate world bathed in crimson starlight.',
+          facts: ["System: Vesper's Lantern", 'Orbital radius: 22 units'],
+          tags: ['planet', 'rocky', 'vesper']
+        }
+      });
+
+      addOrbitingBody({
+        parentGroup: cinderRock.group,
+        systemName: "Vesper's Lantern",
+        orbitColor: 0xa6e4ff,
+        orbitOpacity: 0.18,
+        orbit: { a: 4.4, e: 0.02, i: 0.1, omega: 0, lan: 0, period: 12, m0: 0.9 },
+        spec: {
+          id: 'glimmer', name: 'Glimmer', type: 'ice', displayType: 'Icy Moon', category: 'Moons',
+          radius: 0.55, seed: 717, clouds: false, atmosphere: false, rotationSpeed: 0.16,
+          description: 'A pale frost moon reflecting crimson light across Emberfall’s night sky.',
+          facts: ['Parent: Emberfall', "System: Vesper's Lantern"],
+          tags: ['moon', 'ice', 'vesper']
+        }
+      });
+
+      // ===============================================================
+      // 3. NEIGHBORING SYSTEM: TWINWAKE (Binary Star System)
+      // ===============================================================
+      const twinwakeGroup = new THREE.Group();
+      twinwakeGroup.name = 'twinwake-system';
+      twinwakeGroup.position.set(-1050, 180, -350);
+      rootGroup.add(twinwakeGroup);
+
+      const twinA = createStar({
+        id: 'twinwake-a',
+        name: 'Twinwake Alpha',
+        position: [-9, 0, 0],
+        radius: 4.5,
+        colorCore: 0xd8f8ff,
+        colorEdge: 0x38bdf8,
+        colorCorona: 0x4de8e0,
+        lightIntensity: 3.0,
+        lightDistance: 260,
+        systemName: 'Twinwake',
+        description: 'The hotter cyan-blue primary of the Twinwake binary pair.',
+        facts: ['Binary pair with Twinwake Beta', 'Coordinates: (-1050, 180, -350)'],
+        tags: ['star', 'binary', 'twinwake']
+      });
+      const twinB = createStar({
+        id: 'twinwake-b',
+        name: 'Twinwake Beta',
+        position: [9, 0, 0],
+        radius: 3.2,
+        colorCore: 0xffe4a0,
+        colorEdge: 0xe87a24,
+        colorCorona: 0xe8b95a,
+        lightIntensity: 2.0,
+        lightDistance: 200,
+        systemName: 'Twinwake',
+        description: 'The golden-amber companion star locked in a tight dance with Twinwake Alpha.',
+        facts: ['Binary companion to Twinwake Alpha', 'Orbital period: 24 sim days'],
+        tags: ['star', 'binary', 'twinwake']
+      });
+      const binaryPivot = new THREE.Group();
+      binaryPivot.add(twinA, twinB);
+      twinwakeGroup.add(binaryPivot);
+
+      updatables.push((frame) => {
+        const angle = (frame.simDays / 24) * Math.PI * 2;
+        binaryPivot.rotation.y = angle;
+      });
+
+      addOrbitingBody({
+        parentGroup: twinwakeGroup,
+        systemName: 'Twinwake',
+        orbitColor: 0x4de8e0,
+        orbitOpacity: 0.22,
+        orbit: { a: 42, e: 0.04, i: 0.08, omega: 1.0, lan: 0.4, period: 110, m0: 2.0 },
+        spec: {
+          id: 'bifrost-world', name: 'Halcyon', type: 'ocean', displayType: 'Circumbinary Ocean World',
+          radius: 2.4, seed: 808, clouds: true, rotationSpeed: 0.28,
+          description: 'A circumbinary ocean planet casting twin cyan and amber shadows.',
+          facts: ['Orbits both Twinwake stars', 'Orbital radius: 42 units'],
+          tags: ['planet', 'ocean', 'binary', 'twinwake']
+        }
+      });
+
+      // Visible Orbital Structure around Twinwake (Resonant Astrolabe Ring)
+      const structGeo = track(new THREE.TorusGeometry(28, 0.28, 12, 120));
+      const structMat = track(new THREE.MeshStandardMaterial({
+        color: 0x4de8e0,
+        emissive: 0x1fa8b8,
+        emissiveIntensity: 0.65,
+        metalness: 0.8,
+        roughness: 0.25
+      }));
+      const orbitalStructure = new THREE.Mesh(structGeo, structMat);
+      orbitalStructure.rotation.x = Math.PI * 0.48;
+      orbitalStructure.rotation.z = 0.14;
+      twinwakeGroup.add(orbitalStructure);
+
+      if (registry) {
+        registry.register({
+          id: 'twinwake-ring',
+          name: 'Twinwake Harmonic Ring',
+          type: 'Orbital Structure',
+          category: 'Megastructures',
+          system: 'Twinwake',
+          credibility: 'Speculative',
+          object: orbitalStructure,
+          viewDistance: 36,
+          description: 'A colossal resonant ring encircling the Twinwake binary barycenter.',
+          facts: ['Radius: 28 units', 'Stabilized between the binary stars and Halcyon'],
+          tags: ['structure', 'ring', 'twinwake', 'megastructure']
+        });
+      }
+
+      updatables.push((frame) => {
+        if (!frame.paused) orbitalStructure.rotation.y += frame.deltaDays * 0.04;
+      });
+
+      return {
+        update(frame) {
+          for (let i = 0; i < updatables.length; i++) {
+            updatables[i](frame);
+          }
+        },
+        dispose() {
+          scene.remove(rootGroup);
+          for (const item of disposables) {
+            if (item && typeof item.dispose === 'function') item.dispose();
+          }
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('star-systems', installStarSystems);
+    } else {
+      window.__ABYSSAL_PREVIEW_SYSTEMS__ = installStarSystems;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME                                          -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_SYSTEMS__) {
+      const container = document.getElementById('preview-canvas');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+
+      const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.1, 10000);
+      let angleX = 0.4, angleY = 0.42, dist = 165, dragging = false, lx = 0, ly = 0;
+
+      // Lightweight preview planet factory fallback
+      const factories = {
+        createPlanet(spec) {
+          const group = new THREE.Group();
+          const colors = { rocky: 0xd48648, ocean: 0x1694b2, volcanic: 0xd9381e, terrestrial: 0x2e9c76, ice: 0xbbe6ff, gas: 0x62b4d6 };
+          const geo = new THREE.SphereGeometry(spec.radius || 2, 32, 24);
+          const mat = new THREE.MeshStandardMaterial({ color: colors[spec.type] || 0x88aacc, roughness: 0.7 });
+          const mesh = new THREE.Mesh(geo, mat);
+          group.add(mesh);
+          if (spec.rings) {
+            const rGeo = new THREE.RingGeometry(spec.radius * 1.4, spec.radius * 2.2, 48);
+            const rMat = new THREE.MeshBasicMaterial({ color: 0x98e6f0, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+            const rMesh = new THREE.Mesh(rGeo, rMat);
+            rMesh.rotation.x = Math.PI * 0.5;
+            group.add(rMesh);
+          }
+          return {
+            group,
+            update(f) { if (!f.paused) mesh.rotation.y += f.deltaDays * 0.2; },
+            dispose() { geo.dispose(); mat.dispose(); }
+          };
+        }
+      };
+
+      const mod = window.__ABYSSAL_PREVIEW_SYSTEMS__({ THREE, scene, camera, renderer, factories, registry: null });
+
+      renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        angleX -= (e.clientX - lx) * 0.005;
+        angleY = THREE.MathUtils.clamp(angleY + (e.clientY - ly) * 0.005, -1.3, 1.3);
+        lx = e.clientX; ly = e.clientY;
+      });
+      renderer.domElement.addEventListener('wheel', (e) => {
+        dist = THREE.MathUtils.clamp(dist + e.deltaY * 0.1, 25, 400);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let last = performance.now(), simDays = 0;
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+        const deltaDays = dt * 6;
+        simDays += deltaDays;
+        camera.position.set(
+          Math.sin(angleX) * Math.cos(angleY) * dist,
+          Math.sin(angleY) * dist,
+          Math.cos(angleX) * Math.cos(angleY) * dist
+        );
+        camera.lookAt(0, 0, 0);
+        mod.update({ dt, simDays, deltaDays, speed: 6, paused: false });
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>

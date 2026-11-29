@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABYSSAL GARDEN — 02 Procedural Planet Generation Lab (Preview)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #03060d; color: #e6f2f5; font-family: 'Segoe UI', system-ui, sans-serif; }
+    #preview-canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+    #preview-hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      padding: 12px 16px; border-radius: 10px;
+      background: rgba(6, 13, 24, 0.78); backdrop-filter: blur(10px);
+      border: 1px solid rgba(77, 232, 224, 0.22);
+      pointer-events: none;
+    }
+    #preview-hud h1 { font-size: 13px; letter-spacing: 0.22em; color: #4de8e0; margin-bottom: 4px; }
+    #preview-hud p { font-size: 12px; color: rgba(206, 228, 235, 0.72); }
+    #planet-labels {
+      position: fixed; inset: 0; pointer-events: none; z-index: 5;
+    }
+    .p-label {
+      position: absolute; transform: translate(-50%, 0);
+      padding: 5px 11px; border-radius: 6px;
+      background: rgba(6, 13, 24, 0.75); border: 1px solid rgba(77, 232, 224, 0.25);
+      text-align: center; white-space: nowrap;
+    }
+    .p-label .name { font-size: 12px; font-weight: 600; color: #e6f2f5; letter-spacing: 0.1em; }
+    .p-label .type { font-size: 10px; color: #4de8e0; letter-spacing: 0.14em; text-transform: uppercase; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="preview-canvas"></div>
+  <div id="planet-labels"></div>
+  <div id="preview-hud">
+    <h1>02 · PROCEDURAL PLANET LAB</h1>
+    <p>6 deterministic biomes · Drag to orbit · Scroll to zoom</p>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- PRODUCTION INTEGRATION BLOCK (Copyable into index.html)             -->
+  <!-- =================================================================== -->
+  <script type="module" id="abyssal-module-planet-factory">
+    export function installPlanetFactory(ctx) {
+      const { THREE, factories } = ctx;
+
+      // Deterministic PRNG (Mulberry32)
+      function createRng(seed) {
+        let a = (Number(seed) || 1337) >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Fast deterministic 3D Value Noise for seamless spherical sampling
+      function createNoise3D(seed) {
+        const rng = createRng(seed);
+        const perm = new Uint8Array(512);
+        const vals = new Float32Array(256);
+        for (let i = 0; i < 256; i++) {
+          perm[i] = i;
+          vals[i] = rng();
+        }
+        for (let i = 255; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = perm[i];
+          perm[i] = perm[j];
+          perm[j] = tmp;
+        }
+        for (let i = 0; i < 256; i++) perm[i + 256] = perm[i];
+
+        function hash3(ix, iy, iz) {
+          const h = perm[(perm[(perm[ix & 255] + iy) & 255] + iz) & 255];
+          return vals[h];
+        }
+
+        function smooth(t) {
+          return t * t * (3 - 2 * t);
+        }
+
+        function noise(x, y, z) {
+          const ix = Math.floor(x), iy = Math.floor(y), iz = Math.floor(z);
+          const fx = smooth(x - ix), fy = smooth(y - iy), fz = smooth(z - iz);
+
+          const n000 = hash3(ix, iy, iz);
+          const n100 = hash3(ix + 1, iy, iz);
+          const n010 = hash3(ix, iy + 1, iz);
+          const n110 = hash3(ix + 1, iy + 1, iz);
+          const n001 = hash3(ix, iy, iz + 1);
+          const n101 = hash3(ix + 1, iy, iz + 1);
+          const n011 = hash3(ix, iy + 1, iz + 1);
+          const n111 = hash3(ix + 1, iy + 1, iz + 1);
+
+          const nx00 = n000 + (n100 - n000) * fx;
+          const nx10 = n010 + (n110 - n010) * fx;
+          const nx01 = n001 + (n101 - n001) * fx;
+          const nx11 = n011 + (n111 - n011) * fx;
+
+          const nxy0 = nx00 + (nx10 - nx00) * fy;
+          const nxy1 = nx01 + (nx11 - nx01) * fy;
+
+          return nxy0 + (nxy1 - nxy0) * fz;
+        }
+
+        function fbm(x, y, z, octaves = 5) {
+          let sum = 0;
+          let amp = 0.5;
+          let freq = 1.0;
+          let norm = 0;
+          for (let i = 0; i < octaves; i++) {
+            sum += amp * noise(x * freq, y * freq, z * freq);
+            norm += amp;
+            amp *= 0.5;
+            freq *= 2.04;
+          }
+          return sum / norm;
+        }
+
+        function ridged(x, y, z, octaves = 4) {
+          let sum = 0;
+          let amp = 0.5;
+          let freq = 1.0;
+          let norm = 0;
+          for (let i = 0; i < octaves; i++) {
+            const n = 1.0 - Math.abs(noise(x * freq, y * freq, z * freq) * 2.0 - 1.0);
+            sum += amp * n * n;
+            norm += amp;
+            amp *= 0.5;
+            freq *= 2.1;
+          }
+          return sum / norm;
+        }
+
+        return { noise, fbm, ridged };
+      }
+
+      function normalizeType(type) {
+        const t = (type || 'rocky').toLowerCase();
+        if (t.includes('desert') || t.includes('rock')) return 'rocky';
+        if (t.includes('ocean') || t.includes('water')) return 'ocean';
+        if (t.includes('volcan') || t.includes('lava')) return 'volcanic';
+        if (t.includes('living') || t.includes('terrestrial') || t.includes('bio')) return 'terrestrial';
+        if (t.includes('ice') || t.includes('frost')) return 'ice';
+        if (t.includes('gas') || t.includes('giant')) return 'gas';
+        return 'rocky';
+      }
+
+      function lerpRGB(c1, c2, t) {
+        const k = Math.max(0, Math.min(1, t));
+        return [
+          c1[0] + (c2[0] - c1[0]) * k,
+          c1[1] + (c2[1] - c1[1]) * k,
+          c1[2] + (c2[2] - c1[2]) * k
+        ];
+      }
+
+      // Generate seamless spherical Canvas2D textures
+      function generatePlanetMaps(biome, seed, width = 512, height = 256) {
+        const n3 = createNoise3D(seed);
+        const rng = createRng(seed + 77);
+
+        const diffCanvas = document.createElement('canvas');
+        diffCanvas.width = width;
+        diffCanvas.height = height;
+        const dCtx = diffCanvas.getContext('2d');
+        const dImg = dCtx.createImageData(width, height);
+
+        const bumpCanvas = document.createElement('canvas');
+        bumpCanvas.width = width;
+        bumpCanvas.height = height;
+        const bCtx = bumpCanvas.getContext('2d');
+        const bImg = bCtx.createImageData(width, height);
+
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = width;
+        roughCanvas.height = height;
+        const rCtx = roughCanvas.getContext('2d');
+        const rImg = rCtx.createImageData(width, height);
+
+        let emCanvas = null, eCtx = null, eImg = null;
+        if (biome === 'volcanic' || biome === 'terrestrial') {
+          emCanvas = document.createElement('canvas');
+          emCanvas.width = width;
+          emCanvas.height = height;
+          eCtx = emCanvas.getContext('2d');
+          eImg = eCtx.createImageData(width, height);
+        }
+
+        // Pre-generate craters for rocky/ice worlds
+        const craters = [];
+        if (biome === 'rocky' || biome === 'ice') {
+          const count = biome === 'rocky' ? 28 : 14;
+          for (let i = 0; i < count; i++) {
+            const theta = rng() * Math.PI * 2;
+            const phi = Math.acos(2 * rng() - 1);
+            craters.push({
+              x: Math.sin(phi) * Math.cos(theta),
+              y: Math.cos(phi),
+              z: Math.sin(phi) * Math.sin(theta),
+              r: 0.05 + rng() * 0.14
+            });
+          }
+        }
+
+        // Gas giant palette variation
+        const gasHueShift = rng();
+
+        for (let py = 0; py < height; py++) {
+          const v = py / (height - 1);
+          const phi = v * Math.PI;
+          const sinPhi = Math.sin(phi);
+          const cosPhi = Math.cos(phi);
+
+          for (let px = 0; px < width; px++) {
+            const u = px / width;
+            const theta = u * Math.PI * 2;
+            const nx = sinPhi * Math.cos(theta);
+            const ny = cosPhi;
+            const nz = sinPhi * Math.sin(theta);
+
+            const idx = (py * width + px) * 4;
+            let rgb = [128, 128, 128];
+            let bump = 0.5;
+            let rough = 0.85;
+            let em = [0, 0, 0];
+
+            if (biome === 'rocky') {
+              const base = n3.fbm(nx * 2.6, ny * 2.6, nz * 2.6, 5);
+              const canyon = n3.ridged(nx * 4.5 + 3.1, ny * 4.5, nz * 4.5, 4);
+              let craterDelta = 0;
+              for (let c = 0; c < craters.length; c++) {
+                const cr = craters[c];
+                const dx = nx - cr.x, dy = ny - cr.y, dz = nz - cr.z;
+                const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+                if (d < cr.r) {
+                  const q = d / cr.r;
+                  craterDelta += q < 0.78 ? -0.25 * (1 - q / 0.78) : 0.14 * Math.sin((q - 0.78) / 0.22 * Math.PI);
+                }
+              }
+              const h = Math.max(0, Math.min(1, base * 0.65 + (1 - canyon) * 0.25 + craterDelta));
+              const sand = [212, 134, 72];
+              const ochre = [152, 74, 38];
+              const darkRock = [68, 36, 26];
+              rgb = h < 0.45 ? lerpRGB(darkRock, ochre, h / 0.45) : lerpRGB(ochre, sand, (h - 0.45) / 0.55);
+              bump = h;
+              rough = 0.88;
+            } else if (biome === 'ocean') {
+              const cont = n3.fbm(nx * 2.1, ny * 2.1, nz * 2.1, 5);
+              const detail = n3.fbm(nx * 7.5, ny * 7.5, nz * 7.5, 3);
+              const seaLevel = 0.54;
+              if (cont < seaLevel) {
+                const depth = cont / seaLevel;
+                rgb = lerpRGB([6, 24, 62], [22, 148, 178], Math.pow(depth, 1.5));
+                bump = 0.25;
+                rough = 0.22;
+              } else {
+                const elev = Math.min(1, (cont - seaLevel) / (1 - seaLevel));
+                const land = lerpRGB([194, 178, 128], [52, 118, 78], Math.min(1, elev * 2.2));
+                rgb = lerpRGB(land, [220, 230, 235], Math.max(0, elev - 0.65) * 2.5);
+                bump = 0.4 + elev * 0.55 + detail * 0.08;
+                rough = 0.78;
+              }
+            } else if (biome === 'volcanic') {
+              const crust = n3.fbm(nx * 3.0, ny * 3.0, nz * 3.0, 4);
+              const cracks = n3.ridged(nx * 5.2 + 1.4, ny * 5.2, nz * 5.2, 4);
+              const lavaMask = Math.max(0, (cracks - 0.68) / 0.32);
+              const rockCol = lerpRGB([22, 16, 18], [62, 34, 30], crust);
+              const lavaCol = lerpRGB([255, 68, 12], [255, 204, 64], lavaMask);
+              rgb = lerpRGB(rockCol, lavaCol, lavaMask);
+              bump = (1 - lavaMask) * crust;
+              rough = lavaMask > 0.1 ? 0.35 : 0.92;
+              em = [lavaCol[0] * lavaMask * 1.15, lavaCol[1] * lavaMask * 0.9, lavaCol[2] * lavaMask * 0.4];
+            } else if (biome === 'terrestrial') {
+              const cont = n3.fbm(nx * 2.3, ny * 2.3, nz * 2.3, 5);
+              const bio = n3.fbm(nx * 6.0 + 4.2, ny * 6.0, nz * 6.0, 3);
+              const sea = 0.48;
+              if (cont < sea) {
+                const t = cont / sea;
+                rgb = lerpRGB([5, 28, 48], [20, 130, 145], t);
+                bump = 0.2;
+                rough = 0.25;
+                if (bio > 0.64 && t > 0.65) {
+                  em = [25, 210, 195];
+                }
+              } else {
+                const elev = (cont - sea) / (1 - sea);
+                const forest = lerpRGB([18, 72, 54], [46, 156, 118], bio);
+                rgb = lerpRGB(forest, [175, 200, 185], Math.max(0, elev - 0.72) * 3.0);
+                bump = 0.35 + elev * 0.6;
+                rough = 0.76;
+                if (bio > 0.67) {
+                  const glow = (bio - 0.67) / 0.33;
+                  em = [32 * glow, 235 * glow, 195 * glow];
+                }
+              }
+            } else if (biome === 'ice') {
+              const frost = n3.fbm(nx * 3.2, ny * 3.2, nz * 3.2, 5);
+              const crack = n3.ridged(nx * 6.2, ny * 6.2, nz * 6.2, 4);
+              const crevice = crack > 0.74 ? (crack - 0.74) / 0.26 : 0;
+              const baseIce = lerpRGB([165, 208, 232], [240, 250, 255], frost);
+              rgb = lerpRGB(baseIce, [42, 110, 158], crevice * 0.85);
+              bump = 0.65 - crevice * 0.5 + frost * 0.2;
+              rough = 0.32 + crevice * 0.4;
+            } else if (biome === 'gas') {
+              const turb = n3.fbm(nx * 3.4, ny * 3.4, nz * 3.4, 5);
+              const bandCoord = ny * 7.5 + (turb - 0.5) * 2.2;
+              const band = Math.sin(bandCoord * Math.PI) * 0.5 + 0.5;
+              const storm = n3.ridged(nx * 5.0 + 2.0, ny * 2.4, nz * 5.0, 3);
+              const cA = gasHueShift > 0.5 ? [225, 178, 118] : [92, 192, 212];
+              const cB = gasHueShift > 0.5 ? [118, 74, 52] : [36, 76, 128];
+              const cC = gasHueShift > 0.5 ? [245, 224, 184] : [178, 238, 245];
+              rgb = lerpRGB(cB, cA, band);
+              if (storm > 0.75) rgb = lerpRGB(rgb, cC, (storm - 0.75) * 3.0);
+              bump = 0.5 + band * 0.1;
+              rough = 0.62;
+            }
+
+            dImg.data[idx] = rgb[0];
+            dImg.data[idx + 1] = rgb[1];
+            dImg.data[idx + 2] = rgb[2];
+            dImg.data[idx + 3] = 255;
+
+            const bVal = Math.floor(Math.max(0, Math.min(1, bump)) * 255);
+            bImg.data[idx] = bVal;
+            bImg.data[idx + 1] = bVal;
+            bImg.data[idx + 2] = bVal;
+            bImg.data[idx + 3] = 255;
+
+            const rVal = Math.floor(Math.max(0, Math.min(1, rough)) * 255);
+            rImg.data[idx] = rVal;
+            rImg.data[idx + 1] = rVal;
+            rImg.data[idx + 2] = rVal;
+            rImg.data[idx + 3] = 255;
+
+            if (eImg) {
+              eImg.data[idx] = Math.min(255, em[0]);
+              eImg.data[idx + 1] = Math.min(255, em[1]);
+              eImg.data[idx + 2] = Math.min(255, em[2]);
+              eImg.data[idx + 3] = 255;
+            }
+          }
+        }
+
+        dCtx.putImageData(dImg, 0, 0);
+        bCtx.putImageData(bImg, 0, 0);
+        rCtx.putImageData(rImg, 0, 0);
+        if (eCtx && eImg) eCtx.putImageData(eImg, 0, 0);
+
+        const map = new THREE.CanvasTexture(diffCanvas);
+        map.colorSpace = THREE.SRGBColorSpace;
+        const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+        const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+        const emissiveMap = emCanvas ? new THREE.CanvasTexture(emCanvas) : null;
+        if (emissiveMap) emissiveMap.colorSpace = THREE.SRGBColorSpace;
+
+        return { map, bumpMap, roughnessMap, emissiveMap };
+      }
+
+      function generateCloudTexture(seed, width = 512, height = 256) {
+        const n3 = createNoise3D(seed + 404);
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const c = canvas.getContext('2d');
+        const img = c.createImageData(width, height);
+        for (let py = 0; py < height; py++) {
+          const phi = (py / (height - 1)) * Math.PI;
+          const sinPhi = Math.sin(phi), cosPhi = Math.cos(phi);
+          for (let px = 0; px < width; px++) {
+            const theta = (px / width) * Math.PI * 2;
+            const nx = sinPhi * Math.cos(theta), ny = cosPhi, nz = sinPhi * Math.sin(theta);
+            const n = n3.fbm(nx * 3.8, ny * 3.8, nz * 3.8, 4);
+            const alpha = Math.max(0, (n - 0.52) / 0.48);
+            const idx = (py * width + px) * 4;
+            img.data[idx] = 235;
+            img.data[idx + 1] = 248;
+            img.data[idx + 2] = 255;
+            img.data[idx + 3] = Math.floor(Math.pow(alpha, 1.3) * 210);
+          }
+        }
+        c.putImageData(img, 0, 0);
+        return new THREE.CanvasTexture(canvas);
+      }
+
+      function generateRingTexture(seed, colorHex) {
+        const rng = createRng(seed + 909);
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 16;
+        const c = canvas.getContext('2d');
+        const base = new THREE.Color(colorHex || 0xaad8e6);
+        for (let x = 0; x < 512; x++) {
+          const u = x / 511;
+          const edge = Math.sin(u * Math.PI);
+          const band = 0.4 + 0.6 * Math.sin(u * 46 + rng() * 1.4) * Math.cos(u * 19);
+          const gap = (u > 0.56 && u < 0.62) || (u > 0.28 && u < 0.31) ? 0.12 : 1.0;
+          const a = Math.max(0, Math.min(1, edge * Math.abs(band) * gap * 0.85));
+          const r = Math.floor(base.r * (210 + rng() * 45));
+          const g = Math.floor(base.g * (210 + rng() * 45));
+          const b = Math.floor(base.b * (210 + rng() * 45));
+          c.fillStyle = `rgba(${r},${g},${b},${a.toFixed(3)})`;
+          c.fillRect(x, 0, 1, 16);
+        }
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      }
+
+      function createAtmosphereMaterial(colorHex, intensity = 0.85) {
+        return new THREE.ShaderMaterial({
+          transparent: true,
+          depthWrite: false,
+          side: THREE.BackSide,
+          blending: THREE.AdditiveBlending,
+          uniforms: {
+            uColor: { value: new THREE.Color(colorHex) },
+            uIntensity: { value: intensity }
+          },
+          vertexShader: `
+            varying vec3 vNormal;
+            varying vec3 vViewDir;
+            void main() {
+              vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+              vNormal = normalize(normalMatrix * normal);
+              vViewDir = normalize(-mvPos.xyz);
+              gl_Position = projectionMatrix * mvPos;
+            }
+          `,
+          fragmentShader: `
+            uniform vec3 uColor;
+            uniform float uIntensity;
+            varying vec3 vNormal;
+            varying vec3 vViewDir;
+            void main() {
+              float fresnel = pow(clamp(1.0 + dot(vNormal, vViewDir), 0.0, 1.0), 3.0);
+              gl_FragColor = vec4(uColor, fresnel * uIntensity);
+            }
+          `
+        });
+      }
+
+      const ATMO_COLORS = {
+        rocky: 0xe69c5c,
+        ocean: 0x4de8e0,
+        volcanic: 0xff5a26,
+        terrestrial: 0x3be8b0,
+        ice: 0xa6e4ff,
+        gas: 0x9ac6ff
+      };
+
+      function createPlanet(spec = {}) {
+        const biome = normalizeType(spec.type);
+        const radius = spec.radius || 3.0;
+        const seed = spec.seed ?? 42;
+        const axialTilt = spec.axialTilt ?? 0.18;
+        const rotationSpeed = spec.rotationSpeed ?? 0.16;
+
+        const group = new THREE.Group();
+        group.name = spec.id || spec.name || `planet-${biome}`;
+        group.rotation.z = axialTilt;
+
+        const disposables = [];
+        const track = (x) => { if (x) disposables.push(x); return x; };
+
+        // Surface sphere
+        const maps = generatePlanetMaps(biome, seed);
+        track(maps.map);
+        track(maps.bumpMap);
+        track(maps.roughnessMap);
+        track(maps.emissiveMap);
+
+        const sphereGeo = track(new THREE.SphereGeometry(radius, 64, 48));
+        const matParams = {
+          map: maps.map,
+          bumpMap: maps.bumpMap,
+          bumpScale: biome === 'gas' ? 0.015 : radius * 0.03,
+          roughnessMap: maps.roughnessMap,
+          roughness: 1.0,
+          metalness: 0.04
+        };
+        if (maps.emissiveMap) {
+          matParams.emissive = new THREE.Color(0xffffff);
+          matParams.emissiveMap = maps.emissiveMap;
+          matParams.emissiveIntensity = biome === 'volcanic' ? 1.35 : 0.85;
+        }
+        const surfaceMat = track(new THREE.MeshStandardMaterial(matParams));
+        const surfaceMesh = new THREE.Mesh(sphereGeo, surfaceMat);
+        group.add(surfaceMesh);
+
+        // Optional cloud layer
+        let cloudMesh = null;
+        const hasClouds = spec.clouds !== undefined ? spec.clouds : (biome === 'ocean' || biome === 'terrestrial');
+        if (hasClouds) {
+          const cloudTex = track(generateCloudTexture(seed));
+          const cloudGeo = track(new THREE.SphereGeometry(radius * 1.018, 48, 36));
+          const cloudMat = track(new THREE.MeshStandardMaterial({
+            map: cloudTex,
+            transparent: true,
+            depthWrite: false,
+            opacity: 0.82,
+            roughness: 0.9
+          }));
+          cloudMesh = new THREE.Mesh(cloudGeo, cloudMat);
+          group.add(cloudMesh);
+        }
+
+        // Optional Fresnel atmosphere
+        const hasAtmo = spec.atmosphere !== undefined ? spec.atmosphere : true;
+        if (hasAtmo) {
+          const atmoColor = typeof spec.atmosphere === 'object' && spec.atmosphere.color
+            ? spec.atmosphere.color
+            : ATMO_COLORS[biome];
+          const atmoGeo = track(new THREE.SphereGeometry(radius * 1.12, 48, 36));
+          const atmoMat = track(createAtmosphereMaterial(atmoColor, biome === 'rocky' ? 0.55 : 0.95));
+          group.add(new THREE.Mesh(atmoGeo, atmoMat));
+        }
+
+        // Optional ring system
+        if (spec.rings) {
+          const innerR = (typeof spec.rings === 'object' && spec.rings.inner) ? spec.rings.inner : radius * 1.42;
+          const outerR = (typeof spec.rings === 'object' && spec.rings.outer) ? spec.rings.outer : radius * 2.35;
+          const ringColor = (typeof spec.rings === 'object' && spec.rings.color) ? spec.rings.color : 0x9cd8e6;
+
+          const ringGeo = track(new THREE.RingGeometry(innerR, outerR, 96, 1));
+          // Remap UVs radially (0 at innerR, 1 at outerR)
+          const posAttr = ringGeo.attributes.position;
+          const uvAttr = ringGeo.attributes.uv;
+          const v3 = new THREE.Vector3();
+          for (let i = 0; i < posAttr.count; i++) {
+            v3.fromBufferAttribute(posAttr, i);
+            const r = v3.length();
+            const u = (r - innerR) / (outerR - innerR);
+            uvAttr.setXY(i, u, 0.5);
+          }
+
+          const ringTex = track(generateRingTexture(seed, ringColor));
+          const ringMat = track(new THREE.MeshStandardMaterial({
+            map: ringTex,
+            transparent: true,
+            side: THREE.DoubleSide,
+            depthWrite: false,
+            roughness: 0.7
+          }));
+          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+          ringMesh.rotation.x = Math.PI * 0.5;
+          group.add(ringMesh);
+        }
+
+        return {
+          group,
+          update(frame) {
+            if (frame.paused) return;
+            const step = frame.deltaDays * rotationSpeed;
+            surfaceMesh.rotation.y += step;
+            if (cloudMesh) cloudMesh.rotation.y += step * 1.28;
+          },
+          dispose() {
+            for (const item of disposables) {
+              if (item && typeof item.dispose === 'function') item.dispose();
+            }
+          }
+        };
+      }
+
+      factories.createPlanet = createPlanet;
+
+      return {
+        update() {},
+        dispose() {
+          delete factories.createPlanet;
+        }
+      };
+    }
+
+    if (window.ABYSSAL) {
+      window.ABYSSAL.registerModule('planet-factory', installPlanetFactory);
+    } else {
+      window.__ABYSSAL_PREVIEW_FACTORY__ = installPlanetFactory;
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- STANDALONE PREVIEW RUNTIME (6-Biome Planet Showcase)                -->
+  <!-- =================================================================== -->
+  <script type="module">
+    import * as THREE from 'three';
+
+    if (!window.ABYSSAL && window.__ABYSSAL_PREVIEW_FACTORY__) {
+      const container = document.getElementById('preview-canvas');
+      const labelsRoot = document.getElementById('planet-labels');
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x03060d);
+
+      const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.set(0, 10, 42);
+      camera.lookAt(0, 0, 0);
+
+      // Lighting
+      scene.add(new THREE.AmbientLight(0x284058, 0.75));
+      const sunLight = new THREE.DirectionalLight(0xfff1d6, 2.6);
+      sunLight.position.set(22, 18, 28);
+      scene.add(sunLight);
+      const rimLight = new THREE.DirectionalLight(0x4de8e0, 0.65);
+      rimLight.position.set(-20, -10, -18);
+      scene.add(rimLight);
+
+      const factories = {};
+      window.__ABYSSAL_PREVIEW_FACTORY__({ THREE, scene, camera, renderer, factories });
+
+      const specs = [
+        { id: 'rocky', name: 'SERE', type: 'Rocky / Desert', radius: 3.1, seed: 101, clouds: false },
+        { id: 'ocean', name: 'PELAGIA', type: 'Ocean', radius: 3.2, seed: 202, clouds: true },
+        { id: 'volcanic', name: 'CINDERVALE', type: 'Volcanic', radius: 3.0, seed: 303, clouds: false },
+        { id: 'terrestrial', name: 'MYR', type: 'Terrestrial / Living', radius: 3.3, seed: 404, clouds: true },
+        { id: 'ice', name: 'NIVEUS', type: 'Ice', radius: 3.0, seed: 505, clouds: false },
+        { id: 'gas', name: 'ORISON', type: 'Gas Giant', radius: 3.8, seed: 606, rings: true, clouds: false }
+      ];
+
+      const planets = specs.map((spec, i) => {
+        const p = factories.createPlanet(spec);
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        p.group.position.set((col - 1) * 13.5, (0.5 - row) * 10.5, 0);
+        scene.add(p.group);
+
+        const label = document.createElement('div');
+        label.className = 'p-label';
+        label.innerHTML = `<div class="name">${spec.name}</div><div class="type">${spec.type}</div>`;
+        labelsRoot.appendChild(label);
+
+        return { p, spec, label };
+      });
+
+      // Simple orbit drag & zoom
+      let angleX = 0, angleY = 0.22, dist = 42, dragging = false, lx = 0, ly = 0;
+      renderer.domElement.addEventListener('mousedown', (e) => { dragging = true; lx = e.clientX; ly = e.clientY; });
+      window.addEventListener('mouseup', () => { dragging = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!dragging) return;
+        angleX -= (e.clientX - lx) * 0.005;
+        angleY = THREE.MathUtils.clamp(angleY + (e.clientY - ly) * 0.005, -0.9, 0.9);
+        lx = e.clientX; ly = e.clientY;
+      });
+      renderer.domElement.addEventListener('wheel', (e) => {
+        dist = THREE.MathUtils.clamp(dist + e.deltaY * 0.03, 18, 75);
+      }, { passive: true });
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      let last = performance.now();
+      const proj = new THREE.Vector3();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        const dt = Math.min(0.1, (now - last) / 1000);
+        last = now;
+
+        camera.position.set(
+          Math.sin(angleX) * Math.cos(angleY) * dist,
+          Math.sin(angleY) * dist,
+          Math.cos(angleX) * Math.cos(angleY) * dist
+        );
+        camera.lookAt(0, 0, 0);
+
+        const frame = { dt, simDays: now * 0.001, deltaDays: dt * 2.0, speed: 2, paused: false };
+        for (const item of planets) {
+          item.p.update(frame);
+          proj.copy(item.p.group.position);
+          proj.y -= item.spec.radius + 1.1;
+          proj.project(camera);
+          const x = (proj.x * 0.5 + 0.5) * window.innerWidth;
+          const y = (-proj.y * 0.5 + 0.5) * window.innerHeight;
+          item.label.style.left = `${x}px`;
+          item.label.style.top = `${y}px`;
+        }
+        renderer.render(scene, camera);
+      }
+      requestAnimationFrame(loop);
+    }
+  </script>
+</body>
+</html>
