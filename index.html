@@ -269,6 +269,4694 @@
   </div>
 
   <!-- =================================================================== -->
+  <!-- UNIFIED DATA BASE (injected)                                        -->
+  <!-- =================================================================== -->
+  <script type="application/json" id="abyssal-data-base">
+{
+  "schemaVersion": "3.0",
+  "project": "Abyssal Garden",
+  "generatedDate": "2026-11-29",
+  "coordinateConventions": {
+    "solarSystemRenderFormula": "r_render = 10.0 + 26.0 * (AU ^ 0.62)",
+    "floatingOrigin": "Float64 canonical universe coordinates rebased dynamically to camera sector",
+    "layers": [
+      "real",
+      "theoretical",
+      "imaginary"
+    ]
+  },
+  "sources": [
+    {
+      "name": "NASA NSSDCA Planetary Fact Sheets",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_ratio.html"
+    },
+    {
+      "name": "NASA Solar System Exploration",
+      "url": "https://science.nasa.gov/solar-system/"
+    },
+    {
+      "name": "NASA Exoplanet Archive (Caltech/IPAC)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
+    },
+    {
+      "name": "ESO Press Releases",
+      "url": "https://www.eso.org/public/news/eso2208/"
+    },
+    {
+      "name": "Event Horizon Telescope Collaboration",
+      "url": "https://eventhorizontelescope.org/press-release-april-10-2019"
+    },
+    {
+      "name": "LIGO Caltech GW150914",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211"
+    }
+  ],
+  "notes": "Unified runtime catalog (140 objects) synced between astronomical_data_base.json and #abyssal-data-base in index.html.",
+  "objects": [
+    {
+      "facts": [
+        "Spectral class: G2V (Surface 5,778 K)",
+        "Distance baseline: 0.00 ly",
+        "Planetary render scale: r = 10 + 26 * AU^0.62"
+      ],
+      "tags": [
+        "star",
+        "sun",
+        "sol",
+        "solar system",
+        "real"
+      ],
+      "description": "Our home G2V yellow dwarf star with convective photosphere granulation, quadratic limb darkening, magnetic sunspots, and coronal streamers.",
+      "type": "G2V Yellow Main-Sequence Star",
+      "layer": "real",
+      "id": "sun",
+      "name": "Sun (Sol)",
+      "category": "Stars",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 0,
+        "massSolar": 1,
+        "radiusKm": 696340,
+        "spectral": "G2V (5,778 K)"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 36,
+      "viewOffset": [
+        0.28,
+        0.34,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.387 AU (rendered 24.4 u)",
+        "Period: 88.0 d · Eccentricity: 0.206 · Inclination: 7.0°"
+      ],
+      "tags": [
+        "solar system",
+        "mercury",
+        "rocky",
+        "real"
+      ],
+      "description": "Innermost heavily cratered rocky world in an eccentric 88-day orbit.",
+      "type": "Terrestrial Planet",
+      "layer": "real",
+      "id": "mercury",
+      "name": "Mercury",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.387,
+        "periodDays": 88,
+        "eccentricity": 0.206,
+        "inclinationDeg": 7
+      },
+      "localOffset": [
+        13.911161460852318,
+        1.4948526754071276,
+        13.940182822673005
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.723 AU (rendered 31.3 u)",
+        "Period: 224.7 d · Axial tilt: 177.3° (retrograde)"
+      ],
+      "tags": [
+        "solar system",
+        "venus",
+        "rocky",
+        "real"
+      ],
+      "description": "Wrapped in dense yellowish sulfuric-acid clouds spinning retrograde at 177.3°.",
+      "type": "Cloud-Shrouded Terrestrial Planet",
+      "layer": "real",
+      "id": "venus",
+      "name": "Venus",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.723,
+        "periodDays": 224.7,
+        "eccentricity": 0.007,
+        "inclinationDeg": 3.39
+      },
+      "localOffset": [
+        -20.41005643680423,
+        -0.18796929096204962,
+        -23.776638184464034
+      ],
+      "viewDistance": 7.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 1.000 AU (rendered 36.0 u)",
+        "Period: 365.25 d · Tilt: 23.44°"
+      ],
+      "tags": [
+        "solar system",
+        "earth",
+        "ocean",
+        "real"
+      ],
+      "description": "Living ocean world with blue seas, continents, polar caps, swirling clouds, and Moon.",
+      "type": "Terrestrial Ocean World",
+      "layer": "real",
+      "id": "earth",
+      "name": "Earth",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 1,
+        "periodDays": 365.25,
+        "eccentricity": 0.017,
+        "inclinationDeg": 0
+      },
+      "localOffset": [
+        33.20339727247962,
+        0,
+        15.42397709871888
+      ],
+      "viewDistance": 8.5,
+      "viewOffset": [
+        0.62,
+        0.24,
+        0.74
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 1.524 AU (rendered 43.7 u)",
+        "Period: 687.0 d · Eccentricity: 0.094"
+      ],
+      "tags": [
+        "solar system",
+        "mars",
+        "rocky",
+        "real"
+      ],
+      "description": "Iron-oxide Red Planet marked by canyons and white polar ice caps.",
+      "type": "Desert Terrestrial Planet",
+      "layer": "real",
+      "id": "mars",
+      "name": "Mars",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 1.524,
+        "periodDays": 687,
+        "eccentricity": 0.094,
+        "inclinationDeg": 1.85
+      },
+      "localOffset": [
+        -44.43790843920203,
+        1.347397021866779,
+        6.86805748734589
+      ],
+      "viewDistance": 6.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 2.77 AU (rendered 58.9 u)",
+        "Period: 4.60 yr (1,680 d) · Inclination: 10.6°"
+      ],
+      "tags": [
+        "solar system",
+        "ceres",
+        "rocky",
+        "real"
+      ],
+      "description": "Largest object in the Main Asteroid Belt with bright carbonate salt deposits.",
+      "type": "Main-Belt Dwarf Planet",
+      "layer": "real",
+      "id": "ceres",
+      "name": "Ceres",
+      "category": "Other discoveries",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 2.77,
+        "periodDays": 1680,
+        "eccentricity": 0.076,
+        "inclinationDeg": 10.6
+      },
+      "localOffset": [
+        35.63947907450836,
+        -10.70219019004458,
+        -50.33674608633923
+      ],
+      "viewDistance": 5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 5.20 AU (rendered 82.3 u)",
+        "Period: 11.86 yr (4,331 d) · 4:2:1 Galilean resonance"
+      ],
+      "tags": [
+        "solar system",
+        "jupiter",
+        "gas",
+        "real"
+      ],
+      "description": "Largest Solar System planet with zonal cloud belts, Great Red Spot, and Galilean moons.",
+      "type": "Gas Giant",
+      "layer": "real",
+      "id": "jupiter",
+      "name": "Jupiter",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 5.2,
+        "periodDays": 4331,
+        "eccentricity": 0.049,
+        "inclinationDeg": 1.31
+      },
+      "localOffset": [
+        -14.437629646869693,
+        1.8016983200342753,
+        78.21661147919728
+      ],
+      "viewDistance": 25,
+      "viewOffset": [
+        0.46,
+        0.2,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 9.57 AU (rendered 115.6 u)",
+        "Period: 29.45 yr (10,747 d) · Tilt: 26.73°"
+      ],
+      "tags": [
+        "solar system",
+        "saturn",
+        "gas",
+        "real"
+      ],
+      "description": "Golden gas giant crowned by icy rings split by the Cassini Division.",
+      "type": "Ringed Gas Giant",
+      "layer": "real",
+      "id": "saturn",
+      "name": "Saturn",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 9.57,
+        "periodDays": 10747,
+        "eccentricity": 0.052,
+        "inclinationDeg": 2.49
+      },
+      "localOffset": [
+        119.47273152026736,
+        -5.118375542875571,
+        -20.455030255374737
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.55,
+        0.34,
+        0.76
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 19.17 AU (rendered 172.5 u)",
+        "Period: 84.02 yr · Axial tilt: 97.77°"
+      ],
+      "tags": [
+        "solar system",
+        "uranus",
+        "gas",
+        "real"
+      ],
+      "description": "Pale cyan ice giant rolling sideways at 97.8° axial tilt with faint vertical rings.",
+      "type": "Ice Giant",
+      "layer": "real",
+      "id": "uranus",
+      "name": "Uranus",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 19.17,
+        "periodDays": 30589,
+        "eccentricity": 0.047,
+        "inclinationDeg": 0.77
+      },
+      "localOffset": [
+        -136.7518285304626,
+        1.6635393808645154,
+        111.57815410307849
+      ],
+      "viewDistance": 16,
+      "viewOffset": [
+        0.65,
+        0.32,
+        0.69
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 30.18 AU (rendered 225.2 u)",
+        "Period: 164.79 yr (59,800 d)"
+      ],
+      "tags": [
+        "solar system",
+        "neptune",
+        "gas",
+        "real"
+      ],
+      "description": "Deep-cobalt outer ice giant swept by bright methane cirrus clouds.",
+      "type": "Ice Giant",
+      "layer": "real",
+      "id": "neptune",
+      "name": "Neptune",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 30.18,
+        "periodDays": 59800,
+        "eccentricity": 0.01,
+        "inclinationDeg": 1.77
+      },
+      "localOffset": [
+        152.43917188825353,
+        -0.5680478408545382,
+        -163.0957285237816
+      ],
+      "viewDistance": 15,
+      "viewOffset": [
+        0.48,
+        0.25,
+        0.84
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 39.48 AU (rendered 263.8 u)",
+        "Period: 247.9 yr · Eccentricity: 0.249 · Tilt/Inc: 17.16°"
+      ],
+      "tags": [
+        "solar system",
+        "pluto",
+        "ice",
+        "real"
+      ],
+      "description": "Kuiper Belt dwarf planet with bright nitrogen-ice basin and dark tholin plains.",
+      "type": "Kuiper Belt Dwarf Planet",
+      "layer": "real",
+      "id": "pluto",
+      "name": "Pluto",
+      "category": "Other discoveries",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 39.48,
+        "periodDays": 90560,
+        "eccentricity": 0.249,
+        "inclinationDeg": 17.16
+      },
+      "localOffset": [
+        -231.7700755030308,
+        51.50851859471229,
+        75.25742553536178
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 384,400 km · Period: 27.322 d"
+      ],
+      "tags": [
+        "moon",
+        "earth",
+        "solar system",
+        "real"
+      ],
+      "description": "Earth’s cratered natural satellite.",
+      "type": "Natural Satellite",
+      "layer": "real",
+      "id": "moon",
+      "name": "Moon (Luna)",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 384400,
+        "periodDays": 27.322
+      },
+      "localOffset": [
+        -0.5542075846512486,
+        0.4000679303388651,
+        4.421284708795224
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 421,700 km · 1.769 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "io",
+      "name": "Io",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 421700,
+        "periodDays": 1.769
+      },
+      "localOffset": [
+        7.216230212645063,
+        0,
+        1.462802282644036
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 671,034 km · 3.551 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "europa",
+      "name": "Europa",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 671034,
+        "periodDays": 3.551
+      },
+      "localOffset": [
+        -1.9929202236542862,
+        0.2879506583270815,
+        9.386651559226802
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 1,070,412 km · 7.155 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "ganymede",
+      "name": "Ganymede",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1070412,
+        "periodDays": 7.155
+      },
+      "localOffset": [
+        -12.020420533301303,
+        0.0005799166696946656,
+        -2.4169420737741762
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 1,882,700 km · 16.689 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "callisto",
+      "name": "Callisto",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1882700,
+        "periodDays": 16.689
+      },
+      "localOffset": [
+        4.21788327187477,
+        -0.46034895292848277,
+        -14.797359294511033
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "238,037 km · 1.37 d"
+      ],
+      "tags": [
+        "moon",
+        "saturn",
+        "real"
+      ],
+      "description": "Icy Saturnian moon venting water plumes.",
+      "type": "Cryovolcanic Ice Moon",
+      "layer": "real",
+      "id": "enceladus",
+      "name": "Enceladus",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 238037,
+        "periodDays": 1.37
+      },
+      "localOffset": [
+        8.688659833157837,
+        0.09068078120868284,
+        9.067775849582441
+      ],
+      "viewDistance": 4.2,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "1,221,870 km · 15.95 d"
+      ],
+      "tags": [
+        "moon",
+        "saturn",
+        "titan",
+        "real"
+      ],
+      "description": "Saturn’s largest moon with dense nitrogen-methane haze.",
+      "type": "Atmosphere-Rich Moon",
+      "layer": "real",
+      "id": "titan",
+      "name": "Titan",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1221870,
+        "periodDays": 15.95
+      },
+      "localOffset": [
+        -15.614896784383216,
+        -0.027649741597165822,
+        -6.277181219715674
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "19,640 km · 6.387 d"
+      ],
+      "tags": [
+        "moon",
+        "pluto",
+        "charon",
+        "real"
+      ],
+      "description": "Pluto’s mutually tidally locked companion.",
+      "type": "Binary Dwarf Moon",
+      "layer": "real",
+      "id": "charon",
+      "name": "Charon",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 19640,
+        "periodDays": 6.387
+      },
+      "localOffset": [
+        2.5476325722096056,
+        0.005166329072963958,
+        0.5166156860846776
+      ],
+      "viewDistance": 4,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.34 ly · Mass: 1.10 M☉",
+        "Binary semi-major axis: 23.5 AU (e = 0.518)"
+      ],
+      "tags": [
+        "star",
+        "alpha centauri",
+        "binary",
+        "real"
+      ],
+      "description": "Sun-like G2V primary of the nearest star system, orbiting Alpha Centauri B every 79.9 years.",
+      "type": "G2V Solar-Type Primary",
+      "layer": "real",
+      "id": "alpha-centauri-a",
+      "name": "Alpha Centauri A",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.34,
+        "massSolar": 1.1,
+        "binarySeparationAU": 23.5,
+        "periodYears": 79.9
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 44,
+      "viewOffset": [
+        0.25,
+        0.52,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.34 ly · Mass: 0.91 M☉",
+        "79.9-year eccentric binary"
+      ],
+      "tags": [
+        "star",
+        "alpha centauri",
+        "binary",
+        "real"
+      ],
+      "description": "K1V companion star orbiting the shared Alpha Centauri AB barycenter.",
+      "type": "K1V Orange Main-Sequence Companion",
+      "layer": "real",
+      "id": "alpha-centauri-b",
+      "name": "Alpha Centauri B",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.34,
+        "massSolar": 0.91,
+        "binarySeparationAU": 23.5,
+        "periodYears": 79.9
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 38,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.24 ly · ~8,700–13,000 AU from AB"
+      ],
+      "tags": [
+        "star",
+        "red dwarf",
+        "proxima",
+        "real"
+      ],
+      "description": "Closest star to the Sun (4.24 ly), hosting Proxima d and habitable-zone Proxima b.",
+      "type": "M5.5Ve Red Flare Dwarf",
+      "layer": "real",
+      "id": "proxima-centauri",
+      "name": "Proxima Centauri",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.24,
+        "massSolar": 0.12
+      },
+      "localOffset": [
+        160,
+        28,
+        -90
+      ],
+      "viewDistance": 22,
+      "viewOffset": [
+        0.35,
+        0.48,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "0.029 AU · 5.12 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "proxima",
+        "real"
+      ],
+      "description": "Sub-Earth world orbiting Proxima every 5.12 days.",
+      "type": "Sub-Earth Exoplanet",
+      "layer": "real",
+      "id": "proxima-d",
+      "name": "Proxima Centauri d",
+      "category": "Planets",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.029,
+        "periodDays": 5.12
+      },
+      "localOffset": [
+        2.943819869514549,
+        0.12302599608952201,
+        6.27972668139545
+      ],
+      "viewDistance": 6,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0485 AU · 11.19 d · >=1.07 M⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "proxima",
+        "habitable zone",
+        "real"
+      ],
+      "description": "Nearest habitable-zone exoplanet to Earth (4.24 ly).",
+      "type": "Habitable-Zone Exoplanet",
+      "layer": "real",
+      "id": "proxima-b",
+      "name": "Proxima Centauri b",
+      "category": "Planets",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.0485,
+        "periodDays": 11.186
+      },
+      "localOffset": [
+        -9.397969423049263,
+        -0.04539757392588082,
+        -7.720302207882515
+      ],
+      "viewDistance": 7.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "8.6 ly · 2.06 M☉ · Eccentricity 0.59"
+      ],
+      "tags": [
+        "star",
+        "sirius",
+        "binary",
+        "real"
+      ],
+      "description": "Brightest star in Earth’s night sky orbiting white dwarf Sirius B every 50.1 years.",
+      "type": "A1V Blue-White Star",
+      "layer": "real",
+      "id": "sirius-a",
+      "name": "Sirius A",
+      "category": "Stars",
+      "system": "Sirius System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 8.6,
+        "massSolar": 2.06,
+        "semiMajorAxisAU": 19.8,
+        "periodYears": 50.1
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 46,
+      "viewOffset": [
+        0.3,
+        0.5,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~1.00 M☉ · ~25,200 K DA2 White Dwarf"
+      ],
+      "tags": [
+        "star",
+        "white dwarf",
+        "sirius",
+        "real"
+      ],
+      "description": "Earth-sized degenerate white dwarf with ~1.0 solar mass.",
+      "type": "DA2 White Dwarf",
+      "layer": "real",
+      "id": "sirius-b",
+      "name": "Sirius B",
+      "category": "Stars",
+      "system": "Sirius System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 8.6,
+        "massSolar": 1,
+        "semiMajorAxisAU": 19.8,
+        "periodYears": 50.1
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 16,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "Distance: ~430 light-years (Cygnus)",
+        "Golden giant + sapphire companion"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "albireo",
+        "contrast",
+        "real"
+      ],
+      "description": "Golden-amber K2II bright giant famous for its jewel-like color contrast with blue companion Albireo B.",
+      "type": "K2II Amber Bright Giant",
+      "layer": "real",
+      "id": "albireo-a",
+      "name": "Albireo A",
+      "category": "Stars",
+      "system": "Albireo",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 430,
+        "massSolar": 5
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 52,
+      "viewOffset": [
+        0.32,
+        0.45,
+        0.83
+      ]
+    },
+    {
+      "facts": [
+        "Spectral class: B8Ve (~13,200 K)"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "albireo",
+        "blue star",
+        "real"
+      ],
+      "description": "Rapidly spinning sapphire-blue B8Ve star paired across from amber Albireo A.",
+      "type": "B8Ve Sapphire Blue Star",
+      "layer": "real",
+      "id": "albireo-b",
+      "name": "Albireo B",
+      "category": "Stars",
+      "system": "Albireo",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 430,
+        "massSolar": 3.7
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 46,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "40.7 ly · All 7 planets orbit inside 0.062 AU"
+      ],
+      "tags": [
+        "star",
+        "trappist-1",
+        "exoplanets",
+        "real"
+      ],
+      "description": "Ultra-cool red dwarf hosting 7 compact Earth-sized rocky worlds locked in a 24:15:9:6:4:3:2 resonant chain.",
+      "type": "M8V Ultra-Cool Red Dwarf",
+      "layer": "real",
+      "id": "trappist-1",
+      "name": "TRAPPIST-1",
+      "category": "Stars",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 40.7,
+        "massSolar": 0.0898
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 38,
+      "viewOffset": [
+        0.35,
+        0.58,
+        0.73
+      ]
+    },
+    {
+      "facts": [
+        "0.0115 AU · 1.51 d · 1.12 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1b (0.0115 AU, 1.51 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1b",
+      "name": "TRAPPIST-1b",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0115,
+        "periodDays": 1.51
+      },
+      "localOffset": [
+        7.122050160511572,
+        0.02221536481810827,
+        2.202937354697834
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0158 AU · 2.42 d · 1.1 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1c (0.0158 AU, 2.42 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1c",
+      "name": "TRAPPIST-1c",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0158,
+        "periodDays": 2.42
+      },
+      "localOffset": [
+        1.6214383003271693,
+        0.14745140463681028,
+        10.041395250826577
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0223 AU · 4.05 d · 0.79 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1d (0.0223 AU, 4.05 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1d",
+      "name": "TRAPPIST-1d",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0223,
+        "periodDays": 4.05
+      },
+      "localOffset": [
+        -11.849654897341617,
+        0.09960925528380318,
+        5.484527222215865
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0293 AU · 6.1 d · 0.92 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1e (0.0293 AU, 6.1 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1e",
+      "name": "TRAPPIST-1e",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0293,
+        "periodDays": 6.1
+      },
+      "localOffset": [
+        -12.767782014764732,
+        -0.12701423501288928,
+        -9.790543827159237
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0385 AU · 9.21 d · 1.05 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1f (0.0385 AU, 9.21 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1f",
+      "name": "TRAPPIST-1f",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0385,
+        "periodDays": 9.21
+      },
+      "localOffset": [
+        5.225397999800418,
+        -0.28359108390206916,
+        -18.47528441516872
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0468 AU · 12.35 d · 1.13 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1g (0.0468 AU, 12.35 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1g",
+      "name": "TRAPPIST-1g",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0468,
+        "periodDays": 12.35
+      },
+      "localOffset": [
+        19.83815210427732,
+        -0.18827647847753012,
+        -10.623386011493603
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0619 AU · 18.77 d · 0.77 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1h (0.0619 AU, 18.77 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1h",
+      "name": "TRAPPIST-1h",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0619,
+        "periodDays": 18.77
+      },
+      "localOffset": [
+        11.766562553048383,
+        0.33491842357013923,
+        23.618912613025554
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 41.0 light-years · 5 confirmed planets"
+      ],
+      "tags": [
+        "star",
+        "55 cancri",
+        "exoplanets",
+        "real"
+      ],
+      "description": "Host of 5 confirmed exoplanets including ultra-short-period lava world 55 Cancri e (Janssen).",
+      "type": "G8V Yellow-Orange Dwarf",
+      "layer": "real",
+      "id": "55-cancri-a",
+      "name": "55 Cancri A (Copernicus)",
+      "category": "Stars",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 41,
+        "massSolar": 0.905
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 44,
+      "viewOffset": [
+        0.32,
+        0.48,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.0154 AU · Period: 0.737 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Tidally locked super-Earth skimming its star every 17.7 hours with molten magma oceans.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-e",
+      "name": "55 Cancri e (Janssen)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.0154,
+        "periodDays": 0.737
+      },
+      "localOffset": [
+        -0.49734612268457346,
+        -0.30849367875569533,
+        -10.589938642248772
+      ],
+      "viewDistance": 5.25,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.113 AU · Period: 14.65 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Hot Jupiter orbiting in just 14.65 days.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-b",
+      "name": "55 Cancri b (Galileo)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.113,
+        "periodDays": 14.65
+      },
+      "localOffset": [
+        5.541911025761345,
+        0.4468867770896546,
+        16.318038879667768
+      ],
+      "viewDistance": 11.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.24 AU · Period: 44.4 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Warm gas giant in 44.4-day orbit.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-c",
+      "name": "55 Cancri c (Brahe)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.24,
+        "periodDays": 44.4
+      },
+      "localOffset": [
+        -16.267404878710714,
+        -0.45951156935889564,
+        -18.92146082811196
+      ],
+      "viewDistance": 9,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.781 AU · Period: 260 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Temperate gas giant orbiting near the habitable zone.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-f",
+      "name": "55 Cancri f (Harriot)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.781,
+        "periodDays": 260
+      },
+      "localOffset": [
+        -13.677702279629461,
+        1.0259663032987336,
+        32.111365952884064
+      ],
+      "viewDistance": 9.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 5.74 AU · Period: 4825 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Massive Jupiter-analog outer giant on a 13.1-year orbit.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-d",
+      "name": "55 Cancri d (Lipperhey)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 5.74,
+        "periodDays": 4825
+      },
+      "localOffset": [
+        60.1117179725613,
+        -0.08412679419700869,
+        9.32484571391981
+      ],
+      "viewDistance": 19,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "64.5 ly · Hosts HD 189733 b"
+      ],
+      "tags": [
+        "star",
+        "hd 189733",
+        "real"
+      ],
+      "description": "Active K-dwarf orbited tightly by deep cobalt-blue hot Jupiter HD 189733 b.",
+      "type": "K1.5V Orange Dwarf",
+      "layer": "real",
+      "id": "hd-189733",
+      "name": "HD 189733",
+      "category": "Stars",
+      "system": "HD 189733",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 64.5,
+        "massSolar": 0.82
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.031 AU · 2.22 d · Measured deep-blue silicate haze"
+      ],
+      "tags": [
+        "exoplanet",
+        "hot jupiter",
+        "hd 189733b",
+        "real"
+      ],
+      "description": "Deep cobalt-blue exoplanet swept by 5,400 mph silicate winds raining molten glass sideways.",
+      "type": "Cobalt Hot Jupiter",
+      "layer": "real",
+      "id": "hd-189733b",
+      "name": "HD 189733 b",
+      "category": "Planets",
+      "system": "HD 189733",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.031,
+        "periodDays": 2.219
+      },
+      "localOffset": [
+        7.468451556671637,
+        0.23610321097961323,
+        11.803586485598627
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "50.6 ly · 1995 landmark discovery"
+      ],
+      "tags": [
+        "star",
+        "51 pegasi",
+        "real"
+      ],
+      "description": "First Sun-like star found to host an exoplanet (51 Pegasi b / Dimidium, 1995 Nobel discovery).",
+      "type": "G2IV Subgiant Star",
+      "layer": "real",
+      "id": "51-pegasi",
+      "name": "51 Pegasi (Helvetios)",
+      "category": "Stars",
+      "system": "51 Pegasi",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 50.6,
+        "massSolar": 1.12
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.052 AU · 4.23 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "51 pegasi b",
+        "real"
+      ],
+      "description": "Historic first exoplanet confirmed around a main-sequence star.",
+      "type": "Hot Jupiter",
+      "layer": "real",
+      "id": "51-pegasi-b",
+      "name": "51 Pegasi b (Dimidium)",
+      "category": "Planets",
+      "system": "51 Pegasi",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.052,
+        "periodDays": 4.23
+      },
+      "localOffset": [
+        -8.616976452112326,
+        0.28338471485691824,
+        14.167346461032107
+      ],
+      "viewDistance": 13,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "133 ly · Famous Keck/Gemini direct-imaging orbital movie"
+      ],
+      "tags": [
+        "star",
+        "hr 8799",
+        "direct imaging",
+        "real"
+      ],
+      "description": "Young F0V star hosting four massive directly imaged outer gas giants orbiting in wide resonance.",
+      "type": "F0V Young Variable Star",
+      "layer": "real",
+      "id": "hr-8799",
+      "name": "HR 8799",
+      "category": "Stars",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 133,
+        "massSolar": 1.47
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 95,
+      "viewOffset": [
+        0.25,
+        0.72,
+        0.64
+      ]
+    },
+    {
+      "facts": [
+        "16.4 AU · ~48 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 16.4 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799e",
+      "name": "HR 8799 e",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 16.4,
+        "periodDays": 17500
+      },
+      "localOffset": [
+        13.778993148456431,
+        0.6832954989629242,
+        18.555232556320508
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "27 AU · ~100 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 27 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799d",
+      "name": "HR 8799 d",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 27,
+        "periodDays": 36500
+      },
+      "localOffset": [
+        -30.833910040261884,
+        1.4003478182456195,
+        19.75384599181819
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "42 AU · ~190 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 42 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799c",
+      "name": "HR 8799 c",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 42,
+        "periodDays": 69350
+      },
+      "localOffset": [
+        -31.210545891950705,
+        -1.5140364310402483,
+        -41.324536323076806
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "68 AU · ~450 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 68 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799b",
+      "name": "HR 8799 b",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 68,
+        "periodDays": 164250
+      },
+      "localOffset": [
+        51.51767951408371,
+        -3.093685863183033,
+        -48.77614586136457
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~245 ly · 0.69 M☉ · Binary period 41.08 d"
+      ],
+      "tags": [
+        "star",
+        "kepler-16",
+        "binary",
+        "real"
+      ],
+      "description": "K-type primary of Kepler-16, orbited by Tatooine-like circumbinary world Kepler-16b.",
+      "type": "K-Type Orange Dwarf",
+      "layer": "real",
+      "id": "kepler-16a",
+      "name": "Kepler-16A",
+      "category": "Stars",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 245,
+        "massSolar": 0.69,
+        "binarySemiMajorAxisAU": 0.224,
+        "periodDays": 41.08
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.4,
+        0.38,
+        0.83
+      ]
+    },
+    {
+      "facts": [
+        "0.20 M☉ · 41.08 d"
+      ],
+      "tags": [
+        "star",
+        "kepler-16",
+        "binary",
+        "real"
+      ],
+      "description": "Low-mass red dwarf companion swinging around Kepler-16A.",
+      "type": "M-Type Red Dwarf Companion",
+      "layer": "real",
+      "id": "kepler-16b-star",
+      "name": "Kepler-16B",
+      "category": "Stars",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 245,
+        "massSolar": 0.2
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 24,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.705 AU · 228.78 d · ~0.33 MJ"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-16",
+        "real"
+      ],
+      "description": "Saturn-mass circumbinary planet orbiting two revolving suns.",
+      "type": "Circumbinary Gas Giant",
+      "layer": "real",
+      "id": "kepler-16b",
+      "name": "Kepler-16b",
+      "category": "Planets",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.705,
+        "periodDays": 228.78
+      },
+      "localOffset": [
+        -37.52635386423238,
+        0.3164109612376222,
+        -6.507091863187513
+      ],
+      "viewDistance": 15,
+      "viewOffset": [
+        0.42,
+        0.28,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "~3,340 ly · Binary period: 7.45 d · 3 circumbinary planets"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "kepler-47",
+        "circumbinary",
+        "real"
+      ],
+      "description": "Sun-like primary locked in a 7.45-day binary with Kepler-47B, orbited by three circumbinary planets.",
+      "type": "G2V Solar-Type Primary",
+      "layer": "real",
+      "id": "kepler-47a",
+      "name": "Kepler-47A",
+      "category": "Stars",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 3340,
+        "massSolar": 1.04,
+        "binarySemiMajorAxisAU": 0.081,
+        "periodDays": 7.45
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 56,
+      "viewOffset": [
+        0.32,
+        0.55,
+        0.77
+      ]
+    },
+    {
+      "facts": [
+        "0.36 M☉ · 0.081 AU binary separation"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Dim red dwarf companion orbiting Kepler-47A every 7.45 days.",
+      "type": "M3V Red Dwarf Companion",
+      "layer": "real",
+      "id": "kepler-47b-star",
+      "name": "Kepler-47B",
+      "category": "Stars",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 3340,
+        "massSolar": 0.36
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 30,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.296 AU · 49.5 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.296 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47b",
+      "name": "Kepler-47b",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.296,
+        "periodDays": 49.5
+      },
+      "localOffset": [
+        -16.381830129301992,
+        -0.3530269947218058,
+        -15.32406428042168
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.699 AU · 187.4 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.699 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47d",
+      "name": "Kepler-47d",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.699,
+        "periodDays": 187.4
+      },
+      "localOffset": [
+        30.92435278918652,
+        -0.6438096450690406,
+        -15.62155356767379
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.964 AU · 303.2 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.964 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47c",
+      "name": "Kepler-47c",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.964,
+        "periodDays": 303.2
+      },
+      "localOffset": [
+        1.0356455568788654,
+        1.387800812844858,
+        47.396677240022065
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "582 ly · M1V Red Dwarf"
+      ],
+      "tags": [
+        "star",
+        "kepler-186",
+        "real"
+      ],
+      "description": "M1 dwarf hosting Kepler-186f, the first Earth-sized planet confirmed inside another star’s habitable zone.",
+      "type": "M1V Red Dwarf",
+      "layer": "real",
+      "id": "kepler-186",
+      "name": "Kepler-186",
+      "category": "Stars",
+      "system": "Kepler-186",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 582,
+        "massSolar": 0.54
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.432 AU · 129.9 d · ~1.17 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "habitable zone",
+        "kepler-186f",
+        "real"
+      ],
+      "description": "First validated Earth-sized planet in the conservative habitable zone of another star.",
+      "type": "Habitable-Zone Earth-Sized Exoplanet",
+      "layer": "real",
+      "id": "kepler-186f",
+      "name": "Kepler-186f",
+      "category": "Planets",
+      "system": "Kepler-186",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.432,
+        "periodDays": 129.9
+      },
+      "localOffset": [
+        -6.6472295044579734,
+        0.4281786350863438,
+        20.846607728017094
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~450 ly · Disk >100 AU · Bipolar protostellar jets"
+      ],
+      "tags": [
+        "protostar",
+        "alma",
+        "hl tauri",
+        "real"
+      ],
+      "description": "Infant T Tauri protostar encircled by ALMA-imaged concentric dust rings and planet-carved gaps.",
+      "type": "T Tauri Protostar & ALMA Disk",
+      "layer": "real",
+      "id": "hl-tauri",
+      "name": "HL Tauri",
+      "category": "Stars",
+      "system": "HL Tauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "distanceLy": 450,
+        "diskRadiusAU": ">100 AU"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 62,
+      "viewOffset": [
+        0.25,
+        0.56,
+        0.79
+      ]
+    },
+    {
+      "facts": [
+        "~550–650 ly · ~16.5–19 M☉"
+      ],
+      "tags": [
+        "star",
+        "red supergiant",
+        "betelgeuse",
+        "real"
+      ],
+      "description": "Colossal boiling red supergiant with giant convective cells and mass-loss dust veil.",
+      "type": "M1-2 Red Supergiant",
+      "layer": "real",
+      "id": "betelgeuse",
+      "name": "Betelgeuse",
+      "category": "Stars",
+      "system": "Betelgeuse",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 600,
+        "massSolar": 18
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 64,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "~860 ly · ~21 M☉"
+      ],
+      "tags": [
+        "star",
+        "blue supergiant",
+        "rigel",
+        "real"
+      ],
+      "description": "Luminous B8Ia blue supergiant illuminating Orion reflection nebulae.",
+      "type": "B8Ia Blue Supergiant",
+      "layer": "real",
+      "id": "rigel",
+      "name": "Rigel",
+      "category": "Stars",
+      "system": "Rigel",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 860,
+        "massSolar": 21
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 54,
+      "viewOffset": [
+        0.38,
+        0.25,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "~15,000–21,000 ly · ~20–30 M☉"
+      ],
+      "tags": [
+        "star",
+        "wolf-rayet",
+        "wr-124",
+        "real"
+      ],
+      "description": "Violent Wolf-Rayet star shedding stellar wind into the symmetric clumpy gas shell M1-67.",
+      "type": "WN8h Wolf-Rayet Star & Nebula M1-67",
+      "layer": "real",
+      "id": "wr-124",
+      "name": "WR 124",
+      "category": "Stars",
+      "system": "WR 124",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "distanceLy": 15000,
+        "massSolar": 25
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 72,
+      "viewOffset": [
+        0.3,
+        0.35,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "Spectral class: G1V · Anchor of Nacre at (0, 0, 0)"
+      ],
+      "tags": [
+        "star",
+        "nacre",
+        "asterion",
+        "imaginary"
+      ],
+      "description": "Luminous golden-white main-sequence star anchoring the imaginary Nacre System.",
+      "type": "G1V Yellow-White Star",
+      "layer": "imaginary",
+      "id": "asterion",
+      "name": "Asterion",
+      "category": "Stars",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 32,
+      "viewOffset": [
+        0.35,
+        0.34,
+        0.87
+      ]
+    },
+    {
+      "facts": [
+        "18 u · 36 d"
+      ],
+      "tags": [
+        "planet",
+        "nacre"
+      ],
+      "description": "Scorched ochre world.",
+      "type": "Desert Rocky Planet",
+      "layer": "imaginary",
+      "id": "sere",
+      "name": "Sere",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        6.330127315528986,
+        0.8371447110399607,
+        15.50228059797913
+      ],
+      "viewDistance": 6.09,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "27 u · Orbited by Virel"
+      ],
+      "tags": [
+        "planet",
+        "ocean",
+        "nacre"
+      ],
+      "description": "Abyssal water world (>88% ocean).",
+      "type": "Ocean Planet",
+      "layer": "imaginary",
+      "id": "pelagia",
+      "name": "Pelagia",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -14.606421783197092,
+        -0.08967003933384413,
+        -23.213443364203652
+      ],
+      "viewDistance": 9.870000000000001,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Pelagia · 11 d"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Fractured pale tidal moon.",
+      "type": "Tidal Ice Moon",
+      "layer": "imaginary",
+      "id": "virel",
+      "name": "Virel",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -0.7355716600666631,
+        0.3374959299530562,
+        4.395077704181213
+      ],
+      "viewDistance": 2.436,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "39 u · 98 d"
+      ],
+      "tags": [
+        "planet",
+        "volcanic",
+        "nacre"
+      ],
+      "description": "Magma-split basaltic world.",
+      "type": "Volcanic Planet",
+      "layer": "imaginary",
+      "id": "cindervale",
+      "name": "Cindervale",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        12.91407944415213,
+        -0.5625284936453542,
+        38.19999777161164
+      ],
+      "viewDistance": 8.4,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "55 u · Orbited by Sallow"
+      ],
+      "tags": [
+        "planet",
+        "terrestrial",
+        "nacre"
+      ],
+      "description": "Bioluminescent emerald garden world.",
+      "type": "Living Terrestrial Planet",
+      "layer": "imaginary",
+      "id": "myr",
+      "name": "Myr",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -38.22371777403241,
+        1.0857020871358585,
+        -38.59424289889855
+      ],
+      "viewDistance": 10.920000000000002,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Myr · 14 d"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Cratered moon of Myr.",
+      "type": "Silicate Moon",
+      "layer": "imaginary",
+      "id": "sallow",
+      "name": "Sallow",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -2.0387463053469337,
+        -0.05420347768894294,
+        -4.996672214762846
+      ],
+      "viewDistance": 2.604,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "90 u · 310 d"
+      ],
+      "tags": [
+        "planet",
+        "ice",
+        "nacre"
+      ],
+      "description": "Crystalline nitrogen-ice frost world.",
+      "type": "Ice World",
+      "layer": "imaginary",
+      "id": "niveus",
+      "name": "Niveus",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        71.24033837858934,
+        -6.100856876291285,
+        -60.2316671726698
+      ],
+      "viewDistance": 9.450000000000001,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "135 u · 3 moons"
+      ],
+      "tags": [
+        "planet",
+        "gas giant",
+        "nacre"
+      ],
+      "description": "Cyan-and-indigo ringed gas giant.",
+      "type": "Ringed Gas Giant",
+      "layer": "imaginary",
+      "id": "orison",
+      "name": "Orison",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -126.73903166681215,
+        5.341295002535515,
+        -41.844819028788905
+      ],
+      "viewDistance": 24,
+      "viewOffset": [
+        0.58,
+        0.34,
+        0.74
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 14.5 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "canto",
+      "name": "Canto",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        8.672032051345578,
+        0.4109920949838523,
+        11.27953523827074
+      ],
+      "viewDistance": 2.3100000000000005,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 18.2 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "brine",
+      "name": "Brine",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -18.36250650135983,
+        0.3753202849012584,
+        2.1706044149268893
+      ],
+      "viewDistance": 3.024,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 22.4 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "vesper-m",
+      "name": "Nocturne",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        9.6936308108898,
+        -1.1080714240100729,
+        -20.17958487227619
+      ],
+      "viewDistance": 2.184,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "(950, -140, 1200)"
+      ],
+      "tags": [
+        "star",
+        "vesper",
+        "imaginary"
+      ],
+      "description": "Dim frontier red dwarf.",
+      "type": "M3V Red Dwarf",
+      "layer": "imaginary",
+      "id": "vespers-lantern",
+      "name": "Vesper's Lantern",
+      "category": "Stars",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 20.16,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "22 u"
+      ],
+      "tags": [
+        "planet",
+        "vesper"
+      ],
+      "description": "Rusty silicate world.",
+      "type": "Rocky Planet",
+      "layer": "imaginary",
+      "id": "emberfall",
+      "name": "Emberfall",
+      "category": "Planets",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -17.494143557115386,
+        1.0644543041494596,
+        13.076299508710626
+      ],
+      "viewDistance": 7.9799999999999995,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Emberfall"
+      ],
+      "tags": [
+        "moon",
+        "vesper"
+      ],
+      "description": "Pale frost moon.",
+      "type": "Icy Moon",
+      "layer": "imaginary",
+      "id": "glimmer",
+      "name": "Glimmer",
+      "category": "Moons",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        2.592072356718345,
+        0.34830763511057533,
+        3.471458349053429
+      ],
+      "viewDistance": 2.3100000000000005,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "1.45 M☉ · 24 d"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "twinwake"
+      ],
+      "description": "Cyan-blue primary of Twinwake.",
+      "type": "B9V Cyan-Blue Star",
+      "layer": "imaginary",
+      "id": "twinwake-a",
+      "name": "Twinwake Alpha",
+      "category": "Stars",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.95 M☉ · 24 d"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "twinwake"
+      ],
+      "description": "Amber companion star.",
+      "type": "G8V Amber Companion",
+      "layer": "imaginary",
+      "id": "twinwake-b",
+      "name": "Twinwake Beta",
+      "category": "Stars",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "42 u · 110 d"
+      ],
+      "tags": [
+        "planet",
+        "twinwake"
+      ],
+      "description": "Circumbinary ocean world.",
+      "type": "Circumbinary Ocean World",
+      "layer": "imaginary",
+      "id": "bifrost-world",
+      "name": "Halcyon",
+      "category": "Planets",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -40.44811293184687,
+        0.24030666857204824,
+        -13.846873037698533
+      ],
+      "viewDistance": 10.08,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Radius: 28 u"
+      ],
+      "tags": [
+        "megastructure",
+        "twinwake"
+      ],
+      "description": "Resonant orbital ring around Twinwake.",
+      "type": "Orbital Structure",
+      "layer": "imaginary",
+      "id": "twinwake-ring",
+      "name": "Twinwake Harmonic Ring",
+      "category": "Megastructures",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 36
+    },
+    {
+      "facts": [
+        "2.2 to 3.2 AU (rendered 52.4 to 63.5 u)"
+      ],
+      "tags": [
+        "asteroid",
+        "belt",
+        "solar system",
+        "real"
+      ],
+      "description": "Main rocky planetesimal belt between Mars (1.52 AU) and Jupiter (5.20 AU).",
+      "type": "Asteroid Belt",
+      "layer": "real",
+      "id": "solar-asteroid-belt",
+      "name": "Main Asteroid Belt",
+      "category": "Asteroids",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "localOffset": [
+        58,
+        0,
+        0
+      ],
+      "viewDistance": 34,
+      "physical": {
+        "innerAU": 2.2,
+        "outerAU": 3.2
+      }
+    },
+    {
+      "facts": [
+        "30 to 50 AU (rendered 224 to 304 u)"
+      ],
+      "tags": [
+        "kuiper belt",
+        "ice",
+        "solar system",
+        "real"
+      ],
+      "description": "Outer circumstellar disc of icy trans-Neptunian bodies beyond Neptune.",
+      "type": "Trans-Neptunian Belt",
+      "layer": "real",
+      "id": "kuiper-belt",
+      "name": "Kuiper Belt",
+      "category": "Asteroids",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "localOffset": [
+        255,
+        0,
+        0
+      ],
+      "viewDistance": 52,
+      "physical": {
+        "innerAU": 30,
+        "outerAU": 50
+      }
+    },
+    {
+      "facts": [
+        "64 to 83 u · 1,200 bodies"
+      ],
+      "tags": [
+        "asteroid",
+        "shatterbelt",
+        "nacre"
+      ],
+      "description": "Fractured planetesimal belt between Myr and Niveus.",
+      "type": "Asteroid Belt",
+      "layer": "imaginary",
+      "id": "the-shatterbelt",
+      "name": "The Shatterbelt",
+      "category": "Asteroids",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        72,
+        0,
+        0
+      ],
+      "viewDistance": 28
+    },
+    {
+      "facts": [
+        "Eccentricity: 0.64 · Dual ion/dust tails"
+      ],
+      "tags": [
+        "comet",
+        "nacre"
+      ],
+      "description": "Expected to return shortly. Last seen several thousand simulated days ago.",
+      "type": "Long-Period Comet",
+      "layer": "imaginary",
+      "id": "junes-errand",
+      "name": "June's Errand",
+      "category": "Comets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 22
+    },
+    {
+      "facts": [
+        "162 u · 14° inclination"
+      ],
+      "tags": [
+        "dwarf planet",
+        "nacre"
+      ],
+      "description": "Pale dwarf planet beyond Orison.",
+      "type": "Dwarf Planet",
+      "layer": "imaginary",
+      "id": "vellum",
+      "name": "Vellum",
+      "category": "Other discoveries",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 10
+    },
+    {
+      "facts": [
+        "Orbits inside The Shatterbelt"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Its gravitational obligations remain unresolved.",
+      "type": "Unclaimed Moonlet",
+      "layer": "imaginary",
+      "id": "the-unpaid-moon",
+      "name": "The Unpaid Moon",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 9
+    },
+    {
+      "facts": [
+        "(-44, 6, 32)"
+      ],
+      "tags": [
+        "debris",
+        "buoy",
+        "nacre"
+      ],
+      "description": "Observatory relay buoy outside Cindervale.",
+      "type": "Artificial Debris",
+      "layer": "imaginary",
+      "id": "surveyor-buoy-7",
+      "name": "Surveyor Buoy 7",
+      "category": "Other discoveries",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -44,
+        6,
+        32
+      ],
+      "viewDistance": 8
+    },
+    {
+      "facts": [
+        "~27,000 ly · 4.3M M☉ (EHT 2022)",
+        "S2 and S62 fast-orbiting stars"
+      ],
+      "tags": [
+        "black hole",
+        "sagittarius a*",
+        "sgr a*",
+        "milky way",
+        "real"
+      ],
+      "description": "4.3-million-solar-mass SMBH at Milky Way center orbited by relativistic S-stars (S2, S62). Artistic shader approximation.",
+      "type": "Supermassive Black Hole (4.3M M☉)",
+      "layer": "real",
+      "id": "sagittarius-a-star",
+      "name": "Sagittarius A*",
+      "category": "Black holes",
+      "system": "Galactic Core",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 110,
+      "viewOffset": [
+        0.32,
+        0.34,
+        0.88
+      ],
+      "physical": {
+        "distanceLy": 27000,
+        "massSolar": 4300000
+      }
+    },
+    {
+      "facts": [
+        "~40 M☉ · 5.6 d binary"
+      ],
+      "tags": [
+        "star",
+        "cygnus x-1",
+        "real"
+      ],
+      "description": "Blue supergiant feeding plasma across a Roche-lobe stream into Cygnus X-1.",
+      "type": "O9.7Iab Blue Supergiant",
+      "layer": "real",
+      "id": "hde-226868",
+      "name": "HDE 226868",
+      "category": "Stars",
+      "system": "Cygnus X-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 7200,
+        "massSolar": 40,
+        "periodDays": 5.6
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 36,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "~7,200 ly · 21.2 M☉ BH + 40 M☉ companion · 5.6 d"
+      ],
+      "tags": [
+        "black hole",
+        "cygnus x-1",
+        "x-ray binary",
+        "real"
+      ],
+      "description": "Famous galactic X-ray binary pulling focused plasma wind from blue supergiant HDE 226868 into a hot accretion disk.",
+      "type": "Stellar-Mass Black Hole Binary (21.2 M☉)",
+      "layer": "real",
+      "id": "cygnus-x1",
+      "name": "Cygnus X-1",
+      "category": "Black holes",
+      "system": "Cygnus X-1",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 58,
+      "viewOffset": [
+        0.22,
+        0.56,
+        0.8
+      ],
+      "physical": {
+        "distanceLy": 7200,
+        "massSolar": 21.2,
+        "binarySeparationAU": 0.2,
+        "periodDays": 5.6
+      }
+    },
+    {
+      "facts": [
+        "~2,300 ly · 1992 landmark pulsar-timing discovery",
+        "Orbited by Draugr (0.19 AU), Poltergeist (0.36 AU), Phobetor (0.46 AU)"
+      ],
+      "tags": [
+        "pulsar",
+        "neutron star",
+        "psr b1257+12",
+        "exoplanets",
+        "real"
+      ],
+      "description": "6.22-ms millisecond pulsar hosting the very first confirmed exoplanets ever discovered (Draugr, Poltergeist, Phobetor).",
+      "type": "Millisecond Pulsar + Planetary System",
+      "layer": "real",
+      "id": "psr-b1257-12",
+      "name": "PSR B1257+12 (Lich)",
+      "category": "Neutron stars",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 64,
+      "viewOffset": [
+        0.35,
+        0.52,
+        0.78
+      ],
+      "physical": {
+        "distanceLy": 2300,
+        "spinPeriodMs": 6.22
+      }
+    },
+    {
+      "facts": [
+        "0.19 AU · 25.26 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "draugr",
+      "name": "Draugr (PSR B1257+12 b)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.19,
+        "periodDays": 25.26
+      },
+      "localOffset": [
+        -10.308358872399975,
+        -0.27555596767791724,
+        -9.114870031451517
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.36 AU · 66.54 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "poltergeist",
+      "name": "Poltergeist (PSR B1257+12 c)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.36,
+        "periodDays": 66.54
+      },
+      "localOffset": [
+        20.6442720398073,
+        -0.4249280396812214,
+        -6.648681953682949
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.46 AU · 98.2 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "phobetor",
+      "name": "Phobetor (PSR B1257+12 d)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.46,
+        "periodDays": 98.2
+      },
+      "localOffset": [
+        -9.266200801889427,
+        1.2072376615188927,
+        28.900009495947643
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~6,500 ly · 33 ms spin"
+      ],
+      "tags": [
+        "pulsar",
+        "crab nebula",
+        "real"
+      ],
+      "description": "33-ms pulsar energizing the filamentary 1054 AD Crab Nebula.",
+      "type": "Supernova Remnant Pulsar (33 ms)",
+      "layer": "real",
+      "id": "crab-pulsar",
+      "name": "Crab Pulsar (M1)",
+      "category": "Neutron stars",
+      "system": "Perseus Arm",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 84,
+      "viewOffset": [
+        0.35,
+        0.28,
+        0.89
+      ],
+      "physical": {
+        "distanceLy": 6500,
+        "spinPeriodMs": 33
+      }
+    },
+    {
+      "facts": [
+        "~46,000 ly · 7.55 s rotation"
+      ],
+      "tags": [
+        "magnetar",
+        "sgr 1806-20",
+        "real"
+      ],
+      "description": "Ultra-magnetized neutron star twisted by dipole magnetic loops.",
+      "type": "Hyper-Magnetized Magnetar",
+      "layer": "real",
+      "id": "sgr-1806-20",
+      "name": "SGR 1806-20",
+      "category": "Neutron stars",
+      "system": "Far Milky Way",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 64,
+      "viewOffset": [
+        0.36,
+        0.34,
+        0.87
+      ],
+      "physical": {
+        "distanceLy": 46000,
+        "rotationPeriodSec": 7.55
+      }
+    },
+    {
+      "facts": [
+        "Classification: Theoretical General Relativity",
+        "Spherical optical gravitational lens + metric rings"
+      ],
+      "tags": [
+        "wormhole",
+        "morris-thorne",
+        "theoretical",
+        "lensing"
+      ],
+      "description": "Spherical 3D Einstein–Rosen wormhole throat modeled after Morris–Thorne (1988) & DNEG optical lensing, displaying a distorted distant starfield through its throat.",
+      "type": "Spherical Traversable Wormhole",
+      "layer": "theoretical",
+      "id": "morris-thorne-throat",
+      "name": "Morris–Thorne Spacetime Throat",
+      "category": "Wormholes",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 68,
+      "viewOffset": [
+        0.35,
+        0.25,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "Classification: Theoretical Kerr Metric + Blanets",
+        "Arched upper/lower lensing + Doppler asymmetry"
+      ],
+      "tags": [
+        "black hole",
+        "blanet",
+        "isco",
+        "gargantua",
+        "theoretical"
+      ],
+      "description": "Rapidly spinning Kerr-inspired SMBH with arched over/under gravitational lensing halo and two theoretical \"blanets\" orbiting safely outside the ISCO (after Schnittman / Wada et al.).",
+      "type": "Spinning Kerr SMBH + ISCO Blanets",
+      "layer": "theoretical",
+      "id": "gargantua-blanet-system",
+      "name": "Gargantua-Class Relativistic Horizon",
+      "category": "Black holes",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 138,
+      "viewOffset": [
+        0.18,
+        0.2,
+        0.96
+      ]
+    },
+    {
+      "facts": [
+        "76 u (outside disk) · 32 d period"
+      ],
+      "tags": [
+        "planet",
+        "blanet",
+        "black hole",
+        "theoretical"
+      ],
+      "description": "Oceanic world orbiting outside a spinning SMBH ISCO, bathed in blueshifted accretion light.",
+      "type": "Relativistic ISCO Blanet",
+      "layer": "theoretical",
+      "id": "acheron-isco",
+      "name": "Acheron-ISCO",
+      "category": "Planets",
+      "system": "Gargantua Kerr SMBH",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "localOffset": [
+        51.77209562194622,
+        1.857407778370193,
+        51.83798558135036
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "98 u · 58 d period"
+      ],
+      "tags": [
+        "planet",
+        "blanet",
+        "theoretical"
+      ],
+      "description": "Theoretical AGN-torus-formed rocky blanet orbiting in inclined trajectory.",
+      "type": "Outer AGN Blanet",
+      "layer": "theoretical",
+      "id": "torus-shepherd",
+      "name": "Torus-Shepherd",
+      "category": "Planets",
+      "system": "Gargantua Kerr SMBH",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "localOffset": [
+        3.5784609558226634,
+        -11.799089125581318,
+        -104.72683973752918
+      ],
+      "viewDistance": 11,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "(-1300, 300, 500)"
+      ],
+      "tags": [
+        "wormhole",
+        "theoretical",
+        "the seam"
+      ],
+      "description": "Theoretical Einstein–Rosen bridge funnel.",
+      "type": "Traversable Wormhole Funnel",
+      "layer": "theoretical",
+      "id": "the-seam",
+      "name": "The Seam",
+      "category": "Wormholes",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 95,
+      "viewOffset": [
+        0.28,
+        0.2,
+        0.94
+      ]
+    },
+    {
+      "facts": [
+        "(2200, 300, -900)"
+      ],
+      "tags": [
+        "white hole",
+        "theoretical",
+        "counter-sink"
+      ],
+      "description": "Hypothetical time-reversed singularity expelling matter.",
+      "type": "Hypothetical White Hole",
+      "layer": "theoretical",
+      "id": "counter-sink",
+      "name": "Counter-Sink",
+      "category": "Theoretical objects",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 85
+    },
+    {
+      "facts": [
+        "(32000, 4200, 16500)"
+      ],
+      "tags": [
+        "black hole",
+        "tde",
+        "theoretical"
+      ],
+      "description": "Wandering black hole tearing apart a passing star in a luminous tidal disruption flare.",
+      "type": "Tidal Disruption Event",
+      "layer": "theoretical",
+      "id": "the-cold-threshold",
+      "name": "The Cold Threshold",
+      "category": "Black holes",
+      "system": "Outer Halo",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 105,
+      "viewOffset": [
+        0.42,
+        0.48,
+        0.77
+      ]
+    },
+    {
+      "facts": [
+        "(-800, 250, -1100)"
+      ],
+      "tags": [
+        "black hole",
+        "quiet engine",
+        "imaginary"
+      ],
+      "description": "Please maintain a respectful distance. Colossal Nacre-sector singularity.",
+      "type": "Supermassive Black Hole",
+      "layer": "imaginary",
+      "id": "the-quiet-engine",
+      "name": "The Quiet Engine",
+      "category": "Black holes",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 135,
+      "viewOffset": [
+        0.25,
+        0.38,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "(850, 120, -700)"
+      ],
+      "tags": [
+        "pulsar",
+        "bellwether",
+        "imaginary"
+      ],
+      "description": "Rapidly spinning neutron beacon on the Nacre frontier.",
+      "type": "Millisecond Pulsar",
+      "layer": "imaginary",
+      "id": "bellwether",
+      "name": "Bellwether",
+      "category": "Neutron stars",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 85,
+      "viewOffset": [
+        0.32,
+        0.28,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "(1600, 0, 800)"
+      ],
+      "tags": [
+        "dyson",
+        "megastructure",
+        "choir of needles",
+        "imaginary"
+      ],
+      "description": "420 orbital collector needles harvesting energy from a yellow-gold star.",
+      "type": "Dyson Swarm Megastructure",
+      "layer": "imaginary",
+      "id": "choir-of-needles",
+      "name": "Choir of Needles",
+      "category": "Megastructures",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 80,
+      "viewOffset": [
+        0.38,
+        0.34,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "(-600, -200, -1600)"
+      ],
+      "tags": [
+        "rogue planet",
+        "hush",
+        "imaginary"
+      ],
+      "description": "Starless frozen wanderer with cyan exosphere.",
+      "type": "Rogue Ice Planet",
+      "layer": "imaginary",
+      "id": "hush",
+      "name": "Hush",
+      "category": "Planets",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 28
+    },
+    {
+      "facts": [
+        "(-7200, 1100, -8400) · 2:1 mass ratio",
+        "Trigger Inspiral to witness chirp & coalesced ringdown remnant"
+      ],
+      "tags": [
+        "binary black hole",
+        "binary abyss",
+        "inspiral",
+        "imaginary"
+      ],
+      "description": "Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral coalescence.",
+      "type": "Binary Supermassive Black Holes",
+      "layer": "imaginary",
+      "id": "the-binary-abyss",
+      "name": "The Binary Abyss",
+      "category": "Black holes",
+      "system": "Galactic Frontier",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 145,
+      "viewOffset": [
+        0.32,
+        0.56,
+        0.76
+      ],
+      "hasInspiralAction": true
+    },
+    {
+      "facts": [
+        "(-5400, -640, 4800) · Chromatic Fresnel shader crystals"
+      ],
+      "tags": [
+        "megastructure",
+        "glass cathedral",
+        "imaginary"
+      ],
+      "description": "720 chromatic Fresnel prism-panels suspended in counter-rotating cathedral shells.",
+      "type": "Prismatic Orbital Megastructure",
+      "layer": "imaginary",
+      "id": "the-glass-cathedral",
+      "name": "The Glass Cathedral",
+      "category": "Megastructures",
+      "system": "Outer Orion Spur",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 92,
+      "viewOffset": [
+        0.42,
+        0.38,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "(12400, -1800, -11200)"
+      ],
+      "tags": [
+        "nebula",
+        "drowned sun",
+        "imaginary"
+      ],
+      "description": "Emerald-gold star submerged in layered FBM ionized nebula veils.",
+      "type": "Nebula-Veiled Luminous Star",
+      "layer": "imaginary",
+      "id": "the-drowned-sun",
+      "name": "The Drowned Sun",
+      "category": "Stars",
+      "system": "The Drowned Sun",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 96,
+      "viewOffset": [
+        0.35,
+        0.3,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "Orbits The Drowned Sun"
+      ],
+      "tags": [
+        "planet",
+        "drowned sun",
+        "imaginary"
+      ],
+      "description": "Marine planet bathed in emerald nebula twilight.",
+      "type": "Nebula-Shrouded Ocean World",
+      "layer": "imaginary",
+      "id": "bathyal",
+      "name": "Bathyal",
+      "category": "Planets",
+      "system": "The Drowned Sun",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        26,
+        0,
+        0
+      ],
+      "viewDistance": 11
+    },
+    {
+      "facts": [
+        "(-14200, 2200, 9600)"
+      ],
+      "tags": [
+        "rogue planet",
+        "wandering choir",
+        "imaginary"
+      ],
+      "description": "Five co-moving rogue worlds drifting through interstellar night crowned by electric auroras.",
+      "type": "Rogue Planet Convoy",
+      "layer": "imaginary",
+      "id": "the-wandering-choir",
+      "name": "The Wandering Choir",
+      "category": "Planets",
+      "system": "Interstellar Drift",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 86,
+      "viewOffset": [
+        0.38,
+        0.35,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "(16800, -1100, 12400)"
+      ],
+      "tags": [
+        "nebula",
+        "pelagic nursery",
+        "imaginary"
+      ],
+      "description": "Sculpted cosmic dust pillars cradling embedded protostars and young OB stars.",
+      "type": "Star-Forming Pillar Nebula",
+      "layer": "imaginary",
+      "id": "the-pelagic-nursery",
+      "name": "The Pelagic Nursery",
+      "category": "Nebulae",
+      "system": "Carina-Orion Arm",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 135,
+      "viewOffset": [
+        0.18,
+        0.14,
+        0.97
+      ]
+    },
+    {
+      "facts": [
+        "(-11800, -1400, -16200)"
+      ],
+      "tags": [
+        "three body",
+        "impossible orbit",
+        "imaginary"
+      ],
+      "description": "Three dwarf suns executing a planar figure-eight choreography with a polar-weaving world.",
+      "type": "Choreographed Three-Body System",
+      "layer": "imaginary",
+      "id": "the-impossible-orbit",
+      "name": "The Impossible Orbit",
+      "category": "Other discoveries",
+      "system": "Outer Halo",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 88,
+      "viewOffset": [
+        0.25,
+        0.65,
+        0.72
+      ]
+    },
+    {
+      "facts": [
+        "(-48000, 9500, 62000) · 240 radial aperture spokes"
+      ],
+      "tags": [
+        "megastructure",
+        "observatory",
+        "imaginary"
+      ],
+      "description": "Abandoned interferometer aperture array of 240 spokes aligned toward Messier 87.",
+      "type": "Abandoned Intergalactic Array",
+      "layer": "imaginary",
+      "id": "the-silent-observatory",
+      "name": "The Silent Observatory",
+      "category": "Megastructures",
+      "system": "Intergalactic Void",
+      "galaxy": "Local Group Void",
+      "credibility": "Fictional",
+      "viewDistance": 115,
+      "viewOffset": [
+        0.45,
+        0.35,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "~105,000 ly diameter · SBbc barred spiral"
+      ],
+      "tags": [
+        "galaxy",
+        "milky way",
+        "spiral",
+        "real"
+      ],
+      "description": "Home barred spiral galaxy housing Solar System and Sagittarius A*.",
+      "type": "Barred Spiral Galaxy (SBbc)",
+      "layer": "real",
+      "id": "milky-way",
+      "name": "Milky Way",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 62000,
+      "viewOffset": [
+        0.35,
+        0.68,
+        0.64
+      ],
+      "views": [
+        {
+          "label": "TOP-DOWN",
+          "offset": [
+            0.1,
+            0.96,
+            0.25
+          ],
+          "dist": 64000
+        },
+        {
+          "label": "EDGE-ON",
+          "offset": [
+            0.95,
+            0.06,
+            0.3
+          ],
+          "dist": 56000
+        },
+        {
+          "label": "ORION OBLIQUE",
+          "offset": [
+            0.35,
+            0.68,
+            0.64
+          ],
+          "dist": 62000
+        }
+      ],
+      "physical": {
+        "diameterLy": 105000,
+        "coreDistanceLy": 27000
+      }
+    },
+    {
+      "facts": [
+        "163,000 ly · 32,200 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "lmc",
+        "irregular",
+        "real"
+      ],
+      "description": "Milky Way satellite with off-center bar and the Tarantula Nebula.",
+      "type": "Barred Irregular Dwarf Galaxy (SB(s)m)",
+      "layer": "real",
+      "id": "lmc",
+      "name": "Large Magellanic Cloud",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "LMC",
+      "credibility": "Established",
+      "viewDistance": 20000,
+      "viewOffset": [
+        0.32,
+        0.48,
+        0.82
+      ],
+      "physical": {
+        "distanceLy": 163000,
+        "diameterLy": 32200
+      }
+    },
+    {
+      "facts": [
+        "Inside LMC · ~163,000 ly"
+      ],
+      "tags": [
+        "nebula",
+        "tarantula",
+        "lmc",
+        "real"
+      ],
+      "description": "Most luminous star-forming region in the Local Group.",
+      "type": "Extragalactic Starburst Region",
+      "layer": "real",
+      "id": "tarantula-nebula",
+      "name": "Tarantula Nebula (30 Doradus)",
+      "category": "Nebulae",
+      "system": "Large Magellanic Cloud",
+      "galaxy": "LMC",
+      "credibility": "Established",
+      "localOffset": [
+        3400,
+        220,
+        -1800
+      ],
+      "viewDistance": 2200,
+      "physical": {
+        "distanceLy": 163000
+      }
+    },
+    {
+      "facts": [
+        "200,000 ly · 18,900 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "smc",
+        "real"
+      ],
+      "description": "Tidal-warped dwarf irregular companion to LMC.",
+      "type": "Dwarf Irregular Galaxy",
+      "layer": "real",
+      "id": "smc",
+      "name": "Small Magellanic Cloud",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "SMC",
+      "credibility": "Established",
+      "viewDistance": 14000,
+      "viewOffset": [
+        0.42,
+        0.35,
+        0.84
+      ],
+      "physical": {
+        "distanceLy": 200000,
+        "diameterLy": 18900
+      }
+    },
+    {
+      "facts": [
+        "2.54 Mly · 152,000 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "andromeda",
+        "m31",
+        "real"
+      ],
+      "description": "Largest spiral in Local Group (~2.54 Mly), with satellites M32 & M110.",
+      "type": "Giant Inclined Spiral (SAB(s)b)",
+      "layer": "real",
+      "id": "andromeda-m31",
+      "name": "Andromeda Galaxy (M31)",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "viewDistance": 68000,
+      "viewOffset": [
+        0.28,
+        0.34,
+        0.9
+      ],
+      "views": [
+        {
+          "label": "TILTED (77°)",
+          "offset": [
+            0.28,
+            0.34,
+            0.9
+          ],
+          "dist": 68000
+        },
+        {
+          "label": "FACE-ON",
+          "offset": [
+            0.18,
+            0.96,
+            0.22
+          ],
+          "dist": 72000
+        },
+        {
+          "label": "DUST EDGE",
+          "offset": [
+            0.92,
+            0.1,
+            0.38
+          ],
+          "dist": 60000
+        }
+      ],
+      "physical": {
+        "distanceMly": 2.54,
+        "diameterLy": 152000
+      }
+    },
+    {
+      "facts": [
+        "2.54 Mly · ~1.4×10^8 M☉ SMBH"
+      ],
+      "tags": [
+        "andromeda",
+        "core",
+        "real"
+      ],
+      "description": "Dense cream-gold double nucleus of Andromeda.",
+      "type": "Galactic Core Region",
+      "layer": "real",
+      "id": "andromeda-core",
+      "name": "M31 Double Nucleus Core",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 6400,
+      "physical": {
+        "distanceMly": 2.54
+      }
+    },
+    {
+      "facts": [
+        "Satellite of M31 · 2.49 Mly"
+      ],
+      "tags": [
+        "galaxy",
+        "m32",
+        "andromeda",
+        "real"
+      ],
+      "description": "Compact elliptical satellite of Andromeda.",
+      "type": "Compact Elliptical Satellite",
+      "layer": "real",
+      "id": "m32-satellite",
+      "name": "Messier 32 (M32)",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        16000,
+        -8000,
+        14000
+      ],
+      "viewDistance": 6200,
+      "physical": {
+        "distanceMly": 2.49
+      }
+    },
+    {
+      "facts": [
+        "Satellite of M31 · 2.69 Mly"
+      ],
+      "tags": [
+        "galaxy",
+        "m110",
+        "andromeda",
+        "real"
+      ],
+      "description": "Dwarf elliptical satellite hovering over Andromeda.",
+      "type": "Dwarf Elliptical Satellite",
+      "layer": "real",
+      "id": "m110-satellite",
+      "name": "Messier 110 (M110)",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        -24000,
+        15000,
+        -18000
+      ],
+      "viewDistance": 8000,
+      "physical": {
+        "distanceMly": 2.69
+      }
+    },
+    {
+      "facts": [
+        "2.73 Mly · 60,000 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "triangulum",
+        "m33",
+        "real"
+      ],
+      "description": "Open-armed spiral galaxy packed with HII nurseries including NGC 604.",
+      "type": "Open Flocculent Spiral (SA(s)cd)",
+      "layer": "real",
+      "id": "triangulum-m33",
+      "name": "Triangulum Galaxy (M33)",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Triangulum (M33)",
+      "credibility": "Established",
+      "viewDistance": 34000,
+      "viewOffset": [
+        0.18,
+        0.78,
+        0.6
+      ],
+      "views": [
+        {
+          "label": "FACE-ON",
+          "offset": [
+            0.18,
+            0.82,
+            0.54
+          ],
+          "dist": 34000
+        },
+        {
+          "label": "LOW ANGLE",
+          "offset": [
+            0.75,
+            0.24,
+            0.61
+          ],
+          "dist": 32000
+        }
+      ],
+      "physical": {
+        "distanceMly": 2.73,
+        "diameterLy": 60000
+      }
+    },
+    {
+      "facts": [
+        "Inside M33 · >200 hot O/WR stars"
+      ],
+      "tags": [
+        "nebula",
+        "ngc 604",
+        "m33",
+        "real"
+      ],
+      "description": "Giant extragalactic stellar nursery inside M33.",
+      "type": "Giant Extragalactic HII Region",
+      "layer": "real",
+      "id": "ngc-604",
+      "name": "NGC 604",
+      "category": "Nebulae",
+      "system": "Triangulum (M33)",
+      "galaxy": "Triangulum (M33)",
+      "credibility": "Established",
+      "localOffset": [
+        7800,
+        140,
+        -5400
+      ],
+      "viewDistance": 1600,
+      "physical": {
+        "distanceMly": 2.73
+      }
+    },
+    {
+      "facts": [
+        "~12 Mly · ~100,000 ly · Twin radio/X-ray jets"
+      ],
+      "tags": [
+        "galaxy",
+        "centaurus a",
+        "dust lane",
+        "jets",
+        "real"
+      ],
+      "description": "Nearest active radio galaxy—a massive elliptical split by a thick warped merger dust lane and dual relativistic jets.",
+      "type": "Active Radio Elliptical + Dust Band",
+      "layer": "real",
+      "id": "centaurus-a",
+      "name": "Centaurus A (NGC 5128)",
+      "category": "Galaxies",
+      "system": "Centaurus Group",
+      "galaxy": "Centaurus A",
+      "credibility": "Established",
+      "viewDistance": 44000,
+      "viewOffset": [
+        0.35,
+        0.16,
+        0.92
+      ],
+      "views": [
+        {
+          "label": "DUST BAND VIEW",
+          "offset": [
+            0.35,
+            0.16,
+            0.92
+          ],
+          "dist": 44000
+        },
+        {
+          "label": "JET AXIS",
+          "offset": [
+            0.75,
+            0.45,
+            0.48
+          ],
+          "dist": 48000
+        }
+      ],
+      "physical": {
+        "distanceMly": 12,
+        "diameterLy": 100000
+      }
+    },
+    {
+      "facts": [
+        "~31 Mly · ~100,000 ly · Iconic dust lane & halo"
+      ],
+      "tags": [
+        "galaxy",
+        "sombrero",
+        "m104",
+        "real"
+      ],
+      "description": "Iconic luminous spheroidal bulge encircled by a razor-sharp symmetric equatorial dust lane.",
+      "type": "Edge-On Unbarred Spiral / Spheroid",
+      "layer": "real",
+      "id": "sombrero-m104",
+      "name": "Sombrero Galaxy (M104)",
+      "category": "Galaxies",
+      "system": "Virgo II",
+      "galaxy": "Sombrero (M104)",
+      "credibility": "Established",
+      "viewDistance": 46000,
+      "viewOffset": [
+        0.22,
+        0.09,
+        0.97
+      ],
+      "views": [
+        {
+          "label": "SOMBRERO EDGE",
+          "offset": [
+            0.22,
+            0.09,
+            0.97
+          ],
+          "dist": 46000
+        },
+        {
+          "label": "TOP-DOWN RING",
+          "offset": [
+            0.1,
+            0.96,
+            0.25
+          ],
+          "dist": 50000
+        }
+      ],
+      "physical": {
+        "distanceMly": 31,
+        "diameterLy": 100000
+      }
+    },
+    {
+      "facts": [
+        "~31 Mly · ~77,000 ly · Interacting with NGC 5195"
+      ],
+      "tags": [
+        "galaxy",
+        "whirlpool",
+        "m51",
+        "spiral",
+        "real"
+      ],
+      "description": "Textbook two-arm grand-design spiral connected to yellowish dwarf companion NGC 5195.",
+      "type": "Grand-Design Spiral + NGC 5195",
+      "layer": "real",
+      "id": "whirlpool-m51",
+      "name": "Whirlpool Galaxy (M51)",
+      "category": "Galaxies",
+      "system": "Canes Venatici",
+      "galaxy": "Whirlpool (M51)",
+      "credibility": "Established",
+      "viewDistance": 46000,
+      "viewOffset": [
+        0.16,
+        0.88,
+        0.45
+      ],
+      "views": [
+        {
+          "label": "FACE-ON SPIRAL",
+          "offset": [
+            0.16,
+            0.88,
+            0.45
+          ],
+          "dist": 46000
+        },
+        {
+          "label": "COMPANION BRIDGE",
+          "offset": [
+            0.68,
+            0.48,
+            0.55
+          ],
+          "dist": 42000
+        }
+      ],
+      "physical": {
+        "distanceMly": 31,
+        "diameterLy": 77000
+      }
+    },
+    {
+      "facts": [
+        "54.5 Mly · 15,000 globular clusters"
+      ],
+      "tags": [
+        "galaxy",
+        "elliptical",
+        "m87",
+        "jet",
+        "real"
+      ],
+      "description": "Supergiant elliptical at Virgo Cluster heart launching a 5,000-ly relativistic jet.",
+      "type": "Supergiant Elliptical (E+0-1 pec)",
+      "layer": "real",
+      "id": "messier-87",
+      "name": "Messier 87 (Virgo A)",
+      "category": "Galaxies",
+      "system": "Virgo Cluster",
+      "galaxy": "Messier 87",
+      "credibility": "Established",
+      "viewDistance": 56000,
+      "viewOffset": [
+        0.62,
+        0.28,
+        0.73
+      ],
+      "views": [
+        {
+          "label": "HALO & JET",
+          "offset": [
+            0.62,
+            0.28,
+            0.73
+          ],
+          "dist": 56000
+        },
+        {
+          "label": "JET SPINE",
+          "offset": [
+            0.28,
+            0.65,
+            0.7
+          ],
+          "dist": 38000
+        },
+        {
+          "label": "M87* CORE",
+          "offset": [
+            0.35,
+            0.28,
+            0.89
+          ],
+          "dist": 155
+        }
+      ],
+      "physical": {
+        "distanceMly": 54.5,
+        "diameterLy": 126000
+      }
+    },
+    {
+      "facts": [
+        "6.5B M☉ · ~55 Mly · EHT direct shadow"
+      ],
+      "tags": [
+        "black hole",
+        "m87*",
+        "eht",
+        "real"
+      ],
+      "description": "6.5-billion-M☉ SMBH first imaged by EHT (2019), powering M87’s jet (artistic shader approximation).",
+      "type": "Supermassive Black Hole (6.5B M☉)",
+      "layer": "real",
+      "id": "m87-star",
+      "name": "M87*",
+      "category": "Black holes",
+      "system": "Messier 87 Core",
+      "galaxy": "Messier 87",
+      "credibility": "Observed",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 150,
+      "viewOffset": [
+        0.35,
+        0.28,
+        0.89
+      ],
+      "physical": {
+        "distanceMly": 55,
+        "massSolar": 6500000000
+      }
+    },
+    {
+      "facts": [
+        "~600 Mly · ~120,000 ly diameter"
+      ],
+      "tags": [
+        "galaxy",
+        "ring galaxy",
+        "hoags object",
+        "real"
+      ],
+      "description": "Rare ring galaxy (~600 Mly away) featuring a spherical golden old-star core inside a detached ring of hot young blue stars.",
+      "type": "Ring Galaxy ((RP)E0)",
+      "layer": "real",
+      "id": "hoags-object",
+      "name": "Hoag's Object",
+      "category": "Galaxies",
+      "system": "Serpens Void",
+      "galaxy": "Hoag's Object",
+      "credibility": "Established",
+      "viewDistance": 52000,
+      "viewOffset": [
+        0.15,
+        0.82,
+        0.55
+      ],
+      "views": [
+        {
+          "label": "RING FACE-ON",
+          "offset": [
+            0.15,
+            0.82,
+            0.55
+          ],
+          "dist": 52000
+        },
+        {
+          "label": "OBLIQUE RING",
+          "offset": [
+            0.62,
+            0.35,
+            0.7
+          ],
+          "dist": 48000
+        }
+      ],
+      "physical": {
+        "distanceMly": 600,
+        "diameterLy": 120000
+      }
+    },
+    {
+      "facts": [
+        "(-640000, 190000, -520000)"
+      ],
+      "tags": [
+        "galaxy",
+        "interacting",
+        "fictional",
+        "imaginary"
+      ],
+      "description": "Two skewed galaxies locked mid-collision with sweeping tidal star tails.",
+      "type": "Interacting Tidal Merger Pair",
+      "layer": "imaginary",
+      "id": "the-fractured-galaxy",
+      "name": "The Fractured Galaxy",
+      "category": "Galaxies",
+      "system": "Intergalactic Void",
+      "galaxy": "Fractured Pair",
+      "credibility": "Fictional",
+      "viewDistance": 52000,
+      "viewOffset": [
+        0.35,
+        0.58,
+        0.74
+      ]
+    },
+    {
+      "id": "the-borrowed-star",
+      "name": "The Borrowed Star",
+      "type": "Gravitational Microlensing Einstein Ring",
+      "category": "Theoretical objects",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "layer": "theoretical",
+      "physical": {
+        "distanceLy": null,
+        "note": "General-relativistic microlensing concept"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 94,
+      "viewOffset": [
+        0.16,
+        0.14,
+        0.98
+      ],
+      "description": "Gravitational microlensing visualization: a compact foreground mass deflects a background star into sheared luminous Einstein arcs.",
+      "facts": [
+        "(15200, 1850, -5600) · General-relativistic microlensing concept",
+        "Background source amplification peaks at alignment"
+      ],
+      "tags": [
+        "microlensing",
+        "einstein ring",
+        "lensing",
+        "theoretical"
+      ]
+    },
+    {
+      "id": "the-pendulum-court",
+      "name": "The Pendulum Court",
+      "type": "Hierarchical Triple Star System",
+      "category": "Stars",
+      "system": "The Pendulum Court",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "layer": "imaginary",
+      "physical": {
+        "distanceLy": null,
+        "note": "Fictional hierarchical triple"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 130,
+      "viewOffset": [
+        0.3,
+        0.62,
+        0.72
+      ],
+      "description": "Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.",
+      "facts": [
+        "(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant"
+      ],
+      "tags": [
+        "triple star",
+        "pendulum court",
+        "imaginary"
+      ]
+    },
+    {
+      "id": "the-long-witness",
+      "name": "The Long Witness",
+      "type": "Outer Circumtriple Ringed World",
+      "category": "Planets",
+      "system": "The Pendulum Court",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "layer": "imaginary",
+      "physical": null,
+      "localOffset": [
+        125,
+        0,
+        0
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ],
+      "description": "Ringed giant planet circling outside all three suns of The Pendulum Court.",
+      "facts": [
+        "Circumtriple orbit outside 3 stars"
+      ],
+      "tags": [
+        "planet",
+        "rings",
+        "pendulum court",
+        "imaginary"
+      ]
+    },
+    {
+      "id": "orion-spur",
+      "name": "Orion Spur",
+      "type": "Galactic Spiral-Arm Region",
+      "category": "Regions",
+      "system": "Milky Way",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "layer": "real",
+      "physical": {
+        "distanceLy": 0,
+        "diameterLy": 10000
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 19500,
+      "viewOffset": [
+        0.3,
+        0.62,
+        0.72
+      ],
+      "description": "Minor spiral arm (~3,500 ly wide) of the Milky Way housing the Solar System, Sirius, Alpha Centauri, and Orion star-forming belt.",
+      "facts": [
+        "Part of the Milky Way Orion–Cygnus Spur",
+        "Anchors local solar neighbourhood between Sagittarius and Perseus arms"
+      ],
+      "tags": [
+        "region",
+        "orion spur",
+        "milky way",
+        "real"
+      ]
+    }
+  ]
+}
+</script>
+  <!-- =================================================================== -->
   <!-- CORE UNIVERSE ENGINE                                                -->
   <!-- =================================================================== -->
   <script type="module">
@@ -611,11 +5299,27 @@
         const viewDist = Math.max(4, customDist || entry.viewDistance || 14);
         let dir;
         const off = customOffset || entry.viewOffset;
-        if (Array.isArray(off) && off.length === 3) {
-          dir = new THREE.Vector3(off[0], off[1], off[2]);
-        } else {
-          const camC = universe.getCameraCanonicalPos();
-          dir = new THREE.Vector3(camC.x - canon.x, camC.y - canon.y, camC.z - canon.z);
+        if (!customOffset && (entry.category === 'Planets' || entry.category === 'Moons' || /planet|dwarf/i.test(entry.type || ''))) {
+          const sec = universe.findRootSector(entry.object);
+          if (sec && sec.canonical) {
+            const toStarX = sec.canonical.x - canon.x;
+            const toStarZ = sec.canonical.z - canon.z;
+            const len = Math.hypot(toStarX, toStarZ);
+            if (len > 0.5) {
+              // Frame sunlit face (~12.5 deg off body-to-star vector for bright crescent illumination)
+              const nx = toStarX / len, nz = toStarZ / len;
+              const c = Math.cos(0.22), s = Math.sin(0.22);
+              dir = new THREE.Vector3(nx * c - nz * s, 0.24, nx * s + nz * c);
+            }
+          }
+        }
+        if (!dir) {
+          if (Array.isArray(off) && off.length === 3) {
+            dir = new THREE.Vector3(off[0], off[1], off[2]);
+          } else {
+            const camC = universe.getCameraCanonicalPos();
+            dir = new THREE.Vector3(camC.x - canon.x, camC.y - canon.y, camC.z - canon.z);
+          }
         }
         if (dir.lengthSq() < 1e-6) dir.set(0.45, 0.32, 0.84);
         dir.normalize();
@@ -846,7 +5550,28 @@
           for (const entry of registeredModules) installModuleEntry(entry);
           universe.syncAllSectors();
           lights.update();
-          if (registry.has('sun')) ui.selectObject('sun');
+          // Unify metadata from the embedded data base (single source of truth), preserving visual object refs.
+           try {
+             const dataEl = document.getElementById('abyssal-data-base');
+             if (dataEl) {
+               const parsed = JSON.parse(dataEl.textContent);
+               const list = (parsed && Array.isArray(parsed.objects)) ? parsed.objects : [];
+               for (const d of list) {
+                 if (!d || !d.id) continue;
+                 const existing = registry.get(d.id);
+                 if (existing) {
+                   const objRef = existing.object;
+                   const fields = ['name','type','category','system','galaxy','credibility','layer','physical','localOffset','viewDistance','viewOffset','views','sources','description','facts','tags'];
+                   for (const f of fields) { if (d[f] !== undefined) existing[f] = d[f]; }
+                   existing.object = objRef;
+                 } else {
+                   registry.register({ ...d });
+                 }
+               }
+               console.log('Abyssal data unified:', list.length, 'objects');
+             }
+           } catch (err) { console.warn('Data unification skipped:', err && err.message); }
+           if (registry.has('sun')) ui.selectObject('sun');
           events.emit('abyssal:ready', { modules: registeredModules.map((m) => m.name) });
         },
         registerObject(data) { return registry.register(data); },
@@ -1046,7 +5771,7 @@
       domeMesh.raycast = () => {};
       skyGroup.add(domeMesh);
 
-      // 2. Blackbody Spectral Starfield (12,000 calibrated stars with circular PSF glow)
+      // 2. Blackbody Spectral Starfield (14,000 crisp pinpoint stars with diffraction glints)
       function blackbodyColor(tempK) {
         const t = THREE.MathUtils.clamp(tempK / 100, 10, 400);
         let r, g, b;
@@ -1062,7 +5787,7 @@
         return new THREE.Color(r / 255, g / 255, b / 255);
       }
 
-      const starCount = 12000;
+      const starCount = 14000;
       const starPos = new Float32Array(starCount * 3);
       const starCol = new Float32Array(starCount * 3);
       const starSize = new Float32Array(starCount);
@@ -1070,10 +5795,10 @@
       const tempSamples = [3100, 3800, 4600, 5800, 6800, 8800, 14000, 24000];
 
       for (let i = 0; i < starCount; i++) {
-        const r = 44000 + Math.random() * 40000;
+        const r = 46000 + Math.random() * 38000;
         const theta = Math.random() * Math.PI * 2;
         const u = (Math.random() - 0.5) * 2;
-        const biasedU = Math.random() < 0.42 ? u * 0.28 : u;
+        const biasedU = Math.random() < 0.45 ? u * 0.24 : u;
         const phi = Math.acos(THREE.MathUtils.clamp(biasedU, -1, 1));
 
         starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -1081,13 +5806,13 @@
         starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
         const c = blackbodyColor(tempSamples[Math.floor(Math.random() * tempSamples.length)]);
-        const magPow = Math.pow(Math.random(), 3.2); // Few bright, many faint
-        const lum = 0.42 + magPow * 0.58;
+        const magPow = Math.pow(Math.random(), 3.3);
+        const lum = 0.48 + magPow * 0.52;
         starCol[i * 3] = c.r * lum;
         starCol[i * 3 + 1] = c.g * lum;
         starCol[i * 3 + 2] = c.b * lum;
 
-        starSize[i] = 3.8 + magPow * 28.0;
+        starSize[i] = 3.2 + magPow * 24.0;
         starPhase[i] = Math.random() * Math.PI * 2;
       }
 
@@ -1106,10 +5831,10 @@
           varying vec3 vColor; varying float vAlpha; varying float vBright;
           void main() {
             vColor = aColor;
-            vBright = smoothstep(10.0, 28.0, aSize);
-            vAlpha = 0.82 + 0.18 * sin(uTime * 1.4 + aPhase);
+            vBright = smoothstep(10.0, 26.0, aSize);
+            vAlpha = 0.84 + 0.16 * sin(uTime * 1.4 + aPhase);
             vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
-            gl_PointSize = aSize * uPixelRatio * (15000.0 / max(1000.0, -mvPos.z));
+            gl_PointSize = clamp(aSize * uPixelRatio * (12000.0 / max(1200.0, -mvPos.z)), 1.0, 24.0);
             gl_Position = projectionMatrix * mvPos;
           }
         `,
@@ -1119,18 +5844,94 @@
             vec2 uv = gl_PointCoord - 0.5;
             float d = length(uv);
             if (d > 0.5) discard;
-            float core = exp(-d * d * 34.0);
-            float halo = exp(-d * 7.2) * 0.42;
-            float spikeX = exp(-abs(uv.y) * 32.0) * exp(-abs(uv.x) * 6.5);
-            float spikeY = exp(-abs(uv.x) * 32.0) * exp(-abs(uv.y) * 6.5);
-            float spikes = (spikeX + spikeY) * 0.42 * vBright;
+            float core = exp(-d * d * 56.0);
+            float halo = exp(-d * 10.5) * 0.28;
+            float spikeX = exp(-abs(uv.y) * 44.0) * exp(-abs(uv.x) * 8.0);
+            float spikeY = exp(-abs(uv.x) * 44.0) * exp(-abs(uv.y) * 8.0);
+            float spikes = (spikeX + spikeY) * 0.36 * vBright;
             gl_FragColor = vec4(vColor, (core + halo + spikes) * vAlpha);
           }
         `
       }));
       const starPoints = new THREE.Points(starGeo, starMat);
+      starPoints.rotation.set(0.32, 0.0, -0.35);
       starPoints.raycast = () => {};
       skyGroup.add(starPoints);
+
+      // 2b. Layered 5-Octave FBM Volumetric Skybox Nebula & Obscuring Dust Clouds
+      const nebulaVert = `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
+      const nebulaShaderFrag = `
+        uniform vec3 uColorA; uniform vec3 uColorB;
+        uniform float uSeed; uniform float uTime; uniform float uOpacity; uniform float uIsDark;
+        varying vec2 vUv;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123); }
+        float noise(vec2 p) {
+          vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(hash(i + vec2(0.0, 0.0)), hash(i + vec2(1.0, 0.0)), u.x),
+            mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+        float fbm(vec2 p) {
+          float v = 0.0, a = 0.5;
+          mat2 rot = mat2(0.8, 0.6, -0.6, 0.8);
+          for (int i = 0; i < 5; i++) { v += a * noise(p); p = rot * p * 2.05; a *= 0.5; }
+          return v;
+        }
+        void main() {
+          vec2 centered = (vUv - 0.5) * 2.0;
+          float falloff = smoothstep(1.0, 0.08, length(centered));
+          vec2 q = centered * 2.2 + vec2(uSeed * 3.1, uSeed * 1.7);
+          float n1 = fbm(q + vec2(uTime * 0.008, -uTime * 0.005));
+          float n2 = fbm(q * 1.8 - n1 * 1.4);
+          float filaments = smoothstep(0.28, 0.88, n2) * falloff;
+          if (uIsDark > 0.5) {
+            gl_FragColor = vec4(0.01, 0.02, 0.04, filaments * uOpacity);
+          } else {
+            vec3 col = mix(uColorA, uColorB, smoothstep(0.2, 0.85, n1));
+            gl_FragColor = vec4(col * (0.8 + n2 * 0.6), filaments * uOpacity);
+          }
+        }
+      `;
+      const nebulaClusters = [
+        { pos: [19800, 6600, -52800], scale: 46200, colorA: 0x0b5e6e, colorB: 0x4de8e0, opacity: 0.24, seed: 1.4, dark: false, layers: 3 },
+        { pos: [-35200, 12100, -39600], scale: 50600, colorA: 0x481a7a, colorB: 0xd94be8, opacity: 0.20, seed: 4.7, dark: false, layers: 3 },
+        { pos: [31900, -9900, 37400], scale: 42900, colorA: 0x7a3812, colorB: 0xe8b95a, opacity: 0.20, seed: 8.2, dark: false, layers: 3 },
+        { pos: [-17600, 2200, -46200], scale: 39600, colorA: 0x020408, colorB: 0x04070e, opacity: 0.64, seed: 12.1, dark: true, layers: 2 },
+        { pos: [26400, -4400, 30800], scale: 35200, colorA: 0x020408, colorB: 0x04070e, opacity: 0.58, seed: 15.9, dark: true, layers: 2 }
+      ];
+      const nebulaMats = [];
+      const nebPlaneGeo = track(new THREE.PlaneGeometry(1, 1));
+      for (const cluster of nebulaClusters) {
+        for (let l = 0; l < cluster.layers; l++) {
+          const mat = track(new THREE.ShaderMaterial({
+            transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+            blending: cluster.dark ? THREE.NormalBlending : THREE.AdditiveBlending,
+            uniforms: {
+              uColorA: { value: new THREE.Color(cluster.colorA) },
+              uColorB: { value: new THREE.Color(cluster.colorB) },
+              uSeed: { value: cluster.seed + l * 2.31 },
+              uTime: { value: 0 },
+              uOpacity: { value: cluster.opacity * (1 - l * 0.18) },
+              uIsDark: { value: cluster.dark ? 1.0 : 0.0 }
+            },
+            vertexShader: nebulaVert,
+            fragmentShader: nebulaShaderFrag
+          }));
+          nebulaMats.push(mat);
+          const mesh = new THREE.Mesh(nebPlaneGeo, mat);
+          const s = cluster.scale * (1 + l * 0.22);
+          mesh.scale.set(s, s * (0.75 + (l % 2) * 0.25), 1);
+          mesh.position.set(cluster.pos[0] + (l - 1) * 3080, cluster.pos[1] + (l - 1) * 1980, cluster.pos[2] + (l - 1) * 2420);
+          mesh.lookAt(0, 0, 0);
+          mesh.rotateZ(l * 0.65);
+          mesh.rotateX((l - 1) * 0.25);
+          mesh.renderOrder = cluster.dark ? -8 : -7;
+          mesh.raycast = () => {};
+          skyGroup.add(mesh);
+        }
+      }
 
       // 3. Stardroid-Inspired Celestial Grid & Iconic Constellation Asterisms
       const skyGridGroup = new THREE.Group();
@@ -1138,9 +5939,9 @@
       skyGroup.add(skyGridGroup);
 
       const gridR = 54000;
-      const gridMat = track(new THREE.LineBasicMaterial({ color: 0x1fa8b8, transparent: true, opacity: 0.14, depthWrite: false, fog: false }));
-      const eclMat = track(new THREE.LineBasicMaterial({ color: 0xe8b95a, transparent: true, opacity: 0.20, depthWrite: false, fog: false }));
-      const constMat = track(new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.30, depthWrite: false, fog: false }));
+      const gridMat = track(new THREE.LineBasicMaterial({ color: 0x1fa8b8, transparent: true, opacity: 0.09, depthWrite: false, fog: false }));
+      const eclMat = track(new THREE.LineBasicMaterial({ color: 0xe8b95a, transparent: true, opacity: 0.14, depthWrite: false, fog: false }));
+      const constMat = track(new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.20, depthWrite: false, fog: false }));
 
       // RA Meridians (every 30 deg) & Dec Parallels (-60, -30, 0, +30, +60)
       const gridSegs = [];
@@ -1218,7 +6019,7 @@
 
       const constStarGeo = track(new THREE.BufferGeometry()).setAttribute('position', new THREE.Float32BufferAttribute(constStarPos, 3));
       const constStarPts = new THREE.Points(constStarGeo, track(new THREE.PointsMaterial({
-        color: 0xe6f8ff, size: 680, map: glowDotTex, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+        color: 0xe6f8ff, size: 195, map: glowDotTex, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
       })));
       constStarPts.raycast = () => {};
       skyGridGroup.add(constStarPts);
@@ -1332,6 +6133,7 @@
           elapsed += frame.dt;
           skyGroup.position.copy(camera.position);
           starMat.uniforms.uTime.value = elapsed;
+          for (let i = 0; i < nebulaMats.length; i++) nebulaMats[i].uniforms.uTime.value = elapsed;
 
           universe.getCameraCanonicalPos(camCanon);
           for (let i = 0; i < galaxyProxies.length; i++) {
@@ -1504,15 +6306,39 @@
           eCtx = emCanvas.getContext('2d'); eImg = eCtx.createImageData(width, height);
         }
 
-        const craterCount = (preset === 'mercury' || preset === 'moon' || preset === 'callisto' || preset === 'ceres') ? 28 : (biome === 'rocky' ? 18 : 0);
+        const craterCount = (preset === 'mercury' || preset === 'moon' || preset === 'callisto' || preset === 'ceres') ? 32 : (biome === 'rocky' ? 18 : 0);
         const craters = craterCount > 0 ? createCraterList(rng, craterCount) : [];
         const gasHueShift = rng();
+
+        const EARTH_CONTINENTS = [
+          [[-168,68],[-140,70],[-125,55],[-123,40],[-110,25],[-95,18],[-82,25],[-80,45],[-65,50],[-75,62],[-100,72]],
+          [[-80,10],[-65,8],[-50,0],[-40,-15],[-55,-35],[-70,-55],[-75,-20]],
+          [[-18,35],[10,37],[32,30],[42,10],[35,-10],[20,-35],[10,-30],[0,-5],[-15,15]],
+          [[-10,36],[0,50],[30,60],[60,70],[100,75],[140,65],[160,55],[140,40],[120,25],[105,10],[80,25],[60,25],[40,35],[20,35]],
+          [[112,-12],[135,-10],[153,-25],[145,-38],[120,-35]],
+          [[-55,60],[-45,75],[-25,80],[-20,65],[-40,60]],
+          [[45,-13],[50,-16],[48,-25],[43,-22]]
+        ];
+        function pointInEarthPoly(lon, lat) {
+          for (let p = 0; p < EARTH_CONTINENTS.length; p++) {
+            const poly = EARTH_CONTINENTS[p];
+            let inside = false;
+            for (let a = 0, b = poly.length - 1; a < poly.length; b = a++) {
+              const xi = poly[a][0], yi = poly[a][1], xj = poly[b][0], yj = poly[b][1];
+              if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) inside = !inside;
+            }
+            if (inside) return true;
+          }
+          return false;
+        }
 
         for (let py = 0; py < height; py++) {
           const phi = (py / (height - 1)) * Math.PI;
           const sinPhi = Math.sin(phi), cosPhi = Math.cos(phi);
+          const latDeg = 90 - (py / (height - 1)) * 180;
           for (let px = 0; px < width; px++) {
             const theta = (px / width) * Math.PI * 2;
+            const lonDeg = (px / width) * 360 - 180;
             const nx = sinPhi * Math.cos(theta), ny = cosPhi, nz = sinPhi * Math.sin(theta);
             const idx = (py * width + px) * 4;
             let rgb = [128, 128, 128], bump = 0.5, rough = 0.85, em = [0, 0, 0];
@@ -1524,7 +6350,8 @@
               else if (preset === 'moon') rgb = lerpRGB([95, 98, 102], [204, 206, 208], h * (base < 0.45 ? 0.62 : 1.0));
               else if (preset === 'ceres') {
                 rgb = lerpRGB([68, 70, 74], [136, 138, 142], h);
-                if (nx > 0.78 && Math.abs(ny) < 0.16 && nz > 0.48) rgb = [225, 232, 238];
+                const dOcc = Math.hypot((lonDeg - 40) / 10, (latDeg - 19) / 10);
+                if (dOcc < 0.55) rgb = lerpRGB(rgb, [238, 244, 250], 1.0 - dOcc / 0.55);
               } else rgb = lerpRGB([64, 58, 52], [156, 144, 126], h);
               bump = h; rough = 0.92;
             } else if (preset === 'venus') {
@@ -1533,43 +6360,50 @@
               rgb = lerpRGB([194, 152, 86], [244, 224, 166], band * 0.65 + swirl * 0.35);
               bump = 0.45 + band * 0.08; rough = 0.65;
             } else if (preset === 'earth') {
-              const cont = n3.fbm(nx * 2.15 + 1.2, ny * 2.15 - 0.5, nz * 2.15 + 0.8, 4);
-              const detail = n3.fbm(nx * 7.8, ny * 7.8, nz * 7.8, 3);
-              const absLat = Math.abs(ny);
-              if (absLat > 0.84 - detail * 0.08) {
-                rgb = [235, 244, 250]; bump = 0.55; rough = 0.42;
-              } else if (cont < 0.51) {
-                rgb = lerpRGB([8, 32, 88], [26, 118, 182], Math.pow(cont / 0.51, 1.4));
-                bump = 0.18; rough = 0.18;
+              const detail = n3.fbm(nx * 6.8 + 1.2, ny * 6.8 - 0.5, nz * 6.8 + 0.8, 4);
+              const elevNoise = n3.ridged(nx * 5.4, ny * 5.4, nz * 5.4, 3);
+              const absLat = Math.abs(latDeg);
+              const warpLon = lonDeg + (detail - 0.5) * 14.0;
+              const warpLat = latDeg + (detail - 0.5) * 9.0;
+              const isLand = pointInEarthPoly(warpLon, warpLat) || (detail > 0.77 && absLat < 62);
+              const shelf = !isLand && (pointInEarthPoly(warpLon + 4, warpLat) || pointInEarthPoly(warpLon - 4, warpLat) || pointInEarthPoly(warpLon, warpLat + 4) || pointInEarthPoly(warpLon, warpLat - 4));
+              if (absLat > 70 - detail * 7.0) {
+                rgb = [236, 245, 252]; bump = 0.56; rough = 0.38;
+              } else if (!isLand) {
+                const depthT = shelf ? 0.88 : Math.pow(detail, 1.35) * 0.58;
+                rgb = lerpRGB([7, 30, 84], [26, 134, 192], depthT);
+                bump = 0.16; rough = 0.16;
               } else {
-                const elev = Math.min(1, (cont - 0.51) / 0.49);
-                const aridity = Math.max(0, 1 - Math.abs(absLat - 0.32) * 3.4) * detail;
-                const veg = lerpRGB([34, 108, 56], [88, 144, 72], detail);
-                rgb = lerpRGB(lerpRGB(veg, [202, 174, 122], Math.min(1, aridity * 1.4)), [215, 222, 226], Math.max(0, elev - 0.68) * 3.0);
+                const elev = Math.min(1, detail * 0.55 + elevNoise * 0.45);
+                const aridBand = Math.max(0, 1 - Math.abs(absLat - 25) / 20) * (detail > 0.44 ? 1.0 : 0.35);
+                const forest = lerpRGB([30, 102, 52], [86, 146, 68], detail);
+                rgb = lerpRGB(lerpRGB(forest, [198, 168, 114], Math.min(1, aridBand * 1.15)), [222, 228, 234], Math.max(0, elev - 0.72) * 3.2);
                 bump = 0.38 + elev * 0.58; rough = 0.78;
-                if (elev < 0.32 && detail > 0.63 && absLat < 0.68) {
-                  const glow = (detail - 0.63) * 2.4;
-                  em = [255 * glow, 195 * glow, 110 * glow];
+                if (elev < 0.56 && detail > 0.58 && absLat < 62) {
+                  const glow = (detail - 0.58) * 2.2;
+                  em = [255 * glow, 195 * glow, 105 * glow];
                 }
               }
             } else if (preset === 'mars') {
               const base = n3.fbm(nx * 2.8, ny * 2.8, nz * 2.8, 4);
               const ridge = n3.ridged(nx * 5.0 + 1.1, ny * 5.0, nz * 5.0, 3);
-              const canyon = Math.abs(ny - 0.06) < 0.055 && nx > 0.25 && nz > -0.2;
-              if (Math.abs(ny) > 0.87 - base * 0.05) { rgb = [238, 232, 226]; bump = 0.7; rough = 0.45; }
+              const valles = Math.abs(latDeg + 12 - Math.sin(lonDeg * 0.08) * 4) < 3.6 && lonDeg > -95 && lonDeg < -40;
+              if (Math.abs(latDeg) > 74 - base * 5.0) { rgb = [238, 232, 226]; bump = 0.7; rough = 0.44; }
               else {
-                const h = Math.max(0, Math.min(1, base * 0.7 + (1 - ridge) * 0.2 - (canyon ? 0.32 : 0)));
-                rgb = h < 0.44 ? lerpRGB([74, 34, 24], [156, 66, 36], h / 0.44) : lerpRGB([156, 66, 36], [218, 126, 74], (h - 0.44) / 0.56);
-                bump = h; rough = 0.9;
+                const h = Math.max(0, Math.min(1, base * 0.72 + (1 - ridge) * 0.2 - (valles ? 0.38 : 0)));
+                rgb = h < 0.44 ? lerpRGB([66, 28, 20], [156, 66, 36], h / 0.44) : lerpRGB([156, 66, 36], [220, 126, 74], (h - 0.44) / 0.56);
+                bump = h; rough = 0.88;
               }
             } else if (preset === 'jupiter') {
               const turb = n3.fbm(nx * 3.8, ny * 3.8, nz * 3.8, 4);
               const band = Math.sin((ny * 9.5 + (turb - 0.5) * 1.4) * Math.PI) * 0.5 + 0.5;
               const fine = Math.cos(ny * 22.0 + turb * 3.0) * 0.5 + 0.5;
-              rgb = lerpRGB([148, 92, 62], [238, 222, 192], band * 0.7 + fine * 0.3);
+              rgb = lerpRGB([148, 92, 62], [240, 224, 194], band * 0.7 + fine * 0.3);
               if (Math.abs(ny) > 0.72) rgb = lerpRGB(rgb, [118, 108, 102], (Math.abs(ny) - 0.72) * 2.6);
-              const dLat = (ny + 0.34) / 0.14, dLon = (nx - 0.86) / 0.24;
-              if (nz > -0.4 && dLat * dLat + dLon * dLon < 1.0) rgb = lerpRGB(rgb, [206, 74, 46], (1.0 - (dLat * dLat + dLon * dLon)) * 0.92);
+              const dLat = (latDeg + 22) / 9.5, dLon = (lonDeg - 25) / 18;
+              const d2 = dLat * dLat + dLon * dLon;
+              if (d2 < 1.35 && d2 >= 1.0) rgb = lerpRGB(rgb, [245, 222, 186], (1.35 - d2) * 2.1);
+              if (d2 < 1.0) rgb = lerpRGB(rgb, [204, 68, 40], (1.0 - d2) * 0.94);
               bump = 0.5 + band * 0.08; rough = 0.62;
             } else if (preset === 'saturn') {
               const turb = n3.fbm(nx * 3.0, ny * 3.0, nz * 3.0, 3);
@@ -1583,12 +6417,17 @@
               const turb = n3.fbm(nx * 3.4, ny * 3.4, nz * 3.4, 3);
               const band = Math.sin((ny * 6.5 + turb * 1.1) * Math.PI) * 0.5 + 0.5;
               rgb = preset === 'cobalt-hot-jupiter' ? lerpRGB([18, 62, 188], [76, 156, 245], band) : lerpRGB([32, 72, 168], [62, 124, 226], band);
+              if (preset === 'neptune') {
+                const gds = Math.pow((latDeg + 20) / 10, 2) + Math.pow((lonDeg + 15) / 16, 2);
+                if (gds < 1.0) rgb = lerpRGB(rgb, [14, 28, 86], (1.0 - gds) * 0.85);
+              }
               if (turb > 0.72 && Math.abs(ny) < 0.6) rgb = lerpRGB(rgb, [215, 238, 255], (turb - 0.72) * 2.8);
               bump = 0.5; rough = 0.54;
             } else if (preset === 'pluto') {
               const f = n3.fbm(nx * 2.8, ny * 2.8, nz * 2.8, 3);
-              rgb = lerpRGB([96, 54, 46], [202, 182, 162], f);
-              if (nx > 0.45 && nz > -0.35 && Math.abs(ny) < 0.48 && f > 0.42) rgb = lerpRGB(rgb, [238, 228, 214], 0.85);
+              rgb = lerpRGB([92, 50, 42], [202, 182, 162], f);
+              const hX = (lonDeg - 20) / 26, hY = (latDeg - 10) / 22;
+              if (hX * hX + Math.pow(hY - Math.sqrt(Math.min(1, Math.abs(hX))) * 0.55, 2) < 1.0) rgb = lerpRGB(rgb, [242, 234, 220], 0.9);
               bump = 0.45 + f * 0.35; rough = 0.72;
             } else if (preset === 'io') {
               const f = n3.fbm(nx * 3.6, ny * 3.6, nz * 3.6, 3), cal = n3.ridged(nx * 5.2, ny * 5.2, nz * 5.2, 3);
@@ -1779,9 +6618,10 @@
         const disposables = [];
         const track = (x) => { if (x) disposables.push(x); return x; };
 
-        const isHero = radius >= 1.4 || ['earth', 'mars', 'jupiter', 'saturn', 'pluto'].includes(preset);
-        const mapW = spec.mapWidth || (isHero ? 256 : 160);
-        const mapH = spec.mapHeight || (isHero ? 128 : 80);
+        const isUltraHero = ['earth', 'mars', 'jupiter', 'saturn', 'pluto'].includes(preset);
+        const isHero = isUltraHero || radius >= 1.4;
+        const mapW = spec.mapWidth || (isUltraHero ? 384 : (isHero ? 256 : 160));
+        const mapH = spec.mapHeight || (isUltraHero ? 192 : (isHero ? 128 : 80));
         const segsW = radius >= 2.0 ? 48 : (radius >= 0.9 ? 36 : 24);
         const segsH = Math.round(segsW * 0.72);
 
@@ -1937,8 +6777,9 @@
 
       function createOrbitLine(orbit, colorHex = 0x4de8e0, opacity = 0.22, segments = 128) {
         const pts = [], tmp = new THREE.Vector3();
+        const period = (typeof orbit.period === 'number' && Number.isFinite(orbit.period) && orbit.period > 0) ? orbit.period : 100;
         for (let s = 0; s < segments; s++) {
-          computeOrbitalPosition({ ...orbit, m0: 0 }, (s / segments) * orbit.period, tmp);
+          computeOrbitalPosition({ ...orbit, period, m0: 0 }, (s / segments) * period, tmp);
           pts.push(tmp.clone());
         }
         const line = new THREE.LineLoop(
@@ -2612,13 +7453,24 @@
       registry.register({ id: 'the-shatterbelt', name: 'The Shatterbelt', type: 'Asteroid Belt', category: 'Asteroids', system: 'Nacre System', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', localOffset: [72, 0, 0], object: shatterbeltAnchor, viewDistance: 28, description: 'Fractured planetesimal belt between Myr and Niveus.', facts: ['64 to 83 u · 1,200 bodies'], tags: ['asteroid', 'shatterbelt', 'nacre'] });
 
       const trojanCount = 120, trojanMesh = new THREE.InstancedMesh(rockGeo, rockMat, trojanCount);
-      trojanMesh.raycast = () => {}; nacreMinorGroup.add(trojanMesh);
+      trojanMesh.raycast = () => {}; trojanMesh.frustumCulled = false; nacreMinorGroup.add(trojanMesh);
       const trojanData = [];
       for (let i = 0; i < trojanCount; i++) {
         trojanData.push({ r: 130 + (rand() - 0.5) * 14, angleOffset: (i % 2 === 0 ? 1 : -1) * (Math.PI / 3) + (rand() - 0.5) * 0.35, y: (rand() - 0.5) * 6, scale: 0.4 + rand() * 1.1, spin: (rand() - 0.5) * 0.5 });
         trojanMesh.setColorAt(i, rockyPalette[Math.floor(rand() * rockyPalette.length)]);
       }
       if (trojanMesh.instanceColor) trojanMesh.instanceColor.needsUpdate = true;
+      function updateTrojans(days) {
+        const orisonAngle = 5.1 + (days / 540) * Math.PI * 2;
+        for (let i = 0; i < trojanCount; i++) {
+          const t = trojanData[i], a = orisonAngle + t.angleOffset;
+          dummy.position.set(Math.cos(a) * t.r, t.y, Math.sin(a) * t.r);
+          dummy.rotation.set(days * t.spin, days * t.spin * 0.7, 0); dummy.scale.setScalar(t.scale); dummy.updateMatrix();
+          trojanMesh.setMatrixAt(i, dummy.matrix);
+        }
+        trojanMesh.instanceMatrix.needsUpdate = true;
+      }
+      updateTrojans(0);
 
       const cometGroup = new THREE.Group(); cometGroup.name = 'junes-errand'; nacreMinorGroup.add(cometGroup);
       const nucleusMesh = new THREE.Mesh(createRockGeometry(0.95, 2, 5.2), track(new THREE.MeshStandardMaterial({ color: 0x7b98a8, roughness: 0.82, emissive: 0x164458, emissiveIntensity: 0.4 })));
@@ -2673,14 +7525,7 @@
             nacreMinorGroup.getWorldPosition(secWorld);
             if (secWorld.distanceTo(camera.position) < 2800) {
               updateAsteroidBelt(shatterbelt, days);
-              const orisonAngle = 5.1 + (days / 540) * Math.PI * 2;
-              for (let i = 0; i < trojanCount; i++) {
-                const t = trojanData[i], a = orisonAngle + t.angleOffset;
-                dummy.position.set(Math.cos(a) * t.r, t.y, Math.sin(a) * t.r);
-                dummy.rotation.set(days * t.spin, days * t.spin * 0.7, 0); dummy.scale.setScalar(t.scale); dummy.updateMatrix();
-                trojanMesh.setMatrixAt(i, dummy.matrix);
-              }
-              trojanMesh.instanceMatrix.needsUpdate = true;
+              updateTrojans(days);
             }
             const M = cometOrbit.m0 + (days / cometOrbit.period) * Math.PI * 2;
             let E = M; for (let k = 0; k < 5; k++) E -= (E - cometOrbit.e * Math.sin(E) - M) / (1 - cometOrbit.e * Math.cos(E));
@@ -3075,6 +7920,52 @@
       registry.register({ id: 'the-cold-threshold', name: 'The Cold Threshold', type: 'Tidal Disruption Event', category: 'Black holes', system: 'Outer Halo', galaxy: 'Milky Way', credibility: 'Theoretical', layer: 'theoretical', object: ctGroup, viewDistance: 105, viewOffset: [0.42, 0.48, 0.77], description: 'Wandering black hole tearing apart a passing star in a luminous tidal disruption flare.', facts: ['(32000, 4200, 16500)'], tags: ['black hole', 'tde', 'theoretical'] });
       updatables.push((frame) => { if (ctGroup.visible) ctRig.update(frame); });
 
+      // 4. The Borrowed Star (15200, 1850, -5600) [THEORETICAL: Gravitational Microlensing Einstein Ring]
+      const bsCanon = [15200, 1850, -5600];
+      const bsGroup = makeSector('the-borrowed-star-sector', 'The Borrowed Star (Microlensing)', ...bsCanon, 'theoretical', 24000);
+      bsGroup.add(factories.createStar({ id: 'borrowed-star-lens', name: 'Foreground Compact Lens', displayType: 'Gravitational Lens Star', category: 'Stars', position: [0, 0, 0], radius: 3.4, colorCore: 0xffe4b5, colorEdge: 0xd97706, colorCorona: 0xfbbf24, lightIntensity: 2.2, lightDistance: 140, systemName: 'The Borrowed Star', credibility: 'Theoretical', layer: 'theoretical', sectorCanonical: bsCanon, skipRegister: true }));
+      const einMat = track(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 }, uAlign: { value: 1.0 } },
+        vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          uniform float uTime; uniform float uAlign; varying vec2 vUv;
+          void main() {
+            vec2 p = (vUv - 0.5) * 2.0;
+            float r = length(p);
+            if (r > 1.0) discard;
+            float ang = atan(p.y, p.x);
+            float eRadius = 0.42;
+            float arcMask = 0.45 + 0.55 * pow(abs(sin(ang + uTime * 0.35)), 1.6 - 1.3 * uAlign);
+            float ring = exp(-pow((r - eRadius) * 20.0, 2.0)) * arcMask;
+            float secondary = exp(-pow((r - 0.31) * 26.0, 2.0)) * 0.42 * uAlign;
+            float halo = exp(-r * 4.5) * 0.25 * smoothstep(0.95, 0.25, r);
+            float shimmer = 0.86 + 0.14 * sin(ang * 8.0 - uTime * 2.1);
+            vec3 col = mix(vec3(0.42, 0.92, 1.0), vec3(0.75, 0.58, 1.0), smoothstep(0.28, 0.52, r));
+            float a = clamp((ring + secondary + halo) * shimmer * smoothstep(0.96, 0.45, r), 0.0, 0.95);
+            gl_FragColor = vec4(col, a);
+          }
+        `
+      }));
+      const einPlane = new THREE.Mesh(track(new THREE.PlaneGeometry(88, 88)), einMat);
+      einPlane.raycast = () => {};
+      bsGroup.add(einPlane);
+      const bsBgStar = new THREE.Mesh(track(new THREE.SphereGeometry(2.0, 18, 14)), track(new THREE.MeshBasicMaterial({ color: 0x99f6ff })));
+      bsBgStar.position.set(0, 0, -48);
+      bsGroup.add(bsBgStar);
+      registry.register({ id: 'the-borrowed-star', name: 'The Borrowed Star', type: 'Gravitational Microlensing Einstein Ring', category: 'Theoretical objects', system: 'Relativistic Void', galaxy: 'Milky Way', credibility: 'Theoretical', layer: 'theoretical', object: bsGroup, viewDistance: 94, viewOffset: [0.16, 0.14, 0.98], description: 'Gravitational microlensing visualization: a compact foreground mass deflects a background star into sheared luminous Einstein arcs.', facts: ['(15200, 1850, -5600) · General-relativistic microlensing concept', 'Background source amplification peaks at alignment'], tags: ['microlensing', 'einstein ring', 'lensing', 'theoretical'] });
+      let bsPhase = 0;
+      updatables.push((frame) => {
+        if (!bsGroup.visible) return;
+        const mult = frame.paused ? 0.1 : 1.0;
+        bsPhase += frame.dt * 0.42 * mult;
+        const driftX = Math.sin(bsPhase) * 14.0;
+        bsBgStar.position.set(driftX, Math.cos(bsPhase * 0.5) * 4.5, -48);
+        einMat.uniforms.uTime.value += frame.dt * mult;
+        einMat.uniforms.uAlign.value = Math.max(0.15, Math.exp(-(driftX * driftX) / 95.0));
+        if (camera) einPlane.lookAt(camera.position);
+      });
+
       // ===============================================================
       // C. IMAGINARY / FICTIONAL DISCOVERIES (layer: 'imaginary')
       // ===============================================================
@@ -3102,16 +7993,25 @@
       const dysonGroup = makeSector('choir-of-needles-sector', 'Choir of Needles', 1600, 0, 800, 'imaginary');
       dysonGroup.add(new THREE.Mesh(track(new THREE.SphereGeometry(10, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0xffebb8 }))), new THREE.Mesh(track(new THREE.SphereGeometry(15, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0xe8b95a, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }))));
       const panelCount = 420, dysonMesh = new THREE.InstancedMesh(track(new THREE.BoxGeometry(1.4, 2.8, 0.16)), track(new THREE.MeshStandardMaterial({ color: 0x162b3d, emissive: 0x4de8e0, emissiveIntensity: 0.75, metalness: 0.9, roughness: 0.2 })), panelCount);
-      dysonMesh.raycast = () => {}; dysonGroup.add(dysonMesh);
+      dysonMesh.raycast = () => {}; dysonMesh.frustumCulled = false; dysonGroup.add(dysonMesh);
       const panelOrbits = []; for (let i = 0; i < panelCount; i++) { const rb = i % 5; panelOrbits.push({ r: 20 + rb * 5.5 + (Math.random() - 0.5) * 2.2, inc: (rb - 2) * 0.42 + (Math.random() - 0.5) * 0.18, speed: (0.35 - rb * 0.04) * (rb % 2 === 0 ? 1 : -1), phase: Math.random() * Math.PI * 2, node: Math.random() * Math.PI * 2 }); }
       const dysonDummy = new THREE.Object3D(), localZero = new THREE.Vector3(0, 0, 0);
+      function updateDysonSwarm(t) {
+        for (let i = 0; i < panelCount; i++) {
+          const p = panelOrbits[i], a = p.phase + t * p.speed, x0 = Math.cos(a) * p.r, z0 = Math.sin(a) * p.r, y = z0 * Math.sin(p.inc), z1 = z0 * Math.cos(p.inc);
+          dysonDummy.position.set(x0 * Math.cos(p.node) - z1 * Math.sin(p.node), y, x0 * Math.sin(p.node) + z1 * Math.cos(p.node));
+          if (dysonDummy.position.lengthSq() > 1e-6) dysonDummy.lookAt(localZero);
+          dysonDummy.updateMatrix(); dysonMesh.setMatrixAt(i, dysonDummy.matrix);
+        }
+        dysonMesh.instanceMatrix.needsUpdate = true;
+      }
+      updateDysonSwarm(0);
       registry.register({ id: 'choir-of-needles', name: 'Choir of Needles', type: 'Dyson Swarm Megastructure', category: 'Megastructures', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: dysonGroup, viewDistance: 80, viewOffset: [0.38, 0.34, 0.86], description: '420 orbital collector needles harvesting energy from a yellow-gold star.', facts: ['(1600, 0, 800)'], tags: ['dyson', 'megastructure', 'choir of needles', 'imaginary'] });
       let dysonTime = 0;
       updatables.push((frame) => {
         if (!dysonGroup.visible) return;
         if (!frame.paused) dysonTime += frame.dt;
-        for (let i = 0; i < panelCount; i++) { const p = panelOrbits[i], a = p.phase + dysonTime * p.speed, x0 = Math.cos(a) * p.r, z0 = Math.sin(a) * p.r, y = z0 * Math.sin(p.inc), z1 = z0 * Math.cos(p.inc); dysonDummy.position.set(x0 * Math.cos(p.node) - z1 * Math.sin(p.node), y, x0 * Math.sin(p.node) + z1 * Math.cos(p.node)); dysonDummy.lookAt(localZero); dysonDummy.updateMatrix(); dysonMesh.setMatrixAt(i, dysonDummy.matrix); }
-        dysonMesh.instanceMatrix.needsUpdate = true;
+        updateDysonSwarm(dysonTime);
       });
 
       const hushCanon = [-600, -200, -1600];
@@ -3134,50 +8034,114 @@
       }));
       const baOuterMesh = new THREE.Mesh(track(new THREE.RingGeometry(48, 98, 128, 4)), baOuterMat); baOuterMesh.rotation.x = Math.PI * 0.46; baOuterMesh.raycast = () => {}; baGroup.add(baOuterMesh);
       const gwRing = new THREE.Mesh(track(new THREE.RingGeometry(18, 22, 72)), track(new THREE.MeshBasicMaterial({ color: 0x67e8f9, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })));
-      gwRing.rotation.x = Math.PI * 0.46; gwRing.raycast = () => {}; baGroup.add(gwRing);
+      const gwRing2 = new THREE.Mesh(track(new THREE.RingGeometry(12, 15, 72)), track(new THREE.MeshBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })));
+      gwRing.rotation.x = Math.PI * 0.46; gwRing2.rotation.x = Math.PI * 0.46; gwRing.raycast = () => {}; gwRing2.raycast = () => {}; baGroup.add(gwRing, gwRing2);
       const baState = { inspiraling: false, merged: false, sep: 52, phase: 0, chirpProgress: 0, ringdown: 0 };
       ctx.exotics = {
         triggerBinaryInspiral() { baState.inspiraling = true; baState.merged = false; baState.chirpProgress = 0; baState.ringdown = 0; baBhA.group.visible = true; baBhB.group.visible = true; },
-        resetBinaryInspiral() { baState.inspiraling = false; baState.merged = false; baState.sep = 52; baState.chirpProgress = 0; baState.ringdown = 0; baBhA.group.visible = true; baBhB.group.visible = true; baBhA.group.scale.setScalar(1); gwRing.material.opacity = 0; },
+        resetBinaryInspiral() { baState.inspiraling = false; baState.merged = false; baState.sep = 52; baState.chirpProgress = 0; baState.ringdown = 0; baBhA.group.visible = true; baBhB.group.visible = true; baBhA.group.scale.setScalar(1); gwRing.material.opacity = 0; gwRing2.material.opacity = 0; },
         baState
       };
-      registry.register({ id: 'the-binary-abyss', name: 'The Binary Abyss', type: 'Binary Supermassive Black Holes', category: 'Black holes', system: 'Galactic Frontier', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: baGroup, viewDistance: 145, viewOffset: [0.32, 0.56, 0.76], hasInspiralAction: true, description: 'Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral sequence.', facts: ['(-7200, 1100, -8400) · 2:1 mass ratio'], tags: ['binary black hole', 'binary abyss', 'inspiral', 'imaginary'] });
+      registry.register({ id: 'the-binary-abyss', name: 'The Binary Abyss', type: 'Binary Supermassive Black Holes', category: 'Black holes', system: 'Galactic Frontier', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: baGroup, viewDistance: 145, viewOffset: [0.32, 0.56, 0.76], hasInspiralAction: true, description: 'Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral coalescence.', facts: ['(-7200, 1100, -8400) · 2:1 mass ratio', 'Trigger Inspiral to witness chirp & coalesced ringdown remnant'], tags: ['binary black hole', 'binary abyss', 'inspiral', 'imaginary'] });
       updatables.push((frame) => {
         if (!baGroup.visible) return;
         if (baState.inspiraling && !baState.merged && !frame.paused) {
           baState.chirpProgress = Math.min(1, baState.chirpProgress + frame.dt * 0.11);
           baState.sep = 52 * Math.pow(Math.max(0.01, 1 - baState.chirpProgress), 0.55);
           baState.phase += frame.dt * (0.8 + Math.pow(baState.chirpProgress, 1.8) * 14.0);
-          if (baState.chirpProgress >= 1) { baState.merged = true; baBhB.group.visible = false; baBhA.group.scale.setScalar(1.38); baBhA.group.position.set(0, 0, 0); }
+          if (baState.chirpProgress >= 1) { baState.merged = true; baBhB.group.visible = false; baBhA.group.scale.setScalar(1.42); baBhA.group.position.set(0, 0, 0); }
         } else if (!baState.merged && !frame.paused) baState.phase += frame.dt * 0.85;
-        if (baState.merged && !frame.paused) { baState.ringdown = Math.min(1, baState.ringdown + frame.dt * 0.25); gwRing.scale.setScalar(1 + baState.ringdown * 7.5); gwRing.material.opacity = (1 - baState.ringdown) * 0.85; }
+        if (baState.merged && !frame.paused) {
+          baState.ringdown = Math.min(1, baState.ringdown + frame.dt * 0.25);
+          gwRing.scale.setScalar(1 + baState.ringdown * 7.8); gwRing.material.opacity = (1 - baState.ringdown) * 0.88;
+          gwRing2.scale.setScalar(1 + baState.ringdown * 5.2); gwRing2.material.opacity = Math.max(0, 1 - baState.ringdown * 1.15) * 0.75;
+        }
         else if (!baState.merged) { baBhA.group.position.set(Math.cos(baState.phase) * baState.sep * 0.34, 0, Math.sin(baState.phase) * baState.sep * 0.34); baBhB.group.position.set(-Math.cos(baState.phase) * baState.sep * 0.66, 0, -Math.sin(baState.phase) * baState.sep * 0.66); }
         baBhA.update(frame); baBhB.update(frame);
         baOuterMat.uniforms.uTime.value += frame.dt * (frame.paused ? 0.1 : 1.0);
         baOuterMat.uniforms.uTwist.value = 1.0 + baState.chirpProgress * 2.2 * (frame.paused ? 0 : 1);
       });
 
-      // Glass Cathedral (-5400, -640, 4800), Drowned Sun, Wandering Choir, Pelagic Nursery, Impossible Orbit, Silent Observatory [IMAGINARY]
+      // Glass Cathedral (-5400, -640, 4800), Drowned Sun, Wandering Choir, Pelagic Nursery, Impossible Orbit, Silent Observatory, Pendulum Court [IMAGINARY]
       const gcCanon = [-5400, -640, 4800], gcGroup = makeSector('the-glass-cathedral-sector', 'The Glass Cathedral', ...gcCanon, 'imaginary');
-      gcGroup.add(new THREE.Mesh(track(new THREE.SphereGeometry(6.2, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0xe6ffff }))), new THREE.Mesh(track(new THREE.SphereGeometry(10.5, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0x4de8e0, transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false }))));
-      const gcLight = new THREE.PointLight(0x9ffcff, 3.8, 160); gcGroup.add(gcLight); lights.register(gcLight, 600, gcCanon);
-      const prismCount = 720, prismMesh = new THREE.InstancedMesh(track(new THREE.OctahedronGeometry(1.15, 0)), track(new THREE.MeshStandardMaterial({ color: 0x7ef9ff, emissive: 0x3b82f6, emissiveIntensity: 0.55, metalness: 0.95, roughness: 0.08, transparent: true, opacity: 0.84 })), prismCount);
-      prismMesh.raycast = () => {}; gcGroup.add(prismMesh);
-      const prismData = [], prismCols = [new THREE.Color(0x4de8e0), new THREE.Color(0x8b6cff), new THREE.Color(0xe8b95a), new THREE.Color(0xb8f6ff)];
-      for (let i = 0; i < prismCount; i++) { const sh = i % 3; prismData.push({ r: 22 + sh * 13, arch: (i % 12) / 12 * Math.PI * 2, lat: ((Math.floor(i / 12) % 20) / 19 - 0.5) * Math.PI * 0.86, speed: (0.14 - sh * 0.03) * (sh % 2 === 0 ? 1 : -1) }); prismMesh.setColorAt(i, prismCols[i % prismCols.length]); }
-      if (prismMesh.instanceColor) prismMesh.instanceColor.needsUpdate = true;
-      registry.register({ id: 'the-glass-cathedral', name: 'The Glass Cathedral', type: 'Prismatic Orbital Megastructure', category: 'Megastructures', system: 'Outer Orion Spur', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: gcGroup, viewDistance: 92, viewOffset: [0.42, 0.38, 0.82], description: '720 refracting crystal prism-panels suspended in counter-rotating cathedral shells.', facts: ['(-5400, -640, 4800)'], tags: ['megastructure', 'glass cathedral', 'imaginary'] });
+      gcGroup.add(factories.createStar({ id: 'cathedral-heart-star', name: 'Cathedral Heart', displayType: 'Caged Luminous Core', position: [0, 0, 0], radius: 6.2, colorCore: 0xf0ffff, colorEdge: 0x4de8e0, colorCorona: 0x8b6cff, lightIntensity: 3.4, lightDistance: 160, systemName: 'The Glass Cathedral', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: gcCanon, skipRegister: true }));
+      const prismCount = 720;
+      const prismMat = track(new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+        uniforms: { uTime: { value: 0 } },
+        vertexShader: `
+          varying vec3 vN; varying vec3 vV; varying float vSeed;
+          void main() {
+            vec4 worldPos = instanceMatrix * vec4(position, 1.0);
+            vec4 mv = modelViewMatrix * worldPos;
+            vN = normalize(normalMatrix * mat3(instanceMatrix) * normal);
+            vV = normalize(-mv.xyz);
+            vSeed = instanceMatrix[3][0] * 0.07 + instanceMatrix[3][1] * 0.11 + instanceMatrix[3][2] * 0.13;
+            gl_Position = projectionMatrix * mv;
+          }
+        `,
+        fragmentShader: `
+          uniform float uTime; varying vec3 vN; varying vec3 vV; varying float vSeed;
+          void main() {
+            float fresnel = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), 1.75);
+            float tint = 0.5 + 0.5 * sin(vSeed + uTime * 0.8);
+            vec3 col = mix(vec3(0.30, 0.91, 0.88), vec3(0.58, 0.42, 1.0), tint);
+            col = mix(col, vec3(0.95, 0.82, 0.45), fresnel * 0.35);
+            gl_FragColor = vec4(col, clamp(0.24 + fresnel * 0.70, 0.0, 0.92));
+          }
+        `
+      }));
+      const prismMesh = new THREE.InstancedMesh(track(new THREE.OctahedronGeometry(1.15, 0)), prismMat, prismCount);
+      prismMesh.raycast = () => {}; prismMesh.frustumCulled = false; gcGroup.add(prismMesh);
+      const prismData = [];
+      for (let i = 0; i < prismCount; i++) { const sh = i % 3; prismData.push({ r: 22 + sh * 13, arch: (i % 12) / 12 * Math.PI * 2, lat: ((Math.floor(i / 12) % 20) / 19 - 0.5) * Math.PI * 0.86, speed: (0.14 - sh * 0.03) * (sh % 2 === 0 ? 1 : -1) }); }
+      registry.register({ id: 'the-glass-cathedral', name: 'The Glass Cathedral', type: 'Prismatic Orbital Megastructure', category: 'Megastructures', system: 'Outer Orion Spur', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: gcGroup, viewDistance: 92, viewOffset: [0.42, 0.38, 0.82], description: '720 chromatic Fresnel prism-panels suspended in counter-rotating cathedral shells.', facts: ['(-5400, -640, 4800) · Chromatic Fresnel shader crystals'], tags: ['megastructure', 'glass cathedral', 'imaginary'] });
       let gcTime = 0; const gcDummy = new THREE.Object3D();
+      function updateGlassCathedral(t) {
+        for (let i = 0; i < prismCount; i++) {
+          const p = prismData[i], a = p.arch + t * p.speed;
+          gcDummy.position.set(Math.cos(p.lat) * Math.cos(a) * p.r, Math.sin(p.lat) * p.r, Math.cos(p.lat) * Math.sin(a) * p.r);
+          if (gcDummy.position.lengthSq() > 1e-6) gcDummy.lookAt(localZero);
+          gcDummy.scale.set(0.65, 2.2, 0.45); gcDummy.updateMatrix();
+          prismMesh.setMatrixAt(i, gcDummy.matrix);
+        }
+        prismMesh.instanceMatrix.needsUpdate = true;
+      }
+      updateGlassCathedral(0);
       updatables.push((frame) => {
         if (!gcGroup.visible) return;
         if (!frame.paused) gcTime += frame.dt;
-        for (let i = 0; i < prismCount; i++) { const p = prismData[i], a = p.arch + gcTime * p.speed; gcDummy.position.set(Math.cos(p.lat) * Math.cos(a) * p.r, Math.sin(p.lat) * p.r, Math.cos(p.lat) * Math.sin(a) * p.r); gcDummy.lookAt(localZero); gcDummy.scale.set(0.65, 2.2, 0.45); gcDummy.updateMatrix(); prismMesh.setMatrixAt(i, gcDummy.matrix); }
-        prismMesh.instanceMatrix.needsUpdate = true;
+        prismMat.uniforms.uTime.value = gcTime;
+        updateGlassCathedral(gcTime);
       });
 
       const dsCanon = [12400, -1800, -11200], dsGroup = makeSector('the-drowned-sun-sector', 'The Drowned Sun', ...dsCanon, 'imaginary');
-      dsGroup.add(factories.createStar({ id: 'the-drowned-sun', name: 'The Drowned Sun', displayType: 'Nebula-Veiled Luminous Star', category: 'Stars', position: [0, 0, 0], radius: 5.8, colorCore: 0xdffef6, colorEdge: 0x10b981, colorCorona: 0x4de8e0, lightIntensity: 3.6, lightDistance: 220, systemName: 'The Drowned Sun', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: dsCanon, viewDistance: 96, viewOffset: [0.35, 0.30, 0.89], description: 'Emerald-gold star submerged in layered ionized nebula veils.', facts: ['(12400, -1800, -11200)'], tags: ['nebula', 'drowned sun', 'imaginary'] }));
-      for (let i = 0; i < 3; i++) { const v = new THREE.Mesh(track(new THREE.SphereGeometry(28 + i * 16, 28, 20)), track(new THREE.MeshBasicMaterial({ color: [0x0f766e, 0x4338ca, 0xd97706][i], transparent: true, opacity: 0.08 - i * 0.015, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }))); v.raycast = () => {}; dsGroup.add(v); }
+      dsGroup.add(factories.createStar({ id: 'the-drowned-sun', name: 'The Drowned Sun', displayType: 'Nebula-Veiled Luminous Star', category: 'Stars', position: [0, 0, 0], radius: 5.8, colorCore: 0xdffef6, colorEdge: 0x10b981, colorCorona: 0x4de8e0, lightIntensity: 3.6, lightDistance: 220, systemName: 'The Drowned Sun', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: dsCanon, viewDistance: 96, viewOffset: [0.35, 0.30, 0.89], description: 'Emerald-gold star submerged in layered FBM ionized nebula veils.', facts: ['(12400, -1800, -11200)'], tags: ['nebula', 'drowned sun', 'imaginary'] }));
+      const dsVeilGeo = track(new THREE.PlaneGeometry(140, 140));
+      const dsVeilMats = [], dsVeils = [];
+      for (let i = 0; i < 3; i++) {
+        const vm = track(new THREE.ShaderMaterial({
+          transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+          uniforms: { uTime: { value: 0 }, uSeed: { value: i * 1.9 + 0.7 } },
+          vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+          fragmentShader: `
+            uniform float uTime; uniform float uSeed; varying vec2 vUv;
+            float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); }
+            float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+            void main() {
+              vec2 p = (vUv - 0.5) * 2.0; float r = length(p); if (r > 1.0) discard;
+              float q = n(p * 3.2 + vec2(uTime * 0.08, uSeed)) * 0.65 + n(p * 6.5 - uTime * 0.05) * 0.35;
+              float a = smoothstep(0.95, 0.14, r) * smoothstep(0.24, 0.85, q) * 0.36;
+              vec3 c = mix(vec3(0.08, 0.74, 0.68), vec3(0.54, 0.28, 0.92), q);
+              gl_FragColor = vec4(c, a);
+            }
+          `
+        }));
+        const vMesh = new THREE.Mesh(dsVeilGeo, vm);
+        vMesh.position.set((i - 1) * 8, (i - 1) * 4, -14 + i * 14);
+        vMesh.raycast = () => {};
+        dsGroup.add(vMesh); dsVeilMats.push(vm); dsVeils.push(vMesh);
+      }
       const bathyal = factories.createPlanet({ id: 'bathyal', name: 'Bathyal', type: 'ocean', radius: 2.3, seed: 8801 });
       const silt = factories.createPlanet({ id: 'silt', name: 'Silt', type: 'gas', radius: 3.4, seed: 8802 });
       dsGroup.userData.pendingBodies.push(bathyal, silt); dsGroup.add(bathyal.group, silt.group);
@@ -3187,6 +8151,10 @@
         const a1 = frame.simDays * 0.07, a2 = frame.simDays * 0.035 + 2.1;
         bathyal.group.position.set(Math.cos(a1) * 26, Math.sin(a1) * 3, Math.sin(a1) * 26);
         silt.group.position.set(Math.cos(a2) * 44, -Math.sin(a2) * 5, Math.sin(a2) * 44);
+        for (let i = 0; i < dsVeils.length; i++) {
+          dsVeilMats[i].uniforms.uTime.value += frame.dt * (frame.paused ? 0.1 : 1.0);
+          if (camera) dsVeils[i].lookAt(camera.position);
+        }
         bathyal.update(frame); silt.update(frame);
       });
 
@@ -3233,10 +8201,47 @@
       const soGroup = makeSector('the-silent-observatory-sector', 'The Silent Observatory', -48000, 9500, 62000, 'imaginary', 36000);
       const soMat = track(new THREE.MeshStandardMaterial({ color: 0x1e293b, emissive: 0x4de8e0, emissiveIntensity: 0.45, metalness: 0.9, roughness: 0.22 }));
       const soRings = [0, 1, 2].map((i) => { const r = new THREE.Mesh(track(new THREE.TorusGeometry(45 - i * 11, 0.9 - i * 0.15, 12, 96)), soMat); r.rotation.set(i * 0.6, i * 0.9, 0.3); soGroup.add(r); return r; });
+      const soSpokeMesh = new THREE.InstancedMesh(track(new THREE.BoxGeometry(0.9, 0.9, 5.5)), soMat, 240);
+      soSpokeMesh.raycast = () => {};
+      const soSpokeDummy = new THREE.Object3D();
+      for (let i = 0; i < 240; i++) {
+        const a = (i / 240) * Math.PI * 2, r = 34 + (i % 3) * 6.5;
+        soSpokeDummy.position.set(Math.cos(a) * r, Math.sin(a) * r, (i % 5 - 2) * 3.2);
+        soSpokeDummy.lookAt(localZero); soSpokeDummy.updateMatrix();
+        soSpokeMesh.setMatrixAt(i, soSpokeDummy.matrix);
+      }
+      soSpokeMesh.instanceMatrix.needsUpdate = true; soGroup.add(soSpokeMesh);
       const soCore = new THREE.Mesh(track(new THREE.OctahedronGeometry(7.5, 0)), track(new THREE.MeshStandardMaterial({ color: 0xe8b95a, emissive: 0x8b6cff, emissiveIntensity: 0.85, metalness: 0.8, roughness: 0.15 })));
       soGroup.add(soCore);
-      registry.register({ id: 'the-silent-observatory', name: 'The Silent Observatory', type: 'Abandoned Intergalactic Array', category: 'Megastructures', system: 'Intergalactic Void', galaxy: 'Local Group Void', credibility: 'Fictional', layer: 'imaginary', object: soGroup, viewDistance: 115, viewOffset: [0.45, 0.35, 0.82], description: 'Abandoned interferometer array aligned toward Messier 87.', facts: ['(-48000, 9500, 62000)'], tags: ['megastructure', 'observatory', 'imaginary'] });
-      updatables.push((frame) => { if (!soGroup.visible || frame.paused) return; for (let i = 0; i < soRings.length; i++) { soRings[i].rotation.x += frame.dt * (0.08 + i * 0.05); soRings[i].rotation.y += frame.dt * (0.12 - i * 0.04); } soCore.rotation.y -= frame.dt * 0.15; });
+      registry.register({ id: 'the-silent-observatory', name: 'The Silent Observatory', type: 'Abandoned Intergalactic Array', category: 'Megastructures', system: 'Intergalactic Void', galaxy: 'Local Group Void', credibility: 'Fictional', layer: 'imaginary', object: soGroup, viewDistance: 115, viewOffset: [0.45, 0.35, 0.82], description: 'Abandoned interferometer aperture array of 240 spokes aligned toward Messier 87.', facts: ['(-48000, 9500, 62000) · 240 radial aperture spokes'], tags: ['megastructure', 'observatory', 'imaginary'] });
+      updatables.push((frame) => { if (!soGroup.visible || frame.paused) return; for (let i = 0; i < soRings.length; i++) { soRings[i].rotation.x += frame.dt * (0.08 + i * 0.05); soRings[i].rotation.y += frame.dt * (0.12 - i * 0.04); } soSpokeMesh.rotation.z += frame.dt * 0.04; soCore.rotation.y -= frame.dt * 0.15; });
+
+      // Pendulum Court (-16400, 2600, 4200) [IMAGINARY: Hierarchical Triple Star + Wide World]
+      const pcCanon = [-16400, 2600, 4200];
+      const pcGroup = makeSector('the-pendulum-court-sector', 'The Pendulum Court', ...pcCanon, 'imaginary', 26000);
+      const pcInnerPivot = new THREE.Group(); pcGroup.add(pcInnerPivot);
+      const pcA = factories.createStar({ id: 'court-primary', name: 'Court Primary', displayType: 'F8V Inner Primary', position: [0, 0, 0], radius: 4.5, colorCore: 0xfff6db, colorEdge: 0xe8b95a, colorCorona: 0xffd27a, lightIntensity: 3.0, lightDistance: 240, systemName: 'The Pendulum Court', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: pcCanon, skipRegister: true });
+      const pcB = factories.createStar({ id: 'court-companion', name: 'Court Companion', displayType: 'K2V Inner Companion', position: [0, 0, 0], radius: 3.1, colorCore: 0xffd89b, colorEdge: 0xe87a24, colorCorona: 0xff9f40, systemName: 'The Pendulum Court', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: pcCanon, skipRegister: true });
+      const pcC = factories.createStar({ id: 'court-tertiary', name: 'Court Tertiary', displayType: 'B9V Outer Blue Companion', position: [0, 0, 0], radius: 3.8, colorCore: 0xe6f8ff, colorEdge: 0x38bdf8, colorCorona: 0x67e8f9, lightIntensity: 2.2, lightDistance: 200, systemName: 'The Pendulum Court', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: pcCanon, skipRegister: true });
+      pcInnerPivot.add(pcA, pcB); pcGroup.add(pcC);
+      const lwBody = factories.createPlanet({ id: 'the-long-witness', name: 'The Long Witness', type: 'gas', radius: 2.8, seed: 5901, rings: { inner: 3.9, outer: 6.2, color: 0x67e8f9, opacity: 0.45 } });
+      pcGroup.userData.pendingBodies.push(lwBody); pcGroup.add(lwBody.group);
+      pcGroup.add(factories.createOrbitLine({ a: 84, e: 0.04, i: 0.05, omega: 0, lan: 0, period: 210 }, 0x4de8e0, 0.25, 96));
+      pcGroup.add(factories.createOrbitLine({ a: 125, e: 0.02, i: 0.02, omega: 0, lan: 0, period: 560 }, 0xe8b95a, 0.22, 96));
+      registry.register({ id: 'the-pendulum-court', name: 'The Pendulum Court', type: 'Hierarchical Triple Star System', category: 'Stars', system: 'The Pendulum Court', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: pcGroup, viewDistance: 130, viewOffset: [0.30, 0.62, 0.72], description: 'Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.', facts: ['(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant'], tags: ['triple star', 'pendulum court', 'imaginary'] });
+      registry.register({ id: 'the-long-witness', name: 'The Long Witness', type: 'Outer Circumtriple Ringed World', category: 'Planets', system: 'The Pendulum Court', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', localOffset: [125, 0, 0], object: lwBody.group, viewDistance: 14, description: 'Ringed giant planet circling outside all three suns of The Pendulum Court.', facts: ['Circumtriple orbit outside 3 stars'], tags: ['planet', 'rings', 'pendulum court', 'imaginary'] });
+      updatables.push((frame) => {
+        if (!pcGroup.visible) return;
+        const binAng = (frame.simDays / 26) * Math.PI * 2;
+        pcA.position.set(Math.cos(binAng) * 7.2, 0, Math.sin(binAng) * 7.2);
+        pcB.position.set(-Math.cos(binAng) * 10.8, 0, -Math.sin(binAng) * 10.8);
+        const triAng = (frame.simDays / 210) * Math.PI * 2;
+        pcC.position.set(Math.cos(triAng) * 68, Math.sin(triAng * 2) * 3.5, Math.sin(triAng) * 68);
+        pcInnerPivot.position.set(-Math.cos(triAng) * 16, 0, -Math.sin(triAng) * 16);
+        const pAng = (frame.simDays / 560) * Math.PI * 2 + 1.8;
+        lwBody.group.position.set(Math.cos(pAng) * 125, Math.sin(pAng) * 3.0, Math.sin(pAng) * 125);
+        lwBody.update(frame);
+      });
 
       return {
         update(frame) { for (let i = 0; i < updatables.length; i++) updatables[i](frame); },
@@ -3390,10 +8395,35 @@
       updatables.push(() => {
         if (!mwSector.visible) return;
         mwSector.getWorldPosition(galCamVec);
-        const factor = THREE.MathUtils.clamp((galCamVec.distanceTo(camera.position) - 8000) / 36000, 0.12, 1.0);
-        mwCloud.pointsMat.opacity = 0.22 + factor * 0.62; mwCloud.pointsMat.size = mwCloud.baseSize * (0.24 + factor * 0.85);
-        mwCloud.coreGlow.visible = galCamVec.distanceTo(camera.position) > 3200;
+        const dMw = galCamVec.distanceTo(camera.position);
+        const mwFade = THREE.MathUtils.smoothstep(dMw, 43500, 54000);
+        mwCloud.group.visible = mwFade > 0.01;
+        if (!mwCloud.group.visible) return;
+        mwCloud.pointsMat.opacity = 0.84 * mwFade;
+        mwCloud.pointsMat.size = mwCloud.baseSize * (0.45 + 0.55 * mwFade);
+        mwCloud.coreGlow.visible = mwFade > 0.05;
+        mwCloud.coreGlowMat.uniforms.uOpacity.value = 0.65 * mwFade;
       });
+
+      // 1b. Orion Spur Local Galactic Region Landmark [REAL]
+      const orionCanon = [3200, 120, 1900], orionSector = new THREE.Group();
+      orionSector.userData.sectorLabel = 'Orion Spur (Local Arm)'; rootGroup.add(orionSector);
+      universe.attachSector(orionSector, ...orionCanon, { maxRenderDist: 160000, layer: 'real' });
+      const orionCloud = buildStarCloud({ count: 1600, radius: 9500, thickness: 1100, morphology: 'irregular', barFrac: 0.2, coreColor: 0x67e8f9, armColor: 0x3b82f6, coreScale: 0.08 });
+      orionSector.add(orionCloud.group);
+      updatables.push(() => {
+        if (!orionSector.visible) return;
+        orionSector.getWorldPosition(galCamVec);
+        const dOr = galCamVec.distanceTo(camera.position);
+        const orFade = THREE.MathUtils.smoothstep(dOr, 7500, 14500);
+        orionCloud.group.visible = orFade > 0.01;
+        if (!orionCloud.group.visible) return;
+        orionCloud.pointsMat.opacity = 0.80 * orFade;
+        orionCloud.pointsMat.size = orionCloud.baseSize * (0.40 + 0.60 * orFade);
+        orionCloud.coreGlow.visible = orFade > 0.08;
+        orionCloud.coreGlowMat.uniforms.uOpacity.value = 0.55 * orFade;
+      });
+      registry.register({ id: 'orion-spur', name: 'Orion Spur', type: 'Galactic Spiral-Arm Region', category: 'Regions', system: 'Milky Way', galaxy: 'Milky Way', credibility: 'Established', layer: 'real', object: orionSector, viewDistance: 19500, viewOffset: [0.30, 0.62, 0.72], physical: { distanceLy: 0, diameterLy: 10000 }, description: 'Minor spiral arm (~3,500 ly wide) of the Milky Way housing the Solar System, Sirius, Alpha Centauri, and Orion star-forming belt.', facts: ['Part of the Milky Way Orion–Cygnus Spur', 'Anchors local solar neighbourhood between Sagittarius and Perseus arms'], tags: ['region', 'orion spur', 'milky way', 'real'] });
 
       // 2. LMC + Tarantula Nebula & SMC [REAL]
       const lmcCanon = [-95000, -82000, 105000], lmcSector = new THREE.Group();
@@ -3602,11 +8632,11 @@
         },
         theoretical: {
           name: 'Relativistic & Theoretical', layerReq: 'theoretical',
-          stops: ['morris-thorne-throat', 'gargantua-blanet-system', 'the-seam', 'counter-sink', 'the-cold-threshold']
+          stops: ['morris-thorne-throat', 'gargantua-blanet-system', 'the-borrowed-star', 'the-seam', 'counter-sink', 'the-cold-threshold']
         },
         imaginary: {
           name: 'Imaginary & Nacre Tour', layerReq: 'imaginary',
-          stops: ['asterion', 'pelagia', 'the-shatterbelt', 'the-quiet-engine', 'bellwether', 'choir-of-needles', 'the-glass-cathedral', 'the-binary-abyss', 'the-drowned-sun', 'the-pelagic-nursery', 'the-impossible-orbit', 'the-wandering-choir', 'the-silent-observatory', 'the-fractured-galaxy']
+          stops: ['asterion', 'pelagia', 'the-shatterbelt', 'the-quiet-engine', 'bellwether', 'choir-of-needles', 'the-glass-cathedral', 'the-binary-abyss', 'the-pendulum-court', 'the-drowned-sun', 'the-pelagic-nursery', 'the-impossible-orbit', 'the-wandering-choir', 'the-silent-observatory', 'the-fractured-galaxy']
         }
       };
       let activeRouteKey = 'real';
@@ -3630,11 +8660,13 @@
         { id: 'twinwake-a', label: 'Twinwake', color: '#38bdf8' },
         { id: 'the-quiet-engine', label: 'Quiet Eng', color: '#b47aff' },
         { id: 'the-seam', label: 'The Seam', color: '#4de8e0' },
-        { id: 'the-glass-cathedral', label: 'Cathedral', color: '#67e8f9' }
+        { id: 'the-glass-cathedral', label: 'Cathedral', color: '#67e8f9' },
+        { id: 'the-pendulum-court', label: 'Pendulum Ct', color: '#f59e0b' }
       ];
 
       const GALAXY_NODES = [
         { id: 'sun', label: 'Sol', color: '#fde047' },
+        { id: 'orion-spur', label: 'Orion Spur', color: '#38bdf8' },
         { id: 'sagittarius-a-star', label: 'Sgr A*', color: '#fb923c' },
         { id: 'cygnus-x1', label: 'Cyg X-1', color: '#38bdf8' },
         { id: 'psr-b1257-12', label: 'Lich PSR', color: '#67e8f9' },
@@ -3643,8 +8675,10 @@
         { id: 'sgr-1806-20', label: 'Magnetar', color: '#f472b6' },
         { id: 'morris-thorne-throat', label: 'Wormhole', color: '#4de8e0' },
         { id: 'gargantua-blanet-system', label: 'Gargantua', color: '#f59e0b' },
+        { id: 'the-borrowed-star', label: 'Microlens', color: '#4de8e0' },
         { id: 'the-cold-threshold', label: 'Cold TDE', color: '#fb923c' },
         { id: 'asterion', label: 'Nacre', color: '#4de8e0' },
+        { id: 'the-pendulum-court', label: 'Pendulum', color: '#f59e0b' },
         { id: 'the-pelagic-nursery', label: 'Nursery', color: '#2dd4bf' },
         { id: 'the-binary-abyss', label: 'Binary Abyss', color: '#a855f7' }
       ];
@@ -3727,10 +8761,11 @@
       window.addEventListener('keydown', onKeyDown);
       const offSelected = events.on('object:selected', (entry) => { if (entry && entry.id) { selectedDestId = entry.id; updateNavUI(); } });
 
-      let mapCanvas = null, mapCtx = null, navDestEl = null, navDistEl = null, navModeEl = null, navWarnEl = null, btnCancelEl = null, routeLabelEl = null;
+      let mapCanvas = null, mapCtx = null, navDestEl = null, navDistEl = null, navModeEl = null, navWarnEl = null, btnCancelEl = null, routeLabelEl = null, destSelect = null, navInspireBtn = null;
       if (leftPanel) {
         leftPanel.innerHTML = `
           <div class="panel-header"><span>Cosmic Navigation</span><span style="color:var(--accent-cyan); font-size:10px;">4-SCALE</span></div>
+          <select id="nav-dest-select" class="atlas-search" style="margin:0; padding:4px 7px; font-size:11px; border-radius:6px; border:1px solid rgba(77,232,224,0.22); background:rgba(2,5,12,0.85); color:#e6f2f5;"></select>
           <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px;">
             <button class="hud-btn map-scale-btn" data-scale="LOCAL" style="padding:4px 2px; font-size:10px;">LOCAL</button>
             <button class="hud-btn map-scale-btn active" data-scale="STARS" style="padding:4px 2px; font-size:10px;">STARS</button>
@@ -3752,6 +8787,7 @@
             <button class="hud-btn active" id="nav-btn-cinema">CINEMA: ON</button>
             <button class="hud-btn" id="nav-btn-cancel" disabled style="opacity:0.45;">CANCEL</button>
           </div>
+          <button class="hud-btn" id="nav-btn-inspiral" style="display:none; border-color:var(--accent-violet); color:#e9d5ff;">TRIGGER BINARY INSPIRAL</button>
           <div style="border-top:1px solid rgba(77,232,224,0.14); padding-top:8px; display:flex; flex-direction:column; gap:5px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <span style="font-size:10px; letter-spacing:0.12em; color:var(--accent-gold);">GUIDED TOUR</span>
@@ -3769,6 +8805,43 @@
         navDestEl = document.getElementById('nav-dest-name'); navDistEl = document.getElementById('nav-dest-dist');
         navModeEl = document.getElementById('nav-travel-mode'); navWarnEl = document.getElementById('nav-prox-warn');
         btnCancelEl = document.getElementById('nav-btn-cancel'); routeLabelEl = document.getElementById('nav-route-label');
+        destSelect = document.getElementById('nav-dest-select'); navInspireBtn = document.getElementById('nav-btn-inspiral');
+
+        function populateDestSelect() {
+          if (!destSelect) return;
+          const groups = { 'Solar System': [], 'Stars & Exoplanets': [], 'Relativistic & Remnants': [], 'Galaxies & Regions': [], 'Imaginary & Nacre': [] };
+          for (const e of registry.getAll()) {
+            if (!e.object || !universe.isLayerActive(e.layer)) continue;
+            if (e.layer === 'imaginary') groups['Imaginary & Nacre'].push(e);
+            else if (e.category === 'Galaxies' || e.category === 'Regions' || e.category === 'Nebulae') groups['Galaxies & Regions'].push(e);
+            else if (e.layer === 'theoretical' || e.category === 'Black holes' || e.category === 'Neutron stars') groups['Relativistic & Remnants'].push(e);
+            else if (e.system === 'Solar System') groups['Solar System'].push(e);
+            else if (e.category === 'Stars' || e.category === 'Planets') groups['Stars & Exoplanets'].push(e);
+          }
+          destSelect.innerHTML = '';
+          for (const [label, list] of Object.entries(groups)) {
+            if (!list.length) continue;
+            const og = document.createElement('optgroup'); og.label = label;
+            for (const e of list) { const o = document.createElement('option'); o.value = e.id; o.textContent = e.name; og.appendChild(o); }
+            destSelect.appendChild(og);
+          }
+          if (selectedDestId) destSelect.value = selectedDestId;
+        }
+        destSelect.addEventListener('change', () => {
+          if (!destSelect.value) return;
+          selectedDestId = destSelect.value; ui.selectObject(selectedDestId); warpTo(selectedDestId);
+        });
+        events.on('registry:added', populateDestSelect);
+        events.on('layers:changed', populateDestSelect);
+        populateDestSelect();
+
+        if (navInspireBtn) {
+          navInspireBtn.addEventListener('click', () => {
+            if (!ctx.exotics) return;
+            if (!ctx.exotics.baState.inspiraling) { ctx.exotics.triggerBinaryInspiral(); navInspireBtn.textContent = 'RESET BINARY INSPIRAL'; ui.notify('BINARY ABYSS: INSPIRAL CHIRP INITIATED'); }
+            else { ctx.exotics.resetBinaryInspiral(); navInspireBtn.textContent = 'TRIGGER BINARY INSPIRAL'; ui.notify('BINARY ABYSS: ORBIT RESTORED'); }
+          });
+        }
 
         document.querySelectorAll('.map-scale-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
@@ -3819,7 +8892,12 @@
 
       function projectCoord(wx, wz, scaleMode) {
         const w = mapCanvas ? mapCanvas.width : 276, h = mapCanvas ? mapCanvas.height : 190;
-        if (scaleMode === 'STARS') return { px: w * 0.25 + (wx - 4200) * 0.0082, py: h * 0.42 + (wz - 2600) * 0.0082 };
+        if (scaleMode === 'STARS') {
+          const dx = wx - 4200, dz = wz - 2600, d = Math.hypot(dx, dz);
+          if (d < 80) return { px: w * 0.46, py: h * 0.50 };
+          const rMap = Math.min(88, Math.log10(d / 1100 + 1) * 74), ang = Math.atan2(dz, dx);
+          return { px: w * 0.46 + Math.cos(ang) * rMap, py: h * 0.50 + Math.sin(ang) * rMap };
+        }
         if (scaleMode === 'GALAXY') return { px: w * 0.52 + (wx - 24000) * 0.0018, py: h * 0.50 + (wz + 18000) * 0.0018 };
         if (scaleMode === 'COSMOS') {
           const dx = wx - 24000, dz = wz + 18000, d = Math.hypot(dx, dz);
@@ -3870,22 +8948,35 @@
         if (!mapCtx || !mapCanvas) return;
         const w = mapCanvas.width, h = mapCanvas.height;
         mapCtx.clearRect(0, 0, w, h);
-        mapCtx.strokeStyle = 'rgba(77, 232, 224, 0.1)'; mapCtx.lineWidth = 1;
-        const center = mapScale === 'STARS' ? projectCoord(4200, 2600, 'STARS') : (mapScale === 'GALAXY' ? projectCoord(24000, -18000, 'GALAXY') : { px: w * 0.5, py: h * 0.54 });
-        for (const r of [24, 52, 80]) { mapCtx.beginPath(); mapCtx.arc(center.x, center.y, r, 0, Math.PI * 2); mapCtx.stroke(); }
+        mapCtx.strokeStyle = 'rgba(77, 232, 224, 0.13)'; mapCtx.lineWidth = 1;
+        const center = mapScale === 'STARS' ? projectCoord(4200, 2600, 'STARS') : (mapScale === 'GALAXY' ? projectCoord(24000, -18000, 'GALAXY') : (mapScale === 'LOCAL' ? { px: w * 0.5, py: h * 0.5 } : { px: w * 0.5, py: h * 0.54 }));
+        for (const r of [24, 54, 84]) { mapCtx.beginPath(); mapCtx.arc(center.px, center.py, r, 0, Math.PI * 2); mapCtx.stroke(); }
 
         const pts = getCurrentMapPoints();
-        for (const pt of pts) {
+        const placedBoxes = [];
+        // Draw selected node last so its highlight + label take priority
+        const ordered = [...pts.filter((p) => p.id !== selectedDestId), ...pts.filter((p) => p.id === selectedDestId)];
+        for (const pt of ordered) {
           const isSel = pt.id === selectedDestId;
           mapCtx.fillStyle = pt.color; mapCtx.beginPath(); mapCtx.arc(pt.px, pt.py, isSel ? 4.2 : 2.6, 0, Math.PI * 2); mapCtx.fill();
           if (isSel) { mapCtx.strokeStyle = '#4de8e0'; mapCtx.beginPath(); mapCtx.arc(pt.px, pt.py, 7.5, 0, Math.PI * 2); mapCtx.stroke(); }
-          if (mapScale !== 'LOCAL' || isSel || pts.length < 18) {
-            mapCtx.fillStyle = isSel ? '#e6f2f5' : 'rgba(206, 228, 235, 0.65)';
-            mapCtx.font = '8.5px Segoe UI, sans-serif';
-            const hint = mapScale === 'COSMOS' ? COSMOS_LABEL_HINTS[pt.id] : null;
-            if (hint) { mapCtx.textAlign = hint.align; mapCtx.fillText(pt.label, pt.px + hint.dx, pt.py + hint.dy); }
-            else { const ar = pt.px > w - 68; mapCtx.textAlign = ar ? 'right' : 'left'; mapCtx.fillText(pt.label, ar ? pt.px - 5 : pt.px + 5, pt.py + 3); }
-          }
+        }
+        // Reverse order for label priority (selected first)
+        for (const pt of [...ordered].reverse()) {
+          const isSel = pt.id === selectedDestId;
+          if (mapScale === 'LOCAL' && !isSel && pts.length >= 16) continue;
+          const hint = mapScale === 'COSMOS' ? COSMOS_LABEL_HINTS[pt.id] : null;
+          const ar = hint ? (hint.align === 'right') : (pt.px > w - 68);
+          const lx = hint ? pt.px + hint.dx : (ar ? pt.px - 5 : pt.px + 5);
+          const ly = hint ? pt.py + hint.dy : pt.py + 3;
+          const boxX = ar ? lx - pt.label.length * 4.8 : lx;
+          const collides = !isSel && placedBoxes.some((b) => Math.abs(boxX - b.x) < 38 && Math.abs(ly - b.y) < 10);
+          if (collides) continue;
+          placedBoxes.push({ x: boxX, y: ly });
+          mapCtx.fillStyle = isSel ? '#e6f2f5' : 'rgba(206, 228, 235, 0.72)';
+          mapCtx.font = isSel ? '600 9px Segoe UI, sans-serif' : '8.5px Segoe UI, sans-serif';
+          mapCtx.textAlign = ar ? 'right' : 'left';
+          mapCtx.fillText(pt.label, lx, ly);
         }
         mapCtx.textAlign = 'left';
         const camC = universe.getCameraCanonicalPos();
@@ -3903,6 +8994,8 @@
         const res = getDestinationCanonical(selectedDestId), camC = universe.getCameraCanonicalPos();
         if (navDestEl && res) navDestEl.textContent = res.entry.name || selectedDestId;
         if (navDistEl && res) navDistEl.textContent = formatDist(Math.hypot(res.pos.x - camC.x, res.pos.y - camC.y, res.pos.z - camC.z));
+        if (destSelect && selectedDestId && destSelect.value !== selectedDestId && [...destSelect.options].some((o) => o.value === selectedDestId)) destSelect.value = selectedDestId;
+        if (navInspireBtn) navInspireBtn.style.display = selectedDestId === 'the-binary-abyss' ? 'block' : 'none';
         const modeLabel = warpState ? (warpState.phase === 'prep' ? 'WARP PREP' : 'HYPERSPACE') : (cinemaSweep ? 'CINEMA SWEEP' : (orbitState ? 'ORBITING' : (navigation.isFlying() ? 'AUTOPILOT' : 'FREE FLIGHT')));
         if (navModeEl) navModeEl.textContent = modeLabel;
         const bm = document.getElementById('hud-flight-mode'); if (bm) bm.textContent = modeLabel;
@@ -3957,7 +9050,7 @@
             cinemaSweep.timer += dt;
             const res = getDestinationCanonical(cinemaSweep.targetId);
             if (res) {
-              const ang = cinemaSweep.baseAngle + cinemaSweep.timer * 0.14, targR = universe.canonicalToRender(res.pos.x, res.pos.y, res.pos.z);
+              const ang = cinemaSweep.baseAngle + Math.sin(cinemaSweep.timer * 0.72) * 0.22, targR = universe.canonicalToRender(res.pos.x, res.pos.y, res.pos.z);
               camera.position.set(targR.x + Math.cos(ang) * cinemaSweep.radius, targR.y + cinemaSweep.height, targR.z + Math.sin(ang) * cinemaSweep.radius);
               camera.lookAt(targR); navigation.syncCameraEuler();
             }
@@ -4005,8 +9098,8 @@
       const discoveredIds = new Set();
       let activeCategory = 'All', searchQuery = '', showLogOnly = false, currentSelected = null;
 
-      const CATEGORIES = ['All', 'Galaxies', 'Stars', 'Planets', 'Moons', 'Asteroids', 'Comets', 'Black holes', 'Neutron stars', 'Nebulae', 'Wormholes', 'Megastructures', 'Theoretical objects', 'Other discoveries'];
-      const CAT_COLORS = { 'Galaxies': '#fde68a', 'Stars': '#ffd478', 'Planets': '#4de8e0', 'Moons': '#93c5fd', 'Asteroids': '#a89f91', 'Comets': '#67e8f9', 'Black holes': '#b47aff', 'Neutron stars': '#7dd3fc', 'Nebulae': '#f472b6', 'Wormholes': '#2dd4bf', 'Megastructures': '#e8b95a', 'Theoretical objects': '#f472b6', 'Other discoveries': '#94a3b8' };
+      const CATEGORIES = ['All', 'Galaxies', 'Regions', 'Stars', 'Planets', 'Moons', 'Asteroids', 'Comets', 'Black holes', 'Neutron stars', 'Nebulae', 'Wormholes', 'Megastructures', 'Theoretical objects', 'Other discoveries'];
+      const CAT_COLORS = { 'Galaxies': '#fde68a', 'Regions': '#38bdf8', 'Stars': '#ffd478', 'Planets': '#4de8e0', 'Moons': '#93c5fd', 'Asteroids': '#a89f91', 'Comets': '#67e8f9', 'Black holes': '#b47aff', 'Neutron stars': '#7dd3fc', 'Nebulae': '#f472b6', 'Wormholes': '#2dd4bf', 'Megastructures': '#e8b95a', 'Theoretical objects': '#f472b6', 'Other discoveries': '#94a3b8' };
 
       if (!document.getElementById('abyssal-atlas-styles')) {
         const style = document.createElement('style'); style.id = 'abyssal-atlas-styles';
@@ -4098,13 +9191,18 @@
       function formatPhysicalSummary(phys) {
         if (!phys) return '';
         const parts = [];
-        if (phys.distanceMly !== undefined) parts.push(`${phys.distanceMly} Mly`);
-        else if (phys.distanceLy !== undefined) parts.push(`${phys.distanceLy.toLocaleString()} ly`);
-        if (phys.semiMajorAxisAU !== undefined) parts.push(`${phys.semiMajorAxisAU} AU`);
-        if (phys.semiMajorAxisKm !== undefined) parts.push(`${phys.semiMajorAxisKm.toLocaleString()} km`);
-        if (phys.periodDays !== undefined) parts.push(`${phys.periodDays} d`);
-        if (phys.massSolar !== undefined) parts.push(`${phys.massSolar >= 1000 ? phys.massSolar.toExponential(2) : phys.massSolar} M☉`);
-        if (phys.diameterLy !== undefined) parts.push(`Ø ${phys.diameterLy.toLocaleString()} ly`);
+        const fmt = (v) => (typeof v === 'number' && Number.isFinite(v)) ? v.toLocaleString() : String(v);
+        if (phys.distanceMly != null && phys.distanceMly !== '') parts.push(`${fmt(phys.distanceMly)} Mly`);
+        else if (phys.distanceLy != null && phys.distanceLy !== '') parts.push(`${fmt(phys.distanceLy)} ly`);
+        if (phys.semiMajorAxisAU != null && phys.semiMajorAxisAU !== '') parts.push(`${phys.semiMajorAxisAU} AU`);
+        if (phys.semiMajorAxisKm != null && phys.semiMajorAxisKm !== '') parts.push(`${fmt(phys.semiMajorAxisKm)} km`);
+        if (phys.periodDays != null && phys.periodDays !== '') parts.push(`${phys.periodDays} d`);
+        if (typeof phys.massSolar === 'number' && Number.isFinite(phys.massSolar)) {
+          parts.push(`${phys.massSolar >= 1000 ? phys.massSolar.toExponential(2) : phys.massSolar} M☉`);
+        } else if (phys.massSolar != null && phys.massSolar !== '') {
+          parts.push(`${phys.massSolar} M☉`);
+        }
+        if (phys.diameterLy != null && phys.diameterLy !== '') parts.push(`Ø ${fmt(phys.diameterLy)} ly`);
         return parts.join(' · ');
       }
 
@@ -4117,6 +9215,15 @@
         const viewsHtml = Array.isArray(entry.views) && entry.views.length > 0
           ? `<div class="atlas-views">${entry.views.map((v, idx) => `<button class="hud-btn atlas-view-btn" data-vidx="${idx}" style="font-size:9.5px; padding:3px 7px;">${v.label}</button>`).join('')}</div>`
           : '';
+        function inferSourceLink(e) {
+          if (Array.isArray(e.sources) && e.sources.length) return e.sources.map((s) => `<a href="${typeof s === 'string' ? s : s.url}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">${typeof s === 'string' ? 'Reference ↗' : (s.label || 'Source') + ' ↗'}</a>`).join(' · ');
+          if (e.layer !== 'real') return '';
+          if (e.system === 'Solar System') return '<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_ratio.html" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">NASA NSSDCA ↗</a>';
+          if (['Sagittarius A*', 'M87*'].includes(e.name)) return '<a href="https://eventhorizontelescope.org/press-release-april-10-2019" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">EHT Collaboration ↗</a>';
+          if (e.category === 'Galaxies' || e.category === 'Regions') return '<a href="https://science.nasa.gov/universe/galaxies/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">NASA Science ↗</a>';
+          return '<a href="https://exoplanetarchive.ipac.caltech.edu/" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cyan);text-decoration:underline;">NASA Exoplanet Archive ↗</a>';
+        }
+        const sourceHtml = inferSourceLink(entry);
 
         inspectorEl.innerHTML = `
           <div class="detail-title">${entry.name}</div>
@@ -4126,6 +9233,7 @@
           ${physLine ? `<div class="atlas-phys">REAL: ${physLine}</div>` : ''}
           <div class="atlas-coords">UNIVERSE XYZ (${pos.x.toFixed(0)}, ${pos.y.toFixed(0)}, ${pos.z.toFixed(0)})</div>
           ${factsHtml ? `<ul class="detail-facts">${factsHtml}</ul>` : ''}
+          ${sourceHtml ? `<div style="font-size:10px; margin-top:5px; color:var(--text-muted);">Source: ${sourceHtml}</div>` : ''}
           ${viewsHtml}
           <div class="atlas-actions">
             <button class="hud-btn" id="atlas-btn-focus">FOCUS</button>

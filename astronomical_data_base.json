@@ -1,171 +1,4683 @@
 {
-  "schemaVersion": "2.0",
+  "schemaVersion": "3.0",
   "project": "Abyssal Garden",
   "generatedDate": "2026-11-29",
   "coordinateConventions": {
     "solarSystemRenderFormula": "r_render = 10.0 + 26.0 * (AU ^ 0.62)",
     "floatingOrigin": "Float64 canonical universe coordinates rebased dynamically to camera sector",
-    "layers": ["real", "theoretical", "imaginary"]
+    "layers": [
+      "real",
+      "theoretical",
+      "imaginary"
+    ]
   },
   "sources": [
-    { "name": "NASA NSSDCA Planetary Fact Sheets", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_ratio.html" },
-    { "name": "NASA NSSDCA Asteroid Fact Sheet", "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/asteroidfact.html" },
-    { "name": "NASA Solar System Exploration", "url": "https://science.nasa.gov/solar-system/" },
-    { "name": "NASA Exoplanet Archive (Caltech/IPAC)", "url": "https://exoplanetarchive.ipac.caltech.edu/" },
-    { "name": "NASA Exoplanet Catalog - Kepler-16b", "url": "https://science.nasa.gov/exoplanet-catalog/kepler-16-b/" },
-    { "name": "NASA Science - Alpha Centauri", "url": "https://science.nasa.gov/universe/stars/alpha-centauri/" },
-    { "name": "NASA Science - Milky Way & Andromeda", "url": "https://science.nasa.gov/universe/galaxies/andromeda-galaxy-m31/" },
-    { "name": "NASA Science - Messier 87", "url": "https://science.nasa.gov/universe/black-holes/m87/" },
-    { "name": "ESO Press Releases (EHT M87*, Sgr A*, HL Tauri, M33, Magellanic Clouds)", "url": "https://www.eso.org/public/news/eso2208/" },
-    { "name": "Event Horizon Telescope Collaboration", "url": "https://eventhorizontelescope.org/press-release-april-10-2019" },
-    { "name": "LIGO Caltech GW150914", "url": "https://www.ligo.caltech.edu/news/ligo20160211" },
-    { "name": "Morris & Thorne (1988) / DNEG Ray-Traced Wormhole Optics", "url": "https://www.iau.org/public/themes/measuring_the_universe/" }
-  ],
-  "solarSystem": {
-    "canonical": [4200, 120, 2600],
-    "distanceLy": 0,
-    "star": { "id": "sun", "name": "Sun (Sol)", "spectral": "G2V", "teffK": 5778, "massSolar": 1.0, "radiusKm": 696340 },
-    "planets": [
-      { "id": "mercury", "name": "Mercury", "au": 0.387, "periodDays": 88.0, "e": 0.206, "iDeg": 7.0, "tiltDeg": 0.03 },
-      { "id": "venus", "name": "Venus", "au": 0.723, "periodDays": 224.7, "e": 0.007, "iDeg": 3.39, "tiltDeg": 177.3 },
-      { "id": "earth", "name": "Earth", "au": 1.000, "periodDays": 365.25, "e": 0.017, "iDeg": 0.0, "tiltDeg": 23.44, "moons": [{ "id": "moon", "name": "Moon", "km": 384400, "periodDays": 27.322, "e": 0.0549, "iDeg": 5.145 }] },
-      { "id": "mars", "name": "Mars", "au": 1.524, "periodDays": 687.0, "e": 0.094, "iDeg": 1.85, "tiltDeg": 25.19 },
-      { "id": "ceres", "name": "Ceres", "au": 2.77, "periodDays": 1680.0, "e": 0.076, "iDeg": 10.6, "tiltDeg": 4.0, "type": "dwarf" },
-      { "id": "jupiter", "name": "Jupiter", "au": 5.20, "periodDays": 4331.0, "e": 0.049, "iDeg": 1.31, "tiltDeg": 3.13, "moons": [
-        { "id": "io", "name": "Io", "km": 421700, "periodDays": 1.769 },
-        { "id": "europa", "name": "Europa", "km": 671034, "periodDays": 3.551 },
-        { "id": "ganymede", "name": "Ganymede", "km": 1070412, "periodDays": 7.155 },
-        { "id": "callisto", "name": "Callisto", "km": 1882700, "periodDays": 16.689 }
-      ]},
-      { "id": "saturn", "name": "Saturn", "au": 9.57, "periodDays": 10747.0, "e": 0.052, "iDeg": 2.49, "tiltDeg": 26.73, "moons": [
-        { "id": "enceladus", "name": "Enceladus", "km": 238037, "periodDays": 1.37 },
-        { "id": "titan", "name": "Titan", "km": 1221870, "periodDays": 15.95 }
-      ]},
-      { "id": "uranus", "name": "Uranus", "au": 19.17, "periodDays": 30589.0, "e": 0.047, "iDeg": 0.77, "tiltDeg": 97.77 },
-      { "id": "neptune", "name": "Neptune", "au": 30.18, "periodDays": 59800.0, "e": 0.010, "iDeg": 1.77, "tiltDeg": 28.32 },
-      { "id": "pluto", "name": "Pluto", "au": 39.48, "periodDays": 90560.0, "e": 0.249, "iDeg": 17.16, "tiltDeg": 122.5, "type": "dwarf", "moons": [
-        { "id": "charon", "name": "Charon", "km": 19640, "periodDays": 6.387 }
-      ]}
-    ],
-    "belts": [
-      { "id": "solar-asteroid-belt", "name": "Main Asteroid Belt", "innerAU": 2.2, "outerAU": 3.2 },
-      { "id": "kuiper-belt", "name": "Kuiper Belt", "innerAU": 30.0, "outerAU": 50.0 }
-    ]
-  },
-  "realStarAndExoplanetSystems": [
     {
-      "id": "alpha-centauri", "name": "Alpha Centauri", "distanceLy": 4.34, "canonical": [5200, 210, 3400],
-      "binary": { "aAU": 23.5, "e": 0.518, "periodDays": 29187, "star1": { "id": "alpha-centauri-a", "massSolar": 1.10, "spectral": "G2V", "teffK": 5790 }, "star2": { "id": "alpha-centauri-b", "massSolar": 0.91, "spectral": "K1V", "teffK": 5260 } },
-      "companion": { "id": "proxima-centauri", "massSolar": 0.12, "spectral": "M5.5Ve", "teffK": 3042, "distanceLy": 4.24, "planets": [
-        { "id": "proxima-d", "name": "Proxima Centauri d", "au": 0.029, "periodDays": 5.12 },
-        { "id": "proxima-b", "name": "Proxima Centauri b", "au": 0.0485, "periodDays": 11.186 }
-      ]}
+      "name": "NASA NSSDCA Planetary Fact Sheets",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/planetfact_ratio.html"
     },
     {
-      "id": "sirius", "name": "Sirius", "distanceLy": 8.6, "canonical": [3100, -160, 4100],
-      "binary": { "aAU": 19.8, "e": 0.59, "periodDays": 18310, "star1": { "id": "sirius-a", "massSolar": 2.06, "spectral": "A1V", "teffK": 9940 }, "star2": { "id": "sirius-b", "massSolar": 1.00, "spectral": "DA2", "teffK": 25200 } }
+      "name": "NASA Solar System Exploration",
+      "url": "https://science.nasa.gov/solar-system/"
     },
     {
-      "id": "albireo", "name": "Albireo", "distanceLy": 430, "canonical": [7100, 490, 3800],
-      "binary": { "aAU": 400, "e": 0.2, "periodDays": 36500, "star1": { "id": "albireo-a", "massSolar": 5.0, "spectral": "K2II", "teffK": 4270 }, "star2": { "id": "albireo-b", "massSolar": 3.7, "spectral": "B8Ve", "teffK": 13200 } }
+      "name": "NASA Exoplanet Archive (Caltech/IPAC)",
+      "url": "https://exoplanetarchive.ipac.caltech.edu/"
     },
     {
-      "id": "trappist-1", "name": "TRAPPIST-1", "distanceLy": 40.7, "canonical": [6600, -320, 1900],
-      "star": { "id": "trappist-1", "massSolar": 0.0898, "spectral": "M8V", "teffK": 2566 },
-      "planets": [
-        { "id": "trappist-1b", "au": 0.0115, "periodDays": 1.51, "re": 1.12 },
-        { "id": "trappist-1c", "au": 0.0158, "periodDays": 2.42, "re": 1.10 },
-        { "id": "trappist-1d", "au": 0.0223, "periodDays": 4.05, "re": 0.79 },
-        { "id": "trappist-1e", "au": 0.0293, "periodDays": 6.10, "re": 0.92 },
-        { "id": "trappist-1f", "au": 0.0385, "periodDays": 9.21, "re": 1.05 },
-        { "id": "trappist-1g", "au": 0.0468, "periodDays": 12.35, "re": 1.13 },
-        { "id": "trappist-1h", "au": 0.0619, "periodDays": 18.77, "re": 0.77 }
-      ]
+      "name": "ESO Press Releases",
+      "url": "https://www.eso.org/public/news/eso2208/"
     },
     {
-      "id": "55-cancri", "name": "55 Cancri (Copernicus)", "distanceLy": 41.0, "canonical": [5850, -520, 5400],
-      "star": { "id": "55-cancri-a", "massSolar": 0.905, "spectral": "G8V", "teffK": 5196 },
-      "planets": [
-        { "id": "55-cancri-e", "name": "55 Cancri e (Janssen)", "au": 0.0154, "periodDays": 0.737 },
-        { "id": "55-cancri-b", "name": "55 Cancri b (Galileo)", "au": 0.113, "periodDays": 14.65 },
-        { "id": "55-cancri-c", "name": "55 Cancri c (Brahe)", "au": 0.240, "periodDays": 44.4 },
-        { "id": "55-cancri-f", "name": "55 Cancri f (Harriot)", "au": 0.781, "periodDays": 260.0 },
-        { "id": "55-cancri-d", "name": "55 Cancri d (Lipperhey)", "au": 5.74, "periodDays": 4825.0 }
-      ]
+      "name": "Event Horizon Telescope Collaboration",
+      "url": "https://eventhorizontelescope.org/press-release-april-10-2019"
     },
     {
-      "id": "hd-189733", "name": "HD 189733", "distanceLy": 64.5, "canonical": [4800, 620, 7200],
-      "star": { "id": "hd-189733", "massSolar": 0.82, "spectral": "K1.5V", "teffK": 5050 },
-      "planets": [{ "id": "hd-189733b", "name": "HD 189733 b", "au": 0.031, "periodDays": 2.219 }]
-    },
-    {
-      "id": "hr-8799", "name": "HR 8799", "distanceLy": 133, "canonical": [7900, -820, 6700],
-      "star": { "id": "hr-8799", "massSolar": 1.47, "spectral": "F0V", "teffK": 7430 },
-      "planets": [
-        { "id": "hr-8799e", "au": 16.4, "periodDays": 17500 },
-        { "id": "hr-8799d", "au": 27.0, "periodDays": 36500 },
-        { "id": "hr-8799c", "au": 42.0, "periodDays": 69350 },
-        { "id": "hr-8799b", "au": 68.0, "periodDays": 164250 }
-      ]
-    },
-    {
-      "id": "kepler-16", "name": "Kepler-16", "distanceLy": 245, "canonical": [8400, 650, -1400],
-      "binary": { "aAU": 0.224, "e": 0.16, "periodDays": 41.08, "star1": { "id": "kepler-16a", "massSolar": 0.69, "spectral": "K5V", "teffK": 4450 }, "star2": { "id": "kepler-16b-star", "massSolar": 0.20, "spectral": "M3V", "teffK": 3311 } },
-      "planets": [{ "id": "kepler-16b", "name": "Kepler-16b", "au": 0.705, "periodDays": 228.78 }]
-    },
-    {
-      "id": "kepler-47", "name": "Kepler-47", "distanceLy": 3340, "canonical": [11200, 1100, -2900],
-      "binary": { "aAU": 0.081, "e": 0.02, "periodDays": 7.45, "star1": { "id": "kepler-47a", "massSolar": 1.04, "spectral": "G2V", "teffK": 5636 }, "star2": { "id": "kepler-47b-star", "massSolar": 0.36, "spectral": "M3V", "teffK": 3357 } },
-      "planets": [
-        { "id": "kepler-47b", "au": 0.296, "periodDays": 49.5 },
-        { "id": "kepler-47d", "au": 0.699, "periodDays": 187.4 },
-        { "id": "kepler-47c", "au": 0.964, "periodDays": 303.2 }
-      ]
-    },
-    {
-      "id": "kepler-186", "name": "Kepler-186", "distanceLy": 582, "canonical": [9600, -450, 2100],
-      "star": { "id": "kepler-186", "massSolar": 0.54, "spectral": "M1V", "teffK": 3755 },
-      "planets": [{ "id": "kepler-186f", "name": "Kepler-186f", "au": 0.432, "periodDays": 129.9 }]
-    },
-    {
-      "id": "psr-b1257-12", "name": "PSR B1257+12 (Lich)", "distanceLy": 2300, "canonical": [13200, 1450, 3200],
-      "pulsar": { "id": "psr-b1257-12", "periodMs": 6.22, "massSolar": 1.4 },
-      "planets": [
-        { "id": "draugr", "name": "Draugr (PSR B1257+12 b)", "au": 0.19, "periodDays": 25.26 },
-        { "id": "poltergeist", "name": "Poltergeist (PSR B1257+12 c)", "au": 0.36, "periodDays": 66.54 },
-        { "id": "phobetor", "name": "Phobetor (PSR B1257+12 d)", "au": 0.46, "periodDays": 98.2 }
-      ]
+      "name": "LIGO Caltech GW150914",
+      "url": "https://www.ligo.caltech.edu/news/ligo20160211"
     }
   ],
-  "realExtremeAndGalaxies": {
-    "extreme": [
-      { "id": "hl-tauri", "type": "protostar", "distanceLy": 450, "canonical": [9100, 940, 4600] },
-      { "id": "betelgeuse", "type": "red-supergiant", "distanceLy": 600, "canonical": [10200, -680, 5200] },
-      { "id": "rigel", "type": "blue-supergiant", "distanceLy": 860, "canonical": [11400, -920, 6100] },
-      { "id": "crab-pulsar", "type": "pulsar-nebula", "distanceLy": 6500, "canonical": [14500, 1200, 6800] },
-      { "id": "cygnus-x1", "type": "xray-binary-bh", "distanceLy": 7200, "canonical": [15800, 820, -4500], "bhMassSolar": 21.2, "starMassSolar": 40.0, "periodDays": 5.6, "au": 0.2 },
-      { "id": "wr-124", "type": "wolf-rayet", "distanceLy": 15000, "canonical": [19200, 1450, -8200] },
-      { "id": "sagittarius-a-star", "type": "smbh", "distanceLy": 27000, "massSolar": 4300000, "canonical": [24000, -300, -18000] },
-      { "id": "sgr-1806-20", "type": "magnetar", "distanceLy": 46000, "canonical": [28500, -520, -21400] }
-    ],
-    "galaxies": [
-      { "id": "milky-way", "name": "Milky Way", "morphology": "SBbc", "diameterLy": 105000, "canonical": [24000, -300, -18000] },
-      { "id": "lmc", "name": "Large Magellanic Cloud", "morphology": "SB(s)m", "distanceLy": 163000, "diameterLy": 32200, "canonical": [-95000, -82000, 105000] },
-      { "id": "smc", "name": "Small Magellanic Cloud", "morphology": "SB(s)m pec", "distanceLy": 200000, "diameterLy": 18900, "canonical": [-128000, -96000, 126000] },
-      { "id": "andromeda-m31", "name": "Andromeda Galaxy (M31)", "morphology": "SAB(s)b", "distanceMly": 2.54, "diameterLy": 152000, "canonical": [420000, 140000, -680000] },
-      { "id": "triangulum-m33", "name": "Triangulum Galaxy (M33)", "morphology": "SA(s)cd", "distanceMly": 2.73, "diameterLy": 60000, "canonical": [540000, 65000, -760000] },
-      { "id": "centaurus-a", "name": "Centaurus A (NGC 5128)", "morphology": "S0/pec Active Radio", "distanceMly": 12.0, "diameterLy": 100000, "canonical": [-480000, -220000, -880000] },
-      { "id": "sombrero-m104", "name": "Sombrero Galaxy (M104)", "morphology": "SA(s)a Edge-On Bulge", "distanceMly": 31.0, "diameterLy": 100000, "canonical": [880000, -180000, -1450000] },
-      { "id": "whirlpool-m51", "name": "Whirlpool Galaxy (M51 + NGC 5195)", "morphology": "SA(s)bc pec Interacting", "distanceMly": 31.0, "diameterLy": 77000, "canonical": [1180000, 290000, -1620000] },
-      { "id": "messier-87", "name": "Messier 87 (Virgo A)", "morphology": "E+0-1 pec + Jet", "distanceMly": 54.5, "diameterLy": 126000, "canonical": [-1400000, -350000, -2400000] },
-      { "id": "hoags-object", "name": "Hoag's Object", "morphology": "Ring Galaxy (RP)E0", "distanceMly": 600.0, "diameterLy": 120000, "canonical": [1950000, 480000, -2950000] }
-    ]
-  },
-  "theoreticalSystems": [
-    { "id": "morris-thorne-throat", "name": "Morris-Thorne Spacetime Throat", "type": "Spherical Traversable Wormhole", "canonical": [14600, -950, -13500] },
-    { "id": "gargantua-blanet-system", "name": "Gargantua-Class Relativistic Horizon", "type": "Kerr SMBH + ISCO Blanets", "canonical": [-18500, 1400, -19800] },
-    { "id": "the-seam", "name": "The Seam", "type": "Einstein-Rosen Funnel", "canonical": [-1300, 300, 500] },
-    { "id": "counter-sink", "name": "Counter-Sink", "type": "White Hole", "canonical": [2200, 300, -900] },
-    { "id": "the-cold-threshold", "name": "The Cold Threshold", "type": "Tidal Disruption Event", "canonical": [32000, 4200, 16500] }
+  "notes": "Unified runtime catalog (140 objects) synced between astronomical_data_base.json and #abyssal-data-base in index.html.",
+  "objects": [
+    {
+      "facts": [
+        "Spectral class: G2V (Surface 5,778 K)",
+        "Distance baseline: 0.00 ly",
+        "Planetary render scale: r = 10 + 26 * AU^0.62"
+      ],
+      "tags": [
+        "star",
+        "sun",
+        "sol",
+        "solar system",
+        "real"
+      ],
+      "description": "Our home G2V yellow dwarf star with convective photosphere granulation, quadratic limb darkening, magnetic sunspots, and coronal streamers.",
+      "type": "G2V Yellow Main-Sequence Star",
+      "layer": "real",
+      "id": "sun",
+      "name": "Sun (Sol)",
+      "category": "Stars",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 0,
+        "massSolar": 1,
+        "radiusKm": 696340,
+        "spectral": "G2V (5,778 K)"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 36,
+      "viewOffset": [
+        0.28,
+        0.34,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.387 AU (rendered 24.4 u)",
+        "Period: 88.0 d · Eccentricity: 0.206 · Inclination: 7.0°"
+      ],
+      "tags": [
+        "solar system",
+        "mercury",
+        "rocky",
+        "real"
+      ],
+      "description": "Innermost heavily cratered rocky world in an eccentric 88-day orbit.",
+      "type": "Terrestrial Planet",
+      "layer": "real",
+      "id": "mercury",
+      "name": "Mercury",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.387,
+        "periodDays": 88,
+        "eccentricity": 0.206,
+        "inclinationDeg": 7
+      },
+      "localOffset": [
+        13.911161460852318,
+        1.4948526754071276,
+        13.940182822673005
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.723 AU (rendered 31.3 u)",
+        "Period: 224.7 d · Axial tilt: 177.3° (retrograde)"
+      ],
+      "tags": [
+        "solar system",
+        "venus",
+        "rocky",
+        "real"
+      ],
+      "description": "Wrapped in dense yellowish sulfuric-acid clouds spinning retrograde at 177.3°.",
+      "type": "Cloud-Shrouded Terrestrial Planet",
+      "layer": "real",
+      "id": "venus",
+      "name": "Venus",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.723,
+        "periodDays": 224.7,
+        "eccentricity": 0.007,
+        "inclinationDeg": 3.39
+      },
+      "localOffset": [
+        -20.41005643680423,
+        -0.18796929096204962,
+        -23.776638184464034
+      ],
+      "viewDistance": 7.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 1.000 AU (rendered 36.0 u)",
+        "Period: 365.25 d · Tilt: 23.44°"
+      ],
+      "tags": [
+        "solar system",
+        "earth",
+        "ocean",
+        "real"
+      ],
+      "description": "Living ocean world with blue seas, continents, polar caps, swirling clouds, and Moon.",
+      "type": "Terrestrial Ocean World",
+      "layer": "real",
+      "id": "earth",
+      "name": "Earth",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 1,
+        "periodDays": 365.25,
+        "eccentricity": 0.017,
+        "inclinationDeg": 0
+      },
+      "localOffset": [
+        33.20339727247962,
+        0,
+        15.42397709871888
+      ],
+      "viewDistance": 8.5,
+      "viewOffset": [
+        0.62,
+        0.24,
+        0.74
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 1.524 AU (rendered 43.7 u)",
+        "Period: 687.0 d · Eccentricity: 0.094"
+      ],
+      "tags": [
+        "solar system",
+        "mars",
+        "rocky",
+        "real"
+      ],
+      "description": "Iron-oxide Red Planet marked by canyons and white polar ice caps.",
+      "type": "Desert Terrestrial Planet",
+      "layer": "real",
+      "id": "mars",
+      "name": "Mars",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 1.524,
+        "periodDays": 687,
+        "eccentricity": 0.094,
+        "inclinationDeg": 1.85
+      },
+      "localOffset": [
+        -44.43790843920203,
+        1.347397021866779,
+        6.86805748734589
+      ],
+      "viewDistance": 6.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 2.77 AU (rendered 58.9 u)",
+        "Period: 4.60 yr (1,680 d) · Inclination: 10.6°"
+      ],
+      "tags": [
+        "solar system",
+        "ceres",
+        "rocky",
+        "real"
+      ],
+      "description": "Largest object in the Main Asteroid Belt with bright carbonate salt deposits.",
+      "type": "Main-Belt Dwarf Planet",
+      "layer": "real",
+      "id": "ceres",
+      "name": "Ceres",
+      "category": "Other discoveries",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 2.77,
+        "periodDays": 1680,
+        "eccentricity": 0.076,
+        "inclinationDeg": 10.6
+      },
+      "localOffset": [
+        35.63947907450836,
+        -10.70219019004458,
+        -50.33674608633923
+      ],
+      "viewDistance": 5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 5.20 AU (rendered 82.3 u)",
+        "Period: 11.86 yr (4,331 d) · 4:2:1 Galilean resonance"
+      ],
+      "tags": [
+        "solar system",
+        "jupiter",
+        "gas",
+        "real"
+      ],
+      "description": "Largest Solar System planet with zonal cloud belts, Great Red Spot, and Galilean moons.",
+      "type": "Gas Giant",
+      "layer": "real",
+      "id": "jupiter",
+      "name": "Jupiter",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 5.2,
+        "periodDays": 4331,
+        "eccentricity": 0.049,
+        "inclinationDeg": 1.31
+      },
+      "localOffset": [
+        -14.437629646869693,
+        1.8016983200342753,
+        78.21661147919728
+      ],
+      "viewDistance": 25,
+      "viewOffset": [
+        0.46,
+        0.2,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 9.57 AU (rendered 115.6 u)",
+        "Period: 29.45 yr (10,747 d) · Tilt: 26.73°"
+      ],
+      "tags": [
+        "solar system",
+        "saturn",
+        "gas",
+        "real"
+      ],
+      "description": "Golden gas giant crowned by icy rings split by the Cassini Division.",
+      "type": "Ringed Gas Giant",
+      "layer": "real",
+      "id": "saturn",
+      "name": "Saturn",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 9.57,
+        "periodDays": 10747,
+        "eccentricity": 0.052,
+        "inclinationDeg": 2.49
+      },
+      "localOffset": [
+        119.47273152026736,
+        -5.118375542875571,
+        -20.455030255374737
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.55,
+        0.34,
+        0.76
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 19.17 AU (rendered 172.5 u)",
+        "Period: 84.02 yr · Axial tilt: 97.77°"
+      ],
+      "tags": [
+        "solar system",
+        "uranus",
+        "gas",
+        "real"
+      ],
+      "description": "Pale cyan ice giant rolling sideways at 97.8° axial tilt with faint vertical rings.",
+      "type": "Ice Giant",
+      "layer": "real",
+      "id": "uranus",
+      "name": "Uranus",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 19.17,
+        "periodDays": 30589,
+        "eccentricity": 0.047,
+        "inclinationDeg": 0.77
+      },
+      "localOffset": [
+        -136.7518285304626,
+        1.6635393808645154,
+        111.57815410307849
+      ],
+      "viewDistance": 16,
+      "viewOffset": [
+        0.65,
+        0.32,
+        0.69
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 30.18 AU (rendered 225.2 u)",
+        "Period: 164.79 yr (59,800 d)"
+      ],
+      "tags": [
+        "solar system",
+        "neptune",
+        "gas",
+        "real"
+      ],
+      "description": "Deep-cobalt outer ice giant swept by bright methane cirrus clouds.",
+      "type": "Ice Giant",
+      "layer": "real",
+      "id": "neptune",
+      "name": "Neptune",
+      "category": "Planets",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 30.18,
+        "periodDays": 59800,
+        "eccentricity": 0.01,
+        "inclinationDeg": 1.77
+      },
+      "localOffset": [
+        152.43917188825353,
+        -0.5680478408545382,
+        -163.0957285237816
+      ],
+      "viewDistance": 15,
+      "viewOffset": [
+        0.48,
+        0.25,
+        0.84
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 39.48 AU (rendered 263.8 u)",
+        "Period: 247.9 yr · Eccentricity: 0.249 · Tilt/Inc: 17.16°"
+      ],
+      "tags": [
+        "solar system",
+        "pluto",
+        "ice",
+        "real"
+      ],
+      "description": "Kuiper Belt dwarf planet with bright nitrogen-ice basin and dark tholin plains.",
+      "type": "Kuiper Belt Dwarf Planet",
+      "layer": "real",
+      "id": "pluto",
+      "name": "Pluto",
+      "category": "Other discoveries",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 39.48,
+        "periodDays": 90560,
+        "eccentricity": 0.249,
+        "inclinationDeg": 17.16
+      },
+      "localOffset": [
+        -231.7700755030308,
+        51.50851859471229,
+        75.25742553536178
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.28,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 384,400 km · Period: 27.322 d"
+      ],
+      "tags": [
+        "moon",
+        "earth",
+        "solar system",
+        "real"
+      ],
+      "description": "Earth’s cratered natural satellite.",
+      "type": "Natural Satellite",
+      "layer": "real",
+      "id": "moon",
+      "name": "Moon (Luna)",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 384400,
+        "periodDays": 27.322
+      },
+      "localOffset": [
+        -0.5542075846512486,
+        0.4000679303388651,
+        4.421284708795224
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 421,700 km · 1.769 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "io",
+      "name": "Io",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 421700,
+        "periodDays": 1.769
+      },
+      "localOffset": [
+        7.216230212645063,
+        0,
+        1.462802282644036
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 671,034 km · 3.551 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "europa",
+      "name": "Europa",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 671034,
+        "periodDays": 3.551
+      },
+      "localOffset": [
+        -1.9929202236542862,
+        0.2879506583270815,
+        9.386651559226802
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 1,070,412 km · 7.155 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "ganymede",
+      "name": "Ganymede",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1070412,
+        "periodDays": 7.155
+      },
+      "localOffset": [
+        -12.020420533301303,
+        0.0005799166696946656,
+        -2.4169420737741762
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Jupiter · 1,882,700 km · 16.689 d"
+      ],
+      "tags": [
+        "moon",
+        "jupiter",
+        "galilean",
+        "real"
+      ],
+      "description": "Galilean moon of Jupiter.",
+      "type": "Galilean Moon",
+      "layer": "real",
+      "id": "callisto",
+      "name": "Callisto",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1882700,
+        "periodDays": 16.689
+      },
+      "localOffset": [
+        4.21788327187477,
+        -0.46034895292848277,
+        -14.797359294511033
+      ],
+      "viewDistance": 4.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "238,037 km · 1.37 d"
+      ],
+      "tags": [
+        "moon",
+        "saturn",
+        "real"
+      ],
+      "description": "Icy Saturnian moon venting water plumes.",
+      "type": "Cryovolcanic Ice Moon",
+      "layer": "real",
+      "id": "enceladus",
+      "name": "Enceladus",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 238037,
+        "periodDays": 1.37
+      },
+      "localOffset": [
+        8.688659833157837,
+        0.09068078120868284,
+        9.067775849582441
+      ],
+      "viewDistance": 4.2,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "1,221,870 km · 15.95 d"
+      ],
+      "tags": [
+        "moon",
+        "saturn",
+        "titan",
+        "real"
+      ],
+      "description": "Saturn’s largest moon with dense nitrogen-methane haze.",
+      "type": "Atmosphere-Rich Moon",
+      "layer": "real",
+      "id": "titan",
+      "name": "Titan",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 1221870,
+        "periodDays": 15.95
+      },
+      "localOffset": [
+        -15.614896784383216,
+        -0.027649741597165822,
+        -6.277181219715674
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "19,640 km · 6.387 d"
+      ],
+      "tags": [
+        "moon",
+        "pluto",
+        "charon",
+        "real"
+      ],
+      "description": "Pluto’s mutually tidally locked companion.",
+      "type": "Binary Dwarf Moon",
+      "layer": "real",
+      "id": "charon",
+      "name": "Charon",
+      "category": "Moons",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisKm": 19640,
+        "periodDays": 6.387
+      },
+      "localOffset": [
+        2.5476325722096056,
+        0.005166329072963958,
+        0.5166156860846776
+      ],
+      "viewDistance": 4,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.34 ly · Mass: 1.10 M☉",
+        "Binary semi-major axis: 23.5 AU (e = 0.518)"
+      ],
+      "tags": [
+        "star",
+        "alpha centauri",
+        "binary",
+        "real"
+      ],
+      "description": "Sun-like G2V primary of the nearest star system, orbiting Alpha Centauri B every 79.9 years.",
+      "type": "G2V Solar-Type Primary",
+      "layer": "real",
+      "id": "alpha-centauri-a",
+      "name": "Alpha Centauri A",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.34,
+        "massSolar": 1.1,
+        "binarySeparationAU": 23.5,
+        "periodYears": 79.9
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 44,
+      "viewOffset": [
+        0.25,
+        0.52,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.34 ly · Mass: 0.91 M☉",
+        "79.9-year eccentric binary"
+      ],
+      "tags": [
+        "star",
+        "alpha centauri",
+        "binary",
+        "real"
+      ],
+      "description": "K1V companion star orbiting the shared Alpha Centauri AB barycenter.",
+      "type": "K1V Orange Main-Sequence Companion",
+      "layer": "real",
+      "id": "alpha-centauri-b",
+      "name": "Alpha Centauri B",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.34,
+        "massSolar": 0.91,
+        "binarySeparationAU": 23.5,
+        "periodYears": 79.9
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 38,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 4.24 ly · ~8,700–13,000 AU from AB"
+      ],
+      "tags": [
+        "star",
+        "red dwarf",
+        "proxima",
+        "real"
+      ],
+      "description": "Closest star to the Sun (4.24 ly), hosting Proxima d and habitable-zone Proxima b.",
+      "type": "M5.5Ve Red Flare Dwarf",
+      "layer": "real",
+      "id": "proxima-centauri",
+      "name": "Proxima Centauri",
+      "category": "Stars",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 4.24,
+        "massSolar": 0.12
+      },
+      "localOffset": [
+        160,
+        28,
+        -90
+      ],
+      "viewDistance": 22,
+      "viewOffset": [
+        0.35,
+        0.48,
+        0.8
+      ]
+    },
+    {
+      "facts": [
+        "0.029 AU · 5.12 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "proxima",
+        "real"
+      ],
+      "description": "Sub-Earth world orbiting Proxima every 5.12 days.",
+      "type": "Sub-Earth Exoplanet",
+      "layer": "real",
+      "id": "proxima-d",
+      "name": "Proxima Centauri d",
+      "category": "Planets",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.029,
+        "periodDays": 5.12
+      },
+      "localOffset": [
+        2.943819869514549,
+        0.12302599608952201,
+        6.27972668139545
+      ],
+      "viewDistance": 6,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0485 AU · 11.19 d · >=1.07 M⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "proxima",
+        "habitable zone",
+        "real"
+      ],
+      "description": "Nearest habitable-zone exoplanet to Earth (4.24 ly).",
+      "type": "Habitable-Zone Exoplanet",
+      "layer": "real",
+      "id": "proxima-b",
+      "name": "Proxima Centauri b",
+      "category": "Planets",
+      "system": "Alpha Centauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.0485,
+        "periodDays": 11.186
+      },
+      "localOffset": [
+        -9.397969423049263,
+        -0.04539757392588082,
+        -7.720302207882515
+      ],
+      "viewDistance": 7.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "8.6 ly · 2.06 M☉ · Eccentricity 0.59"
+      ],
+      "tags": [
+        "star",
+        "sirius",
+        "binary",
+        "real"
+      ],
+      "description": "Brightest star in Earth’s night sky orbiting white dwarf Sirius B every 50.1 years.",
+      "type": "A1V Blue-White Star",
+      "layer": "real",
+      "id": "sirius-a",
+      "name": "Sirius A",
+      "category": "Stars",
+      "system": "Sirius System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 8.6,
+        "massSolar": 2.06,
+        "semiMajorAxisAU": 19.8,
+        "periodYears": 50.1
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 46,
+      "viewOffset": [
+        0.3,
+        0.5,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~1.00 M☉ · ~25,200 K DA2 White Dwarf"
+      ],
+      "tags": [
+        "star",
+        "white dwarf",
+        "sirius",
+        "real"
+      ],
+      "description": "Earth-sized degenerate white dwarf with ~1.0 solar mass.",
+      "type": "DA2 White Dwarf",
+      "layer": "real",
+      "id": "sirius-b",
+      "name": "Sirius B",
+      "category": "Stars",
+      "system": "Sirius System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 8.6,
+        "massSolar": 1,
+        "semiMajorAxisAU": 19.8,
+        "periodYears": 50.1
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 16,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "Distance: ~430 light-years (Cygnus)",
+        "Golden giant + sapphire companion"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "albireo",
+        "contrast",
+        "real"
+      ],
+      "description": "Golden-amber K2II bright giant famous for its jewel-like color contrast with blue companion Albireo B.",
+      "type": "K2II Amber Bright Giant",
+      "layer": "real",
+      "id": "albireo-a",
+      "name": "Albireo A",
+      "category": "Stars",
+      "system": "Albireo",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 430,
+        "massSolar": 5
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 52,
+      "viewOffset": [
+        0.32,
+        0.45,
+        0.83
+      ]
+    },
+    {
+      "facts": [
+        "Spectral class: B8Ve (~13,200 K)"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "albireo",
+        "blue star",
+        "real"
+      ],
+      "description": "Rapidly spinning sapphire-blue B8Ve star paired across from amber Albireo A.",
+      "type": "B8Ve Sapphire Blue Star",
+      "layer": "real",
+      "id": "albireo-b",
+      "name": "Albireo B",
+      "category": "Stars",
+      "system": "Albireo",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 430,
+        "massSolar": 3.7
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 46,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "40.7 ly · All 7 planets orbit inside 0.062 AU"
+      ],
+      "tags": [
+        "star",
+        "trappist-1",
+        "exoplanets",
+        "real"
+      ],
+      "description": "Ultra-cool red dwarf hosting 7 compact Earth-sized rocky worlds locked in a 24:15:9:6:4:3:2 resonant chain.",
+      "type": "M8V Ultra-Cool Red Dwarf",
+      "layer": "real",
+      "id": "trappist-1",
+      "name": "TRAPPIST-1",
+      "category": "Stars",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 40.7,
+        "massSolar": 0.0898
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 38,
+      "viewOffset": [
+        0.35,
+        0.58,
+        0.73
+      ]
+    },
+    {
+      "facts": [
+        "0.0115 AU · 1.51 d · 1.12 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1b (0.0115 AU, 1.51 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1b",
+      "name": "TRAPPIST-1b",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0115,
+        "periodDays": 1.51
+      },
+      "localOffset": [
+        7.122050160511572,
+        0.02221536481810827,
+        2.202937354697834
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0158 AU · 2.42 d · 1.1 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1c (0.0158 AU, 2.42 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1c",
+      "name": "TRAPPIST-1c",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0158,
+        "periodDays": 2.42
+      },
+      "localOffset": [
+        1.6214383003271693,
+        0.14745140463681028,
+        10.041395250826577
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0223 AU · 4.05 d · 0.79 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1d (0.0223 AU, 4.05 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1d",
+      "name": "TRAPPIST-1d",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0223,
+        "periodDays": 4.05
+      },
+      "localOffset": [
+        -11.849654897341617,
+        0.09960925528380318,
+        5.484527222215865
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0293 AU · 6.1 d · 0.92 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1e (0.0293 AU, 6.1 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1e",
+      "name": "TRAPPIST-1e",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0293,
+        "periodDays": 6.1
+      },
+      "localOffset": [
+        -12.767782014764732,
+        -0.12701423501288928,
+        -9.790543827159237
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0385 AU · 9.21 d · 1.05 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1f (0.0385 AU, 9.21 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1f",
+      "name": "TRAPPIST-1f",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0385,
+        "periodDays": 9.21
+      },
+      "localOffset": [
+        5.225397999800418,
+        -0.28359108390206916,
+        -18.47528441516872
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0468 AU · 12.35 d · 1.13 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1g (0.0468 AU, 12.35 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1g",
+      "name": "TRAPPIST-1g",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0468,
+        "periodDays": 12.35
+      },
+      "localOffset": [
+        19.83815210427732,
+        -0.18827647847753012,
+        -10.623386011493603
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.0619 AU · 18.77 d · 0.77 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "trappist-1",
+        "real"
+      ],
+      "description": "TRAPPIST-1h (0.0619 AU, 18.77 d).",
+      "type": "Compact Resonant Exoplanet",
+      "layer": "real",
+      "id": "trappist-1h",
+      "name": "TRAPPIST-1h",
+      "category": "Planets",
+      "system": "TRAPPIST-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "semiMajorAxisAU": 0.0619,
+        "periodDays": 18.77
+      },
+      "localOffset": [
+        11.766562553048383,
+        0.33491842357013923,
+        23.618912613025554
+      ],
+      "viewDistance": 5.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Distance: 41.0 light-years · 5 confirmed planets"
+      ],
+      "tags": [
+        "star",
+        "55 cancri",
+        "exoplanets",
+        "real"
+      ],
+      "description": "Host of 5 confirmed exoplanets including ultra-short-period lava world 55 Cancri e (Janssen).",
+      "type": "G8V Yellow-Orange Dwarf",
+      "layer": "real",
+      "id": "55-cancri-a",
+      "name": "55 Cancri A (Copernicus)",
+      "category": "Stars",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 41,
+        "massSolar": 0.905
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 44,
+      "viewOffset": [
+        0.32,
+        0.48,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.0154 AU · Period: 0.737 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Tidally locked super-Earth skimming its star every 17.7 hours with molten magma oceans.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-e",
+      "name": "55 Cancri e (Janssen)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.0154,
+        "periodDays": 0.737
+      },
+      "localOffset": [
+        -0.49734612268457346,
+        -0.30849367875569533,
+        -10.589938642248772
+      ],
+      "viewDistance": 5.25,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.113 AU · Period: 14.65 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Hot Jupiter orbiting in just 14.65 days.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-b",
+      "name": "55 Cancri b (Galileo)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.113,
+        "periodDays": 14.65
+      },
+      "localOffset": [
+        5.541911025761345,
+        0.4468867770896546,
+        16.318038879667768
+      ],
+      "viewDistance": 11.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.24 AU · Period: 44.4 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Warm gas giant in 44.4-day orbit.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-c",
+      "name": "55 Cancri c (Brahe)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.24,
+        "periodDays": 44.4
+      },
+      "localOffset": [
+        -16.267404878710714,
+        -0.45951156935889564,
+        -18.92146082811196
+      ],
+      "viewDistance": 9,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 0.781 AU · Period: 260 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Temperate gas giant orbiting near the habitable zone.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-f",
+      "name": "55 Cancri f (Harriot)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.781,
+        "periodDays": 260
+      },
+      "localOffset": [
+        -13.677702279629461,
+        1.0259663032987336,
+        32.111365952884064
+      ],
+      "viewDistance": 9.5,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Semi-major axis: 5.74 AU · Period: 4825 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "55 cancri",
+        "real"
+      ],
+      "description": "Massive Jupiter-analog outer giant on a 13.1-year orbit.",
+      "type": "Exoplanet",
+      "layer": "real",
+      "id": "55-cancri-d",
+      "name": "55 Cancri d (Lipperhey)",
+      "category": "Planets",
+      "system": "55 Cancri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 5.74,
+        "periodDays": 4825
+      },
+      "localOffset": [
+        60.1117179725613,
+        -0.08412679419700869,
+        9.32484571391981
+      ],
+      "viewDistance": 19,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "64.5 ly · Hosts HD 189733 b"
+      ],
+      "tags": [
+        "star",
+        "hd 189733",
+        "real"
+      ],
+      "description": "Active K-dwarf orbited tightly by deep cobalt-blue hot Jupiter HD 189733 b.",
+      "type": "K1.5V Orange Dwarf",
+      "layer": "real",
+      "id": "hd-189733",
+      "name": "HD 189733",
+      "category": "Stars",
+      "system": "HD 189733",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 64.5,
+        "massSolar": 0.82
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.031 AU · 2.22 d · Measured deep-blue silicate haze"
+      ],
+      "tags": [
+        "exoplanet",
+        "hot jupiter",
+        "hd 189733b",
+        "real"
+      ],
+      "description": "Deep cobalt-blue exoplanet swept by 5,400 mph silicate winds raining molten glass sideways.",
+      "type": "Cobalt Hot Jupiter",
+      "layer": "real",
+      "id": "hd-189733b",
+      "name": "HD 189733 b",
+      "category": "Planets",
+      "system": "HD 189733",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.031,
+        "periodDays": 2.219
+      },
+      "localOffset": [
+        7.468451556671637,
+        0.23610321097961323,
+        11.803586485598627
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "50.6 ly · 1995 landmark discovery"
+      ],
+      "tags": [
+        "star",
+        "51 pegasi",
+        "real"
+      ],
+      "description": "First Sun-like star found to host an exoplanet (51 Pegasi b / Dimidium, 1995 Nobel discovery).",
+      "type": "G2IV Subgiant Star",
+      "layer": "real",
+      "id": "51-pegasi",
+      "name": "51 Pegasi (Helvetios)",
+      "category": "Stars",
+      "system": "51 Pegasi",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 50.6,
+        "massSolar": 1.12
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.052 AU · 4.23 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "51 pegasi b",
+        "real"
+      ],
+      "description": "Historic first exoplanet confirmed around a main-sequence star.",
+      "type": "Hot Jupiter",
+      "layer": "real",
+      "id": "51-pegasi-b",
+      "name": "51 Pegasi b (Dimidium)",
+      "category": "Planets",
+      "system": "51 Pegasi",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.052,
+        "periodDays": 4.23
+      },
+      "localOffset": [
+        -8.616976452112326,
+        0.28338471485691824,
+        14.167346461032107
+      ],
+      "viewDistance": 13,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "133 ly · Famous Keck/Gemini direct-imaging orbital movie"
+      ],
+      "tags": [
+        "star",
+        "hr 8799",
+        "direct imaging",
+        "real"
+      ],
+      "description": "Young F0V star hosting four massive directly imaged outer gas giants orbiting in wide resonance.",
+      "type": "F0V Young Variable Star",
+      "layer": "real",
+      "id": "hr-8799",
+      "name": "HR 8799",
+      "category": "Stars",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 133,
+        "massSolar": 1.47
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 95,
+      "viewOffset": [
+        0.25,
+        0.72,
+        0.64
+      ]
+    },
+    {
+      "facts": [
+        "16.4 AU · ~48 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 16.4 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799e",
+      "name": "HR 8799 e",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 16.4,
+        "periodDays": 17500
+      },
+      "localOffset": [
+        13.778993148456431,
+        0.6832954989629242,
+        18.555232556320508
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "27 AU · ~100 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 27 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799d",
+      "name": "HR 8799 d",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 27,
+        "periodDays": 36500
+      },
+      "localOffset": [
+        -30.833910040261884,
+        1.4003478182456195,
+        19.75384599181819
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "42 AU · ~190 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 42 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799c",
+      "name": "HR 8799 c",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 42,
+        "periodDays": 69350
+      },
+      "localOffset": [
+        -31.210545891950705,
+        -1.5140364310402483,
+        -41.324536323076806
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "68 AU · ~450 yr"
+      ],
+      "tags": [
+        "exoplanet",
+        "hr 8799",
+        "real"
+      ],
+      "description": "Young incandescent super-Jupiter directly imaged orbiting HR 8799 at 68 AU.",
+      "type": "Directly Imaged Super-Jupiter",
+      "layer": "real",
+      "id": "hr-8799b",
+      "name": "HR 8799 b",
+      "category": "Planets",
+      "system": "HR 8799",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 68,
+        "periodDays": 164250
+      },
+      "localOffset": [
+        51.51767951408371,
+        -3.093685863183033,
+        -48.77614586136457
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~245 ly · 0.69 M☉ · Binary period 41.08 d"
+      ],
+      "tags": [
+        "star",
+        "kepler-16",
+        "binary",
+        "real"
+      ],
+      "description": "K-type primary of Kepler-16, orbited by Tatooine-like circumbinary world Kepler-16b.",
+      "type": "K-Type Orange Dwarf",
+      "layer": "real",
+      "id": "kepler-16a",
+      "name": "Kepler-16A",
+      "category": "Stars",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 245,
+        "massSolar": 0.69,
+        "binarySemiMajorAxisAU": 0.224,
+        "periodDays": 41.08
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.4,
+        0.38,
+        0.83
+      ]
+    },
+    {
+      "facts": [
+        "0.20 M☉ · 41.08 d"
+      ],
+      "tags": [
+        "star",
+        "kepler-16",
+        "binary",
+        "real"
+      ],
+      "description": "Low-mass red dwarf companion swinging around Kepler-16A.",
+      "type": "M-Type Red Dwarf Companion",
+      "layer": "real",
+      "id": "kepler-16b-star",
+      "name": "Kepler-16B",
+      "category": "Stars",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 245,
+        "massSolar": 0.2
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 24,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.705 AU · 228.78 d · ~0.33 MJ"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-16",
+        "real"
+      ],
+      "description": "Saturn-mass circumbinary planet orbiting two revolving suns.",
+      "type": "Circumbinary Gas Giant",
+      "layer": "real",
+      "id": "kepler-16b",
+      "name": "Kepler-16b",
+      "category": "Planets",
+      "system": "Kepler-16",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.705,
+        "periodDays": 228.78
+      },
+      "localOffset": [
+        -37.52635386423238,
+        0.3164109612376222,
+        -6.507091863187513
+      ],
+      "viewDistance": 15,
+      "viewOffset": [
+        0.42,
+        0.28,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "~3,340 ly · Binary period: 7.45 d · 3 circumbinary planets"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "kepler-47",
+        "circumbinary",
+        "real"
+      ],
+      "description": "Sun-like primary locked in a 7.45-day binary with Kepler-47B, orbited by three circumbinary planets.",
+      "type": "G2V Solar-Type Primary",
+      "layer": "real",
+      "id": "kepler-47a",
+      "name": "Kepler-47A",
+      "category": "Stars",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 3340,
+        "massSolar": 1.04,
+        "binarySemiMajorAxisAU": 0.081,
+        "periodDays": 7.45
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 56,
+      "viewOffset": [
+        0.32,
+        0.55,
+        0.77
+      ]
+    },
+    {
+      "facts": [
+        "0.36 M☉ · 0.081 AU binary separation"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Dim red dwarf companion orbiting Kepler-47A every 7.45 days.",
+      "type": "M3V Red Dwarf Companion",
+      "layer": "real",
+      "id": "kepler-47b-star",
+      "name": "Kepler-47B",
+      "category": "Stars",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 3340,
+        "massSolar": 0.36
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 30,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.296 AU · 49.5 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.296 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47b",
+      "name": "Kepler-47b",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.296,
+        "periodDays": 49.5
+      },
+      "localOffset": [
+        -16.381830129301992,
+        -0.3530269947218058,
+        -15.32406428042168
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.699 AU · 187.4 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.699 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47d",
+      "name": "Kepler-47d",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.699,
+        "periodDays": 187.4
+      },
+      "localOffset": [
+        30.92435278918652,
+        -0.6438096450690406,
+        -15.62155356767379
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.964 AU · 303.2 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "circumbinary",
+        "kepler-47",
+        "real"
+      ],
+      "description": "Circumbinary planet orbiting both Kepler-47 stars at 0.964 AU.",
+      "type": "Circumbinary Exoplanet",
+      "layer": "real",
+      "id": "kepler-47c",
+      "name": "Kepler-47c",
+      "category": "Planets",
+      "system": "Kepler-47",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.964,
+        "periodDays": 303.2
+      },
+      "localOffset": [
+        1.0356455568788654,
+        1.387800812844858,
+        47.396677240022065
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "582 ly · M1V Red Dwarf"
+      ],
+      "tags": [
+        "star",
+        "kepler-186",
+        "real"
+      ],
+      "description": "M1 dwarf hosting Kepler-186f, the first Earth-sized planet confirmed inside another star’s habitable zone.",
+      "type": "M1V Red Dwarf",
+      "layer": "real",
+      "id": "kepler-186",
+      "name": "Kepler-186",
+      "category": "Stars",
+      "system": "Kepler-186",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 582,
+        "massSolar": 0.54
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.432 AU · 129.9 d · ~1.17 R⊕"
+      ],
+      "tags": [
+        "exoplanet",
+        "habitable zone",
+        "kepler-186f",
+        "real"
+      ],
+      "description": "First validated Earth-sized planet in the conservative habitable zone of another star.",
+      "type": "Habitable-Zone Earth-Sized Exoplanet",
+      "layer": "real",
+      "id": "kepler-186f",
+      "name": "Kepler-186f",
+      "category": "Planets",
+      "system": "Kepler-186",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.432,
+        "periodDays": 129.9
+      },
+      "localOffset": [
+        -6.6472295044579734,
+        0.4281786350863438,
+        20.846607728017094
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~450 ly · Disk >100 AU · Bipolar protostellar jets"
+      ],
+      "tags": [
+        "protostar",
+        "alma",
+        "hl tauri",
+        "real"
+      ],
+      "description": "Infant T Tauri protostar encircled by ALMA-imaged concentric dust rings and planet-carved gaps.",
+      "type": "T Tauri Protostar & ALMA Disk",
+      "layer": "real",
+      "id": "hl-tauri",
+      "name": "HL Tauri",
+      "category": "Stars",
+      "system": "HL Tauri",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "distanceLy": 450,
+        "diskRadiusAU": ">100 AU"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 62,
+      "viewOffset": [
+        0.25,
+        0.56,
+        0.79
+      ]
+    },
+    {
+      "facts": [
+        "~550–650 ly · ~16.5–19 M☉"
+      ],
+      "tags": [
+        "star",
+        "red supergiant",
+        "betelgeuse",
+        "real"
+      ],
+      "description": "Colossal boiling red supergiant with giant convective cells and mass-loss dust veil.",
+      "type": "M1-2 Red Supergiant",
+      "layer": "real",
+      "id": "betelgeuse",
+      "name": "Betelgeuse",
+      "category": "Stars",
+      "system": "Betelgeuse",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 600,
+        "massSolar": 18
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 64,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "~860 ly · ~21 M☉"
+      ],
+      "tags": [
+        "star",
+        "blue supergiant",
+        "rigel",
+        "real"
+      ],
+      "description": "Luminous B8Ia blue supergiant illuminating Orion reflection nebulae.",
+      "type": "B8Ia Blue Supergiant",
+      "layer": "real",
+      "id": "rigel",
+      "name": "Rigel",
+      "category": "Stars",
+      "system": "Rigel",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 860,
+        "massSolar": 21
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 54,
+      "viewOffset": [
+        0.38,
+        0.25,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "~15,000–21,000 ly · ~20–30 M☉"
+      ],
+      "tags": [
+        "star",
+        "wolf-rayet",
+        "wr-124",
+        "real"
+      ],
+      "description": "Violent Wolf-Rayet star shedding stellar wind into the symmetric clumpy gas shell M1-67.",
+      "type": "WN8h Wolf-Rayet Star & Nebula M1-67",
+      "layer": "real",
+      "id": "wr-124",
+      "name": "WR 124",
+      "category": "Stars",
+      "system": "WR 124",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "distanceLy": 15000,
+        "massSolar": 25
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 72,
+      "viewOffset": [
+        0.3,
+        0.35,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "Spectral class: G1V · Anchor of Nacre at (0, 0, 0)"
+      ],
+      "tags": [
+        "star",
+        "nacre",
+        "asterion",
+        "imaginary"
+      ],
+      "description": "Luminous golden-white main-sequence star anchoring the imaginary Nacre System.",
+      "type": "G1V Yellow-White Star",
+      "layer": "imaginary",
+      "id": "asterion",
+      "name": "Asterion",
+      "category": "Stars",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 32,
+      "viewOffset": [
+        0.35,
+        0.34,
+        0.87
+      ]
+    },
+    {
+      "facts": [
+        "18 u · 36 d"
+      ],
+      "tags": [
+        "planet",
+        "nacre"
+      ],
+      "description": "Scorched ochre world.",
+      "type": "Desert Rocky Planet",
+      "layer": "imaginary",
+      "id": "sere",
+      "name": "Sere",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        6.330127315528986,
+        0.8371447110399607,
+        15.50228059797913
+      ],
+      "viewDistance": 6.09,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "27 u · Orbited by Virel"
+      ],
+      "tags": [
+        "planet",
+        "ocean",
+        "nacre"
+      ],
+      "description": "Abyssal water world (>88% ocean).",
+      "type": "Ocean Planet",
+      "layer": "imaginary",
+      "id": "pelagia",
+      "name": "Pelagia",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -14.606421783197092,
+        -0.08967003933384413,
+        -23.213443364203652
+      ],
+      "viewDistance": 9.870000000000001,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Pelagia · 11 d"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Fractured pale tidal moon.",
+      "type": "Tidal Ice Moon",
+      "layer": "imaginary",
+      "id": "virel",
+      "name": "Virel",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -0.7355716600666631,
+        0.3374959299530562,
+        4.395077704181213
+      ],
+      "viewDistance": 2.436,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "39 u · 98 d"
+      ],
+      "tags": [
+        "planet",
+        "volcanic",
+        "nacre"
+      ],
+      "description": "Magma-split basaltic world.",
+      "type": "Volcanic Planet",
+      "layer": "imaginary",
+      "id": "cindervale",
+      "name": "Cindervale",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        12.91407944415213,
+        -0.5625284936453542,
+        38.19999777161164
+      ],
+      "viewDistance": 8.4,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "55 u · Orbited by Sallow"
+      ],
+      "tags": [
+        "planet",
+        "terrestrial",
+        "nacre"
+      ],
+      "description": "Bioluminescent emerald garden world.",
+      "type": "Living Terrestrial Planet",
+      "layer": "imaginary",
+      "id": "myr",
+      "name": "Myr",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -38.22371777403241,
+        1.0857020871358585,
+        -38.59424289889855
+      ],
+      "viewDistance": 10.920000000000002,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Myr · 14 d"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Cratered moon of Myr.",
+      "type": "Silicate Moon",
+      "layer": "imaginary",
+      "id": "sallow",
+      "name": "Sallow",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -2.0387463053469337,
+        -0.05420347768894294,
+        -4.996672214762846
+      ],
+      "viewDistance": 2.604,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "90 u · 310 d"
+      ],
+      "tags": [
+        "planet",
+        "ice",
+        "nacre"
+      ],
+      "description": "Crystalline nitrogen-ice frost world.",
+      "type": "Ice World",
+      "layer": "imaginary",
+      "id": "niveus",
+      "name": "Niveus",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        71.24033837858934,
+        -6.100856876291285,
+        -60.2316671726698
+      ],
+      "viewDistance": 9.450000000000001,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "135 u · 3 moons"
+      ],
+      "tags": [
+        "planet",
+        "gas giant",
+        "nacre"
+      ],
+      "description": "Cyan-and-indigo ringed gas giant.",
+      "type": "Ringed Gas Giant",
+      "layer": "imaginary",
+      "id": "orison",
+      "name": "Orison",
+      "category": "Planets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -126.73903166681215,
+        5.341295002535515,
+        -41.844819028788905
+      ],
+      "viewDistance": 24,
+      "viewOffset": [
+        0.58,
+        0.34,
+        0.74
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 14.5 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "canto",
+      "name": "Canto",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        8.672032051345578,
+        0.4109920949838523,
+        11.27953523827074
+      ],
+      "viewDistance": 2.3100000000000005,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 18.2 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "brine",
+      "name": "Brine",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -18.36250650135983,
+        0.3753202849012584,
+        2.1706044149268893
+      ],
+      "viewDistance": 3.024,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Orison · 22.4 u"
+      ],
+      "tags": [
+        "moon",
+        "orison",
+        "nacre"
+      ],
+      "description": "Resonant moon of Orison.",
+      "type": "Gas Giant Moon",
+      "layer": "imaginary",
+      "id": "vesper-m",
+      "name": "Nocturne",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        9.6936308108898,
+        -1.1080714240100729,
+        -20.17958487227619
+      ],
+      "viewDistance": 2.184,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "(950, -140, 1200)"
+      ],
+      "tags": [
+        "star",
+        "vesper",
+        "imaginary"
+      ],
+      "description": "Dim frontier red dwarf.",
+      "type": "M3V Red Dwarf",
+      "layer": "imaginary",
+      "id": "vespers-lantern",
+      "name": "Vesper's Lantern",
+      "category": "Stars",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 20.16,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "22 u"
+      ],
+      "tags": [
+        "planet",
+        "vesper"
+      ],
+      "description": "Rusty silicate world.",
+      "type": "Rocky Planet",
+      "layer": "imaginary",
+      "id": "emberfall",
+      "name": "Emberfall",
+      "category": "Planets",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -17.494143557115386,
+        1.0644543041494596,
+        13.076299508710626
+      ],
+      "viewDistance": 7.9799999999999995,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Parent: Emberfall"
+      ],
+      "tags": [
+        "moon",
+        "vesper"
+      ],
+      "description": "Pale frost moon.",
+      "type": "Icy Moon",
+      "layer": "imaginary",
+      "id": "glimmer",
+      "name": "Glimmer",
+      "category": "Moons",
+      "system": "Vesper's Lantern",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        2.592072356718345,
+        0.34830763511057533,
+        3.471458349053429
+      ],
+      "viewDistance": 2.3100000000000005,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "1.45 M☉ · 24 d"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "twinwake"
+      ],
+      "description": "Cyan-blue primary of Twinwake.",
+      "type": "B9V Cyan-Blue Star",
+      "layer": "imaginary",
+      "id": "twinwake-a",
+      "name": "Twinwake Alpha",
+      "category": "Stars",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 28,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "0.95 M☉ · 24 d"
+      ],
+      "tags": [
+        "star",
+        "binary",
+        "twinwake"
+      ],
+      "description": "Amber companion star.",
+      "type": "G8V Amber Companion",
+      "layer": "imaginary",
+      "id": "twinwake-b",
+      "name": "Twinwake Beta",
+      "category": "Stars",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 26,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "42 u · 110 d"
+      ],
+      "tags": [
+        "planet",
+        "twinwake"
+      ],
+      "description": "Circumbinary ocean world.",
+      "type": "Circumbinary Ocean World",
+      "layer": "imaginary",
+      "id": "bifrost-world",
+      "name": "Halcyon",
+      "category": "Planets",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -40.44811293184687,
+        0.24030666857204824,
+        -13.846873037698533
+      ],
+      "viewDistance": 10.08,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "Radius: 28 u"
+      ],
+      "tags": [
+        "megastructure",
+        "twinwake"
+      ],
+      "description": "Resonant orbital ring around Twinwake.",
+      "type": "Orbital Structure",
+      "layer": "imaginary",
+      "id": "twinwake-ring",
+      "name": "Twinwake Harmonic Ring",
+      "category": "Megastructures",
+      "system": "Twinwake",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 36
+    },
+    {
+      "facts": [
+        "2.2 to 3.2 AU (rendered 52.4 to 63.5 u)"
+      ],
+      "tags": [
+        "asteroid",
+        "belt",
+        "solar system",
+        "real"
+      ],
+      "description": "Main rocky planetesimal belt between Mars (1.52 AU) and Jupiter (5.20 AU).",
+      "type": "Asteroid Belt",
+      "layer": "real",
+      "id": "solar-asteroid-belt",
+      "name": "Main Asteroid Belt",
+      "category": "Asteroids",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "localOffset": [
+        58,
+        0,
+        0
+      ],
+      "viewDistance": 34,
+      "physical": {
+        "innerAU": 2.2,
+        "outerAU": 3.2
+      }
+    },
+    {
+      "facts": [
+        "30 to 50 AU (rendered 224 to 304 u)"
+      ],
+      "tags": [
+        "kuiper belt",
+        "ice",
+        "solar system",
+        "real"
+      ],
+      "description": "Outer circumstellar disc of icy trans-Neptunian bodies beyond Neptune.",
+      "type": "Trans-Neptunian Belt",
+      "layer": "real",
+      "id": "kuiper-belt",
+      "name": "Kuiper Belt",
+      "category": "Asteroids",
+      "system": "Solar System",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "localOffset": [
+        255,
+        0,
+        0
+      ],
+      "viewDistance": 52,
+      "physical": {
+        "innerAU": 30,
+        "outerAU": 50
+      }
+    },
+    {
+      "facts": [
+        "64 to 83 u · 1,200 bodies"
+      ],
+      "tags": [
+        "asteroid",
+        "shatterbelt",
+        "nacre"
+      ],
+      "description": "Fractured planetesimal belt between Myr and Niveus.",
+      "type": "Asteroid Belt",
+      "layer": "imaginary",
+      "id": "the-shatterbelt",
+      "name": "The Shatterbelt",
+      "category": "Asteroids",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        72,
+        0,
+        0
+      ],
+      "viewDistance": 28
+    },
+    {
+      "facts": [
+        "Eccentricity: 0.64 · Dual ion/dust tails"
+      ],
+      "tags": [
+        "comet",
+        "nacre"
+      ],
+      "description": "Expected to return shortly. Last seen several thousand simulated days ago.",
+      "type": "Long-Period Comet",
+      "layer": "imaginary",
+      "id": "junes-errand",
+      "name": "June's Errand",
+      "category": "Comets",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 22
+    },
+    {
+      "facts": [
+        "162 u · 14° inclination"
+      ],
+      "tags": [
+        "dwarf planet",
+        "nacre"
+      ],
+      "description": "Pale dwarf planet beyond Orison.",
+      "type": "Dwarf Planet",
+      "layer": "imaginary",
+      "id": "vellum",
+      "name": "Vellum",
+      "category": "Other discoveries",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 10
+    },
+    {
+      "facts": [
+        "Orbits inside The Shatterbelt"
+      ],
+      "tags": [
+        "moon",
+        "nacre"
+      ],
+      "description": "Its gravitational obligations remain unresolved.",
+      "type": "Unclaimed Moonlet",
+      "layer": "imaginary",
+      "id": "the-unpaid-moon",
+      "name": "The Unpaid Moon",
+      "category": "Moons",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 9
+    },
+    {
+      "facts": [
+        "(-44, 6, 32)"
+      ],
+      "tags": [
+        "debris",
+        "buoy",
+        "nacre"
+      ],
+      "description": "Observatory relay buoy outside Cindervale.",
+      "type": "Artificial Debris",
+      "layer": "imaginary",
+      "id": "surveyor-buoy-7",
+      "name": "Surveyor Buoy 7",
+      "category": "Other discoveries",
+      "system": "Nacre System",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        -44,
+        6,
+        32
+      ],
+      "viewDistance": 8
+    },
+    {
+      "facts": [
+        "~27,000 ly · 4.3M M☉ (EHT 2022)",
+        "S2 and S62 fast-orbiting stars"
+      ],
+      "tags": [
+        "black hole",
+        "sagittarius a*",
+        "sgr a*",
+        "milky way",
+        "real"
+      ],
+      "description": "4.3-million-solar-mass SMBH at Milky Way center orbited by relativistic S-stars (S2, S62). Artistic shader approximation.",
+      "type": "Supermassive Black Hole (4.3M M☉)",
+      "layer": "real",
+      "id": "sagittarius-a-star",
+      "name": "Sagittarius A*",
+      "category": "Black holes",
+      "system": "Galactic Core",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 110,
+      "viewOffset": [
+        0.32,
+        0.34,
+        0.88
+      ],
+      "physical": {
+        "distanceLy": 27000,
+        "massSolar": 4300000
+      }
+    },
+    {
+      "facts": [
+        "~40 M☉ · 5.6 d binary"
+      ],
+      "tags": [
+        "star",
+        "cygnus x-1",
+        "real"
+      ],
+      "description": "Blue supergiant feeding plasma across a Roche-lobe stream into Cygnus X-1.",
+      "type": "O9.7Iab Blue Supergiant",
+      "layer": "real",
+      "id": "hde-226868",
+      "name": "HDE 226868",
+      "category": "Stars",
+      "system": "Cygnus X-1",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "physical": {
+        "distanceLy": 7200,
+        "massSolar": 40,
+        "periodDays": 5.6
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 36,
+      "viewOffset": [
+        0.45,
+        0.28,
+        0.85
+      ]
+    },
+    {
+      "facts": [
+        "~7,200 ly · 21.2 M☉ BH + 40 M☉ companion · 5.6 d"
+      ],
+      "tags": [
+        "black hole",
+        "cygnus x-1",
+        "x-ray binary",
+        "real"
+      ],
+      "description": "Famous galactic X-ray binary pulling focused plasma wind from blue supergiant HDE 226868 into a hot accretion disk.",
+      "type": "Stellar-Mass Black Hole Binary (21.2 M☉)",
+      "layer": "real",
+      "id": "cygnus-x1",
+      "name": "Cygnus X-1",
+      "category": "Black holes",
+      "system": "Cygnus X-1",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 58,
+      "viewOffset": [
+        0.22,
+        0.56,
+        0.8
+      ],
+      "physical": {
+        "distanceLy": 7200,
+        "massSolar": 21.2,
+        "binarySeparationAU": 0.2,
+        "periodDays": 5.6
+      }
+    },
+    {
+      "facts": [
+        "~2,300 ly · 1992 landmark pulsar-timing discovery",
+        "Orbited by Draugr (0.19 AU), Poltergeist (0.36 AU), Phobetor (0.46 AU)"
+      ],
+      "tags": [
+        "pulsar",
+        "neutron star",
+        "psr b1257+12",
+        "exoplanets",
+        "real"
+      ],
+      "description": "6.22-ms millisecond pulsar hosting the very first confirmed exoplanets ever discovered (Draugr, Poltergeist, Phobetor).",
+      "type": "Millisecond Pulsar + Planetary System",
+      "layer": "real",
+      "id": "psr-b1257-12",
+      "name": "PSR B1257+12 (Lich)",
+      "category": "Neutron stars",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 64,
+      "viewOffset": [
+        0.35,
+        0.52,
+        0.78
+      ],
+      "physical": {
+        "distanceLy": 2300,
+        "spinPeriodMs": 6.22
+      }
+    },
+    {
+      "facts": [
+        "0.19 AU · 25.26 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "draugr",
+      "name": "Draugr (PSR B1257+12 b)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.19,
+        "periodDays": 25.26
+      },
+      "localOffset": [
+        -10.308358872399975,
+        -0.27555596767791724,
+        -9.114870031451517
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.36 AU · 66.54 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "poltergeist",
+      "name": "Poltergeist (PSR B1257+12 c)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.36,
+        "periodDays": 66.54
+      },
+      "localOffset": [
+        20.6442720398073,
+        -0.4249280396812214,
+        -6.648681953682949
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "0.46 AU · 98.2 d"
+      ],
+      "tags": [
+        "exoplanet",
+        "pulsar planet",
+        "real"
+      ],
+      "description": "Confirmed exoplanet orbiting millisecond pulsar PSR B1257+12 under intense radiation.",
+      "type": "Pulsar Planet",
+      "layer": "real",
+      "id": "phobetor",
+      "name": "Phobetor (PSR B1257+12 d)",
+      "category": "Planets",
+      "system": "PSR B1257+12",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "physical": {
+        "semiMajorAxisAU": 0.46,
+        "periodDays": 98.2
+      },
+      "localOffset": [
+        -9.266200801889427,
+        1.2072376615188927,
+        28.900009495947643
+      ],
+      "viewDistance": 8,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "~6,500 ly · 33 ms spin"
+      ],
+      "tags": [
+        "pulsar",
+        "crab nebula",
+        "real"
+      ],
+      "description": "33-ms pulsar energizing the filamentary 1054 AD Crab Nebula.",
+      "type": "Supernova Remnant Pulsar (33 ms)",
+      "layer": "real",
+      "id": "crab-pulsar",
+      "name": "Crab Pulsar (M1)",
+      "category": "Neutron stars",
+      "system": "Perseus Arm",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 84,
+      "viewOffset": [
+        0.35,
+        0.28,
+        0.89
+      ],
+      "physical": {
+        "distanceLy": 6500,
+        "spinPeriodMs": 33
+      }
+    },
+    {
+      "facts": [
+        "~46,000 ly · 7.55 s rotation"
+      ],
+      "tags": [
+        "magnetar",
+        "sgr 1806-20",
+        "real"
+      ],
+      "description": "Ultra-magnetized neutron star twisted by dipole magnetic loops.",
+      "type": "Hyper-Magnetized Magnetar",
+      "layer": "real",
+      "id": "sgr-1806-20",
+      "name": "SGR 1806-20",
+      "category": "Neutron stars",
+      "system": "Far Milky Way",
+      "galaxy": "Milky Way",
+      "credibility": "Observed",
+      "viewDistance": 64,
+      "viewOffset": [
+        0.36,
+        0.34,
+        0.87
+      ],
+      "physical": {
+        "distanceLy": 46000,
+        "rotationPeriodSec": 7.55
+      }
+    },
+    {
+      "facts": [
+        "Classification: Theoretical General Relativity",
+        "Spherical optical gravitational lens + metric rings"
+      ],
+      "tags": [
+        "wormhole",
+        "morris-thorne",
+        "theoretical",
+        "lensing"
+      ],
+      "description": "Spherical 3D Einstein–Rosen wormhole throat modeled after Morris–Thorne (1988) & DNEG optical lensing, displaying a distorted distant starfield through its throat.",
+      "type": "Spherical Traversable Wormhole",
+      "layer": "theoretical",
+      "id": "morris-thorne-throat",
+      "name": "Morris–Thorne Spacetime Throat",
+      "category": "Wormholes",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 68,
+      "viewOffset": [
+        0.35,
+        0.25,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "Classification: Theoretical Kerr Metric + Blanets",
+        "Arched upper/lower lensing + Doppler asymmetry"
+      ],
+      "tags": [
+        "black hole",
+        "blanet",
+        "isco",
+        "gargantua",
+        "theoretical"
+      ],
+      "description": "Rapidly spinning Kerr-inspired SMBH with arched over/under gravitational lensing halo and two theoretical \"blanets\" orbiting safely outside the ISCO (after Schnittman / Wada et al.).",
+      "type": "Spinning Kerr SMBH + ISCO Blanets",
+      "layer": "theoretical",
+      "id": "gargantua-blanet-system",
+      "name": "Gargantua-Class Relativistic Horizon",
+      "category": "Black holes",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 138,
+      "viewOffset": [
+        0.18,
+        0.2,
+        0.96
+      ]
+    },
+    {
+      "facts": [
+        "76 u (outside disk) · 32 d period"
+      ],
+      "tags": [
+        "planet",
+        "blanet",
+        "black hole",
+        "theoretical"
+      ],
+      "description": "Oceanic world orbiting outside a spinning SMBH ISCO, bathed in blueshifted accretion light.",
+      "type": "Relativistic ISCO Blanet",
+      "layer": "theoretical",
+      "id": "acheron-isco",
+      "name": "Acheron-ISCO",
+      "category": "Planets",
+      "system": "Gargantua Kerr SMBH",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "localOffset": [
+        51.77209562194622,
+        1.857407778370193,
+        51.83798558135036
+      ],
+      "viewDistance": 12,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "98 u · 58 d period"
+      ],
+      "tags": [
+        "planet",
+        "blanet",
+        "theoretical"
+      ],
+      "description": "Theoretical AGN-torus-formed rocky blanet orbiting in inclined trajectory.",
+      "type": "Outer AGN Blanet",
+      "layer": "theoretical",
+      "id": "torus-shepherd",
+      "name": "Torus-Shepherd",
+      "category": "Planets",
+      "system": "Gargantua Kerr SMBH",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "localOffset": [
+        3.5784609558226634,
+        -11.799089125581318,
+        -104.72683973752918
+      ],
+      "viewDistance": 11,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ]
+    },
+    {
+      "facts": [
+        "(-1300, 300, 500)"
+      ],
+      "tags": [
+        "wormhole",
+        "theoretical",
+        "the seam"
+      ],
+      "description": "Theoretical Einstein–Rosen bridge funnel.",
+      "type": "Traversable Wormhole Funnel",
+      "layer": "theoretical",
+      "id": "the-seam",
+      "name": "The Seam",
+      "category": "Wormholes",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 95,
+      "viewOffset": [
+        0.28,
+        0.2,
+        0.94
+      ]
+    },
+    {
+      "facts": [
+        "(2200, 300, -900)"
+      ],
+      "tags": [
+        "white hole",
+        "theoretical",
+        "counter-sink"
+      ],
+      "description": "Hypothetical time-reversed singularity expelling matter.",
+      "type": "Hypothetical White Hole",
+      "layer": "theoretical",
+      "id": "counter-sink",
+      "name": "Counter-Sink",
+      "category": "Theoretical objects",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 85
+    },
+    {
+      "facts": [
+        "(32000, 4200, 16500)"
+      ],
+      "tags": [
+        "black hole",
+        "tde",
+        "theoretical"
+      ],
+      "description": "Wandering black hole tearing apart a passing star in a luminous tidal disruption flare.",
+      "type": "Tidal Disruption Event",
+      "layer": "theoretical",
+      "id": "the-cold-threshold",
+      "name": "The Cold Threshold",
+      "category": "Black holes",
+      "system": "Outer Halo",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "viewDistance": 105,
+      "viewOffset": [
+        0.42,
+        0.48,
+        0.77
+      ]
+    },
+    {
+      "facts": [
+        "(-800, 250, -1100)"
+      ],
+      "tags": [
+        "black hole",
+        "quiet engine",
+        "imaginary"
+      ],
+      "description": "Please maintain a respectful distance. Colossal Nacre-sector singularity.",
+      "type": "Supermassive Black Hole",
+      "layer": "imaginary",
+      "id": "the-quiet-engine",
+      "name": "The Quiet Engine",
+      "category": "Black holes",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 135,
+      "viewOffset": [
+        0.25,
+        0.38,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "(850, 120, -700)"
+      ],
+      "tags": [
+        "pulsar",
+        "bellwether",
+        "imaginary"
+      ],
+      "description": "Rapidly spinning neutron beacon on the Nacre frontier.",
+      "type": "Millisecond Pulsar",
+      "layer": "imaginary",
+      "id": "bellwether",
+      "name": "Bellwether",
+      "category": "Neutron stars",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 85,
+      "viewOffset": [
+        0.32,
+        0.28,
+        0.9
+      ]
+    },
+    {
+      "facts": [
+        "(1600, 0, 800)"
+      ],
+      "tags": [
+        "dyson",
+        "megastructure",
+        "choir of needles",
+        "imaginary"
+      ],
+      "description": "420 orbital collector needles harvesting energy from a yellow-gold star.",
+      "type": "Dyson Swarm Megastructure",
+      "layer": "imaginary",
+      "id": "choir-of-needles",
+      "name": "Choir of Needles",
+      "category": "Megastructures",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 80,
+      "viewOffset": [
+        0.38,
+        0.34,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "(-600, -200, -1600)"
+      ],
+      "tags": [
+        "rogue planet",
+        "hush",
+        "imaginary"
+      ],
+      "description": "Starless frozen wanderer with cyan exosphere.",
+      "type": "Rogue Ice Planet",
+      "layer": "imaginary",
+      "id": "hush",
+      "name": "Hush",
+      "category": "Planets",
+      "system": "Deep Void",
+      "galaxy": "Milky Way",
+      "credibility": "Speculative",
+      "viewDistance": 28
+    },
+    {
+      "facts": [
+        "(-7200, 1100, -8400) · 2:1 mass ratio",
+        "Trigger Inspiral to witness chirp & coalesced ringdown remnant"
+      ],
+      "tags": [
+        "binary black hole",
+        "binary abyss",
+        "inspiral",
+        "imaginary"
+      ],
+      "description": "Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral coalescence.",
+      "type": "Binary Supermassive Black Holes",
+      "layer": "imaginary",
+      "id": "the-binary-abyss",
+      "name": "The Binary Abyss",
+      "category": "Black holes",
+      "system": "Galactic Frontier",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 145,
+      "viewOffset": [
+        0.32,
+        0.56,
+        0.76
+      ],
+      "hasInspiralAction": true
+    },
+    {
+      "facts": [
+        "(-5400, -640, 4800) · Chromatic Fresnel shader crystals"
+      ],
+      "tags": [
+        "megastructure",
+        "glass cathedral",
+        "imaginary"
+      ],
+      "description": "720 chromatic Fresnel prism-panels suspended in counter-rotating cathedral shells.",
+      "type": "Prismatic Orbital Megastructure",
+      "layer": "imaginary",
+      "id": "the-glass-cathedral",
+      "name": "The Glass Cathedral",
+      "category": "Megastructures",
+      "system": "Outer Orion Spur",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 92,
+      "viewOffset": [
+        0.42,
+        0.38,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "(12400, -1800, -11200)"
+      ],
+      "tags": [
+        "nebula",
+        "drowned sun",
+        "imaginary"
+      ],
+      "description": "Emerald-gold star submerged in layered FBM ionized nebula veils.",
+      "type": "Nebula-Veiled Luminous Star",
+      "layer": "imaginary",
+      "id": "the-drowned-sun",
+      "name": "The Drowned Sun",
+      "category": "Stars",
+      "system": "The Drowned Sun",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 96,
+      "viewOffset": [
+        0.35,
+        0.3,
+        0.89
+      ]
+    },
+    {
+      "facts": [
+        "Orbits The Drowned Sun"
+      ],
+      "tags": [
+        "planet",
+        "drowned sun",
+        "imaginary"
+      ],
+      "description": "Marine planet bathed in emerald nebula twilight.",
+      "type": "Nebula-Shrouded Ocean World",
+      "layer": "imaginary",
+      "id": "bathyal",
+      "name": "Bathyal",
+      "category": "Planets",
+      "system": "The Drowned Sun",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "localOffset": [
+        26,
+        0,
+        0
+      ],
+      "viewDistance": 11
+    },
+    {
+      "facts": [
+        "(-14200, 2200, 9600)"
+      ],
+      "tags": [
+        "rogue planet",
+        "wandering choir",
+        "imaginary"
+      ],
+      "description": "Five co-moving rogue worlds drifting through interstellar night crowned by electric auroras.",
+      "type": "Rogue Planet Convoy",
+      "layer": "imaginary",
+      "id": "the-wandering-choir",
+      "name": "The Wandering Choir",
+      "category": "Planets",
+      "system": "Interstellar Drift",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 86,
+      "viewOffset": [
+        0.38,
+        0.35,
+        0.86
+      ]
+    },
+    {
+      "facts": [
+        "(16800, -1100, 12400)"
+      ],
+      "tags": [
+        "nebula",
+        "pelagic nursery",
+        "imaginary"
+      ],
+      "description": "Sculpted cosmic dust pillars cradling embedded protostars and young OB stars.",
+      "type": "Star-Forming Pillar Nebula",
+      "layer": "imaginary",
+      "id": "the-pelagic-nursery",
+      "name": "The Pelagic Nursery",
+      "category": "Nebulae",
+      "system": "Carina-Orion Arm",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 135,
+      "viewOffset": [
+        0.18,
+        0.14,
+        0.97
+      ]
+    },
+    {
+      "facts": [
+        "(-11800, -1400, -16200)"
+      ],
+      "tags": [
+        "three body",
+        "impossible orbit",
+        "imaginary"
+      ],
+      "description": "Three dwarf suns executing a planar figure-eight choreography with a polar-weaving world.",
+      "type": "Choreographed Three-Body System",
+      "layer": "imaginary",
+      "id": "the-impossible-orbit",
+      "name": "The Impossible Orbit",
+      "category": "Other discoveries",
+      "system": "Outer Halo",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "viewDistance": 88,
+      "viewOffset": [
+        0.25,
+        0.65,
+        0.72
+      ]
+    },
+    {
+      "facts": [
+        "(-48000, 9500, 62000) · 240 radial aperture spokes"
+      ],
+      "tags": [
+        "megastructure",
+        "observatory",
+        "imaginary"
+      ],
+      "description": "Abandoned interferometer aperture array of 240 spokes aligned toward Messier 87.",
+      "type": "Abandoned Intergalactic Array",
+      "layer": "imaginary",
+      "id": "the-silent-observatory",
+      "name": "The Silent Observatory",
+      "category": "Megastructures",
+      "system": "Intergalactic Void",
+      "galaxy": "Local Group Void",
+      "credibility": "Fictional",
+      "viewDistance": 115,
+      "viewOffset": [
+        0.45,
+        0.35,
+        0.82
+      ]
+    },
+    {
+      "facts": [
+        "~105,000 ly diameter · SBbc barred spiral"
+      ],
+      "tags": [
+        "galaxy",
+        "milky way",
+        "spiral",
+        "real"
+      ],
+      "description": "Home barred spiral galaxy housing Solar System and Sagittarius A*.",
+      "type": "Barred Spiral Galaxy (SBbc)",
+      "layer": "real",
+      "id": "milky-way",
+      "name": "Milky Way",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "viewDistance": 62000,
+      "viewOffset": [
+        0.35,
+        0.68,
+        0.64
+      ],
+      "views": [
+        {
+          "label": "TOP-DOWN",
+          "offset": [
+            0.1,
+            0.96,
+            0.25
+          ],
+          "dist": 64000
+        },
+        {
+          "label": "EDGE-ON",
+          "offset": [
+            0.95,
+            0.06,
+            0.3
+          ],
+          "dist": 56000
+        },
+        {
+          "label": "ORION OBLIQUE",
+          "offset": [
+            0.35,
+            0.68,
+            0.64
+          ],
+          "dist": 62000
+        }
+      ],
+      "physical": {
+        "diameterLy": 105000,
+        "coreDistanceLy": 27000
+      }
+    },
+    {
+      "facts": [
+        "163,000 ly · 32,200 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "lmc",
+        "irregular",
+        "real"
+      ],
+      "description": "Milky Way satellite with off-center bar and the Tarantula Nebula.",
+      "type": "Barred Irregular Dwarf Galaxy (SB(s)m)",
+      "layer": "real",
+      "id": "lmc",
+      "name": "Large Magellanic Cloud",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "LMC",
+      "credibility": "Established",
+      "viewDistance": 20000,
+      "viewOffset": [
+        0.32,
+        0.48,
+        0.82
+      ],
+      "physical": {
+        "distanceLy": 163000,
+        "diameterLy": 32200
+      }
+    },
+    {
+      "facts": [
+        "Inside LMC · ~163,000 ly"
+      ],
+      "tags": [
+        "nebula",
+        "tarantula",
+        "lmc",
+        "real"
+      ],
+      "description": "Most luminous star-forming region in the Local Group.",
+      "type": "Extragalactic Starburst Region",
+      "layer": "real",
+      "id": "tarantula-nebula",
+      "name": "Tarantula Nebula (30 Doradus)",
+      "category": "Nebulae",
+      "system": "Large Magellanic Cloud",
+      "galaxy": "LMC",
+      "credibility": "Established",
+      "localOffset": [
+        3400,
+        220,
+        -1800
+      ],
+      "viewDistance": 2200,
+      "physical": {
+        "distanceLy": 163000
+      }
+    },
+    {
+      "facts": [
+        "200,000 ly · 18,900 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "smc",
+        "real"
+      ],
+      "description": "Tidal-warped dwarf irregular companion to LMC.",
+      "type": "Dwarf Irregular Galaxy",
+      "layer": "real",
+      "id": "smc",
+      "name": "Small Magellanic Cloud",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "SMC",
+      "credibility": "Established",
+      "viewDistance": 14000,
+      "viewOffset": [
+        0.42,
+        0.35,
+        0.84
+      ],
+      "physical": {
+        "distanceLy": 200000,
+        "diameterLy": 18900
+      }
+    },
+    {
+      "facts": [
+        "2.54 Mly · 152,000 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "andromeda",
+        "m31",
+        "real"
+      ],
+      "description": "Largest spiral in Local Group (~2.54 Mly), with satellites M32 & M110.",
+      "type": "Giant Inclined Spiral (SAB(s)b)",
+      "layer": "real",
+      "id": "andromeda-m31",
+      "name": "Andromeda Galaxy (M31)",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "viewDistance": 68000,
+      "viewOffset": [
+        0.28,
+        0.34,
+        0.9
+      ],
+      "views": [
+        {
+          "label": "TILTED (77°)",
+          "offset": [
+            0.28,
+            0.34,
+            0.9
+          ],
+          "dist": 68000
+        },
+        {
+          "label": "FACE-ON",
+          "offset": [
+            0.18,
+            0.96,
+            0.22
+          ],
+          "dist": 72000
+        },
+        {
+          "label": "DUST EDGE",
+          "offset": [
+            0.92,
+            0.1,
+            0.38
+          ],
+          "dist": 60000
+        }
+      ],
+      "physical": {
+        "distanceMly": 2.54,
+        "diameterLy": 152000
+      }
+    },
+    {
+      "facts": [
+        "2.54 Mly · ~1.4×10^8 M☉ SMBH"
+      ],
+      "tags": [
+        "andromeda",
+        "core",
+        "real"
+      ],
+      "description": "Dense cream-gold double nucleus of Andromeda.",
+      "type": "Galactic Core Region",
+      "layer": "real",
+      "id": "andromeda-core",
+      "name": "M31 Double Nucleus Core",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 6400,
+      "physical": {
+        "distanceMly": 2.54
+      }
+    },
+    {
+      "facts": [
+        "Satellite of M31 · 2.49 Mly"
+      ],
+      "tags": [
+        "galaxy",
+        "m32",
+        "andromeda",
+        "real"
+      ],
+      "description": "Compact elliptical satellite of Andromeda.",
+      "type": "Compact Elliptical Satellite",
+      "layer": "real",
+      "id": "m32-satellite",
+      "name": "Messier 32 (M32)",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        16000,
+        -8000,
+        14000
+      ],
+      "viewDistance": 6200,
+      "physical": {
+        "distanceMly": 2.49
+      }
+    },
+    {
+      "facts": [
+        "Satellite of M31 · 2.69 Mly"
+      ],
+      "tags": [
+        "galaxy",
+        "m110",
+        "andromeda",
+        "real"
+      ],
+      "description": "Dwarf elliptical satellite hovering over Andromeda.",
+      "type": "Dwarf Elliptical Satellite",
+      "layer": "real",
+      "id": "m110-satellite",
+      "name": "Messier 110 (M110)",
+      "category": "Galaxies",
+      "system": "Andromeda (M31)",
+      "galaxy": "Andromeda (M31)",
+      "credibility": "Established",
+      "localOffset": [
+        -24000,
+        15000,
+        -18000
+      ],
+      "viewDistance": 8000,
+      "physical": {
+        "distanceMly": 2.69
+      }
+    },
+    {
+      "facts": [
+        "2.73 Mly · 60,000 ly dia"
+      ],
+      "tags": [
+        "galaxy",
+        "triangulum",
+        "m33",
+        "real"
+      ],
+      "description": "Open-armed spiral galaxy packed with HII nurseries including NGC 604.",
+      "type": "Open Flocculent Spiral (SA(s)cd)",
+      "layer": "real",
+      "id": "triangulum-m33",
+      "name": "Triangulum Galaxy (M33)",
+      "category": "Galaxies",
+      "system": "Local Group",
+      "galaxy": "Triangulum (M33)",
+      "credibility": "Established",
+      "viewDistance": 34000,
+      "viewOffset": [
+        0.18,
+        0.78,
+        0.6
+      ],
+      "views": [
+        {
+          "label": "FACE-ON",
+          "offset": [
+            0.18,
+            0.82,
+            0.54
+          ],
+          "dist": 34000
+        },
+        {
+          "label": "LOW ANGLE",
+          "offset": [
+            0.75,
+            0.24,
+            0.61
+          ],
+          "dist": 32000
+        }
+      ],
+      "physical": {
+        "distanceMly": 2.73,
+        "diameterLy": 60000
+      }
+    },
+    {
+      "facts": [
+        "Inside M33 · >200 hot O/WR stars"
+      ],
+      "tags": [
+        "nebula",
+        "ngc 604",
+        "m33",
+        "real"
+      ],
+      "description": "Giant extragalactic stellar nursery inside M33.",
+      "type": "Giant Extragalactic HII Region",
+      "layer": "real",
+      "id": "ngc-604",
+      "name": "NGC 604",
+      "category": "Nebulae",
+      "system": "Triangulum (M33)",
+      "galaxy": "Triangulum (M33)",
+      "credibility": "Established",
+      "localOffset": [
+        7800,
+        140,
+        -5400
+      ],
+      "viewDistance": 1600,
+      "physical": {
+        "distanceMly": 2.73
+      }
+    },
+    {
+      "facts": [
+        "~12 Mly · ~100,000 ly · Twin radio/X-ray jets"
+      ],
+      "tags": [
+        "galaxy",
+        "centaurus a",
+        "dust lane",
+        "jets",
+        "real"
+      ],
+      "description": "Nearest active radio galaxy—a massive elliptical split by a thick warped merger dust lane and dual relativistic jets.",
+      "type": "Active Radio Elliptical + Dust Band",
+      "layer": "real",
+      "id": "centaurus-a",
+      "name": "Centaurus A (NGC 5128)",
+      "category": "Galaxies",
+      "system": "Centaurus Group",
+      "galaxy": "Centaurus A",
+      "credibility": "Established",
+      "viewDistance": 44000,
+      "viewOffset": [
+        0.35,
+        0.16,
+        0.92
+      ],
+      "views": [
+        {
+          "label": "DUST BAND VIEW",
+          "offset": [
+            0.35,
+            0.16,
+            0.92
+          ],
+          "dist": 44000
+        },
+        {
+          "label": "JET AXIS",
+          "offset": [
+            0.75,
+            0.45,
+            0.48
+          ],
+          "dist": 48000
+        }
+      ],
+      "physical": {
+        "distanceMly": 12,
+        "diameterLy": 100000
+      }
+    },
+    {
+      "facts": [
+        "~31 Mly · ~100,000 ly · Iconic dust lane & halo"
+      ],
+      "tags": [
+        "galaxy",
+        "sombrero",
+        "m104",
+        "real"
+      ],
+      "description": "Iconic luminous spheroidal bulge encircled by a razor-sharp symmetric equatorial dust lane.",
+      "type": "Edge-On Unbarred Spiral / Spheroid",
+      "layer": "real",
+      "id": "sombrero-m104",
+      "name": "Sombrero Galaxy (M104)",
+      "category": "Galaxies",
+      "system": "Virgo II",
+      "galaxy": "Sombrero (M104)",
+      "credibility": "Established",
+      "viewDistance": 46000,
+      "viewOffset": [
+        0.22,
+        0.09,
+        0.97
+      ],
+      "views": [
+        {
+          "label": "SOMBRERO EDGE",
+          "offset": [
+            0.22,
+            0.09,
+            0.97
+          ],
+          "dist": 46000
+        },
+        {
+          "label": "TOP-DOWN RING",
+          "offset": [
+            0.1,
+            0.96,
+            0.25
+          ],
+          "dist": 50000
+        }
+      ],
+      "physical": {
+        "distanceMly": 31,
+        "diameterLy": 100000
+      }
+    },
+    {
+      "facts": [
+        "~31 Mly · ~77,000 ly · Interacting with NGC 5195"
+      ],
+      "tags": [
+        "galaxy",
+        "whirlpool",
+        "m51",
+        "spiral",
+        "real"
+      ],
+      "description": "Textbook two-arm grand-design spiral connected to yellowish dwarf companion NGC 5195.",
+      "type": "Grand-Design Spiral + NGC 5195",
+      "layer": "real",
+      "id": "whirlpool-m51",
+      "name": "Whirlpool Galaxy (M51)",
+      "category": "Galaxies",
+      "system": "Canes Venatici",
+      "galaxy": "Whirlpool (M51)",
+      "credibility": "Established",
+      "viewDistance": 46000,
+      "viewOffset": [
+        0.16,
+        0.88,
+        0.45
+      ],
+      "views": [
+        {
+          "label": "FACE-ON SPIRAL",
+          "offset": [
+            0.16,
+            0.88,
+            0.45
+          ],
+          "dist": 46000
+        },
+        {
+          "label": "COMPANION BRIDGE",
+          "offset": [
+            0.68,
+            0.48,
+            0.55
+          ],
+          "dist": 42000
+        }
+      ],
+      "physical": {
+        "distanceMly": 31,
+        "diameterLy": 77000
+      }
+    },
+    {
+      "facts": [
+        "54.5 Mly · 15,000 globular clusters"
+      ],
+      "tags": [
+        "galaxy",
+        "elliptical",
+        "m87",
+        "jet",
+        "real"
+      ],
+      "description": "Supergiant elliptical at Virgo Cluster heart launching a 5,000-ly relativistic jet.",
+      "type": "Supergiant Elliptical (E+0-1 pec)",
+      "layer": "real",
+      "id": "messier-87",
+      "name": "Messier 87 (Virgo A)",
+      "category": "Galaxies",
+      "system": "Virgo Cluster",
+      "galaxy": "Messier 87",
+      "credibility": "Established",
+      "viewDistance": 56000,
+      "viewOffset": [
+        0.62,
+        0.28,
+        0.73
+      ],
+      "views": [
+        {
+          "label": "HALO & JET",
+          "offset": [
+            0.62,
+            0.28,
+            0.73
+          ],
+          "dist": 56000
+        },
+        {
+          "label": "JET SPINE",
+          "offset": [
+            0.28,
+            0.65,
+            0.7
+          ],
+          "dist": 38000
+        },
+        {
+          "label": "M87* CORE",
+          "offset": [
+            0.35,
+            0.28,
+            0.89
+          ],
+          "dist": 155
+        }
+      ],
+      "physical": {
+        "distanceMly": 54.5,
+        "diameterLy": 126000
+      }
+    },
+    {
+      "facts": [
+        "6.5B M☉ · ~55 Mly · EHT direct shadow"
+      ],
+      "tags": [
+        "black hole",
+        "m87*",
+        "eht",
+        "real"
+      ],
+      "description": "6.5-billion-M☉ SMBH first imaged by EHT (2019), powering M87’s jet (artistic shader approximation).",
+      "type": "Supermassive Black Hole (6.5B M☉)",
+      "layer": "real",
+      "id": "m87-star",
+      "name": "M87*",
+      "category": "Black holes",
+      "system": "Messier 87 Core",
+      "galaxy": "Messier 87",
+      "credibility": "Observed",
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 150,
+      "viewOffset": [
+        0.35,
+        0.28,
+        0.89
+      ],
+      "physical": {
+        "distanceMly": 55,
+        "massSolar": 6500000000
+      }
+    },
+    {
+      "facts": [
+        "~600 Mly · ~120,000 ly diameter"
+      ],
+      "tags": [
+        "galaxy",
+        "ring galaxy",
+        "hoags object",
+        "real"
+      ],
+      "description": "Rare ring galaxy (~600 Mly away) featuring a spherical golden old-star core inside a detached ring of hot young blue stars.",
+      "type": "Ring Galaxy ((RP)E0)",
+      "layer": "real",
+      "id": "hoags-object",
+      "name": "Hoag's Object",
+      "category": "Galaxies",
+      "system": "Serpens Void",
+      "galaxy": "Hoag's Object",
+      "credibility": "Established",
+      "viewDistance": 52000,
+      "viewOffset": [
+        0.15,
+        0.82,
+        0.55
+      ],
+      "views": [
+        {
+          "label": "RING FACE-ON",
+          "offset": [
+            0.15,
+            0.82,
+            0.55
+          ],
+          "dist": 52000
+        },
+        {
+          "label": "OBLIQUE RING",
+          "offset": [
+            0.62,
+            0.35,
+            0.7
+          ],
+          "dist": 48000
+        }
+      ],
+      "physical": {
+        "distanceMly": 600,
+        "diameterLy": 120000
+      }
+    },
+    {
+      "facts": [
+        "(-640000, 190000, -520000)"
+      ],
+      "tags": [
+        "galaxy",
+        "interacting",
+        "fictional",
+        "imaginary"
+      ],
+      "description": "Two skewed galaxies locked mid-collision with sweeping tidal star tails.",
+      "type": "Interacting Tidal Merger Pair",
+      "layer": "imaginary",
+      "id": "the-fractured-galaxy",
+      "name": "The Fractured Galaxy",
+      "category": "Galaxies",
+      "system": "Intergalactic Void",
+      "galaxy": "Fractured Pair",
+      "credibility": "Fictional",
+      "viewDistance": 52000,
+      "viewOffset": [
+        0.35,
+        0.58,
+        0.74
+      ]
+    },
+    {
+      "id": "the-borrowed-star",
+      "name": "The Borrowed Star",
+      "type": "Gravitational Microlensing Einstein Ring",
+      "category": "Theoretical objects",
+      "system": "Relativistic Void",
+      "galaxy": "Milky Way",
+      "credibility": "Theoretical",
+      "layer": "theoretical",
+      "physical": {
+        "distanceLy": null,
+        "note": "General-relativistic microlensing concept"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 94,
+      "viewOffset": [
+        0.16,
+        0.14,
+        0.98
+      ],
+      "description": "Gravitational microlensing visualization: a compact foreground mass deflects a background star into sheared luminous Einstein arcs.",
+      "facts": [
+        "(15200, 1850, -5600) · General-relativistic microlensing concept",
+        "Background source amplification peaks at alignment"
+      ],
+      "tags": [
+        "microlensing",
+        "einstein ring",
+        "lensing",
+        "theoretical"
+      ]
+    },
+    {
+      "id": "the-pendulum-court",
+      "name": "The Pendulum Court",
+      "type": "Hierarchical Triple Star System",
+      "category": "Stars",
+      "system": "The Pendulum Court",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "layer": "imaginary",
+      "physical": {
+        "distanceLy": null,
+        "note": "Fictional hierarchical triple"
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 130,
+      "viewOffset": [
+        0.3,
+        0.62,
+        0.72
+      ],
+      "description": "Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.",
+      "facts": [
+        "(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant"
+      ],
+      "tags": [
+        "triple star",
+        "pendulum court",
+        "imaginary"
+      ]
+    },
+    {
+      "id": "the-long-witness",
+      "name": "The Long Witness",
+      "type": "Outer Circumtriple Ringed World",
+      "category": "Planets",
+      "system": "The Pendulum Court",
+      "galaxy": "Milky Way",
+      "credibility": "Fictional",
+      "layer": "imaginary",
+      "physical": null,
+      "localOffset": [
+        125,
+        0,
+        0
+      ],
+      "viewDistance": 14,
+      "viewOffset": [
+        0.52,
+        0.26,
+        0.81
+      ],
+      "description": "Ringed giant planet circling outside all three suns of The Pendulum Court.",
+      "facts": [
+        "Circumtriple orbit outside 3 stars"
+      ],
+      "tags": [
+        "planet",
+        "rings",
+        "pendulum court",
+        "imaginary"
+      ]
+    },
+    {
+      "id": "orion-spur",
+      "name": "Orion Spur",
+      "type": "Galactic Spiral-Arm Region",
+      "category": "Regions",
+      "system": "Milky Way",
+      "galaxy": "Milky Way",
+      "credibility": "Established",
+      "layer": "real",
+      "physical": {
+        "distanceLy": 0,
+        "diameterLy": 10000
+      },
+      "localOffset": [
+        0,
+        0,
+        0
+      ],
+      "viewDistance": 19500,
+      "viewOffset": [
+        0.3,
+        0.62,
+        0.72
+      ],
+      "description": "Minor spiral arm (~3,500 ly wide) of the Milky Way housing the Solar System, Sirius, Alpha Centauri, and Orion star-forming belt.",
+      "facts": [
+        "Part of the Milky Way Orion–Cygnus Spur",
+        "Anchors local solar neighbourhood between Sagittarius and Perseus arms"
+      ],
+      "tags": [
+        "region",
+        "orion spur",
+        "milky way",
+        "real"
+      ]
+    }
   ]
 }
