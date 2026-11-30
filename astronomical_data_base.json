@@ -81,6 +81,7 @@
     },
     {
       "facts": [
+        "Moons: 0 · Diameter: 4,879 km · Period: 88.0 d",
         "Semi-major axis: 0.387 AU (rendered 24.4 u)",
         "Period: 88.0 d · Eccentricity: 0.206 · Inclination: 7.0°"
       ],
@@ -103,7 +104,8 @@
         "semiMajorAxisAU": 0.387,
         "periodDays": 88,
         "eccentricity": 0.206,
-        "inclinationDeg": 7
+        "inclinationDeg": 7,
+        "moonsCount": 0
       },
       "localOffset": [
         13.911161460852318,
@@ -119,6 +121,7 @@
     },
     {
       "facts": [
+        "Moons: 0 · Diameter: 12,104 km · Period: 224.7 d",
         "Semi-major axis: 0.723 AU (rendered 31.3 u)",
         "Period: 224.7 d · Axial tilt: 177.3° (retrograde)"
       ],
@@ -141,7 +144,8 @@
         "semiMajorAxisAU": 0.723,
         "periodDays": 224.7,
         "eccentricity": 0.007,
-        "inclinationDeg": 3.39
+        "inclinationDeg": 3.39,
+        "moonsCount": 0
       },
       "localOffset": [
         -20.41005643680423,
@@ -157,6 +161,7 @@
     },
     {
       "facts": [
+        "Moons: 1 (Luna) · Diameter: 12,742 km · Period: 365.25 d",
         "Semi-major axis: 1.000 AU (rendered 36.0 u)",
         "Period: 365.25 d · Tilt: 23.44°"
       ],
@@ -179,7 +184,8 @@
         "semiMajorAxisAU": 1,
         "periodDays": 365.25,
         "eccentricity": 0.017,
-        "inclinationDeg": 0
+        "inclinationDeg": 0,
+        "moonsCount": 1
       },
       "localOffset": [
         33.20339727247962,
@@ -196,6 +202,7 @@
     },
     {
       "facts": [
+        "Moons: 2 (Phobos, Deimos) · Diameter: 6,779 km · Period: 687.0 d",
         "Semi-major axis: 1.524 AU (rendered 43.7 u)",
         "Period: 687.0 d · Eccentricity: 0.094"
       ],
@@ -218,7 +225,8 @@
         "semiMajorAxisAU": 1.524,
         "periodDays": 687,
         "eccentricity": 0.094,
-        "inclinationDeg": 1.85
+        "inclinationDeg": 1.85,
+        "moonsCount": 2
       },
       "localOffset": [
         -44.43790843920203,
@@ -272,6 +280,7 @@
     },
     {
       "facts": [
+        "Moons: 95 confirmed (Io, Europa, Ganymede, Callisto) · Diameter: 139,820 km",
         "Semi-major axis: 5.20 AU (rendered 82.3 u)",
         "Period: 11.86 yr (4,331 d) · 4:2:1 Galilean resonance"
       ],
@@ -294,7 +303,8 @@
         "semiMajorAxisAU": 5.2,
         "periodDays": 4331,
         "eccentricity": 0.049,
-        "inclinationDeg": 1.31
+        "inclinationDeg": 1.31,
+        "moonsCount": 95
       },
       "localOffset": [
         -14.437629646869693,
@@ -310,6 +320,7 @@
     },
     {
       "facts": [
+        "Moons: 146 confirmed (Titan, Enceladus, Rhea, Dione, Tethys, Mimas) · Diameter: 116,460 km",
         "Semi-major axis: 9.57 AU (rendered 115.6 u)",
         "Period: 29.45 yr (10,747 d) · Tilt: 26.73°"
       ],
@@ -332,7 +343,8 @@
         "semiMajorAxisAU": 9.57,
         "periodDays": 10747,
         "eccentricity": 0.052,
-        "inclinationDeg": 2.49
+        "inclinationDeg": 2.49,
+        "moonsCount": 146
       },
       "localOffset": [
         119.47273152026736,
@@ -348,6 +360,7 @@
     },
     {
       "facts": [
+        "Moons: 28 confirmed (Titania, Oberon, Umbriel, Ariel, Miranda) · Axial tilt: 97.77°",
         "Semi-major axis: 19.17 AU (rendered 172.5 u)",
         "Period: 84.02 yr · Axial tilt: 97.77°"
       ],
@@ -370,7 +383,8 @@
         "semiMajorAxisAU": 19.17,
         "periodDays": 30589,
         "eccentricity": 0.047,
-        "inclinationDeg": 0.77
+        "inclinationDeg": 0.77,
+        "moonsCount": 28
       },
       "localOffset": [
         -136.7518285304626,
@@ -386,6 +400,7 @@
     },
     {
       "facts": [
+        "Moons: 16 confirmed (Triton, Proteus, Nereid) · Diameter: 49,244 km",
         "Semi-major axis: 30.18 AU (rendered 225.2 u)",
         "Period: 164.79 yr (59,800 d)"
       ],
@@ -408,7 +423,8 @@
         "semiMajorAxisAU": 30.18,
         "periodDays": 59800,
         "eccentricity": 0.01,
-        "inclinationDeg": 1.77
+        "inclinationDeg": 1.77,
+        "moonsCount": 16
       },
       "localOffset": [
         152.43917188825353,
@@ -424,6 +440,7 @@
     },
     {
       "facts": [
+        "Moons: 5 (Charon, Styx, Nix, Kerberos, Hydra) · Diameter: 2,377 km",
         "Semi-major axis: 39.48 AU (rendered 263.8 u)",
         "Period: 247.9 yr · Eccentricity: 0.249 · Tilt/Inc: 17.16°"
       ],
@@ -446,7 +463,8 @@
         "semiMajorAxisAU": 39.6,
         "periodDays": 91000,
         "eccentricity": 0.252,
-        "inclinationDeg": 17.1
+        "inclinationDeg": 17.1,
+        "moonsCount": 5
       },
       "localOffset": [
         -231.7700755030308,
@@ -4088,7 +4106,36 @@
         "distanceLy": 163000,
         "diameterLy": 32200
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 9000
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 22000
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 4400
+        }
+      ]
     },
     {
       "facts": [
@@ -4148,7 +4195,36 @@
         "distanceLy": 200000,
         "diameterLy": 18900
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 6300
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 15400
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 3080
+        }
+      ]
     },
     {
       "facts": [
@@ -4237,7 +4313,36 @@
       "physical": {
         "distanceMly": 2.54
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 2880
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 7040
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 1408
+        }
+      ]
     },
     {
       "facts": [
@@ -4267,7 +4372,36 @@
       "physical": {
         "distanceMly": 2.49
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 2790
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 6820
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 1364
+        }
+      ]
     },
     {
       "facts": [
@@ -4297,7 +4431,36 @@
       "physical": {
         "distanceMly": 2.69
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 3600
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 8800
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 1760
+        }
+      ]
     },
     {
       "facts": [
@@ -4709,7 +4872,36 @@
         0.74
       ],
       "experimental": true,
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 23400
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 57200
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 11440
+        }
+      ]
     },
     {
       "id": "the-borrowed-star",
@@ -12026,6 +12218,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/"
+      ],
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 20700
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 50600
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 10120
+        }
       ]
     },
     {
@@ -12051,6 +12272,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-81/"
+      ],
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 20700
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 50600
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 10120
+        }
       ]
     },
     {
@@ -12076,6 +12326,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-82/"
+      ],
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 20700
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 50600
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 10120
+        }
       ]
     },
     {
@@ -12396,6 +12675,35 @@
         "jwst",
         "high-redshift",
         "real"
+      ],
+      "views": [
+        {
+          "label": "Near Rim View",
+          "offset": [
+            0.55,
+            0.32,
+            0.77
+          ],
+          "dist": 540
+        },
+        {
+          "label": "Top-Down Disk",
+          "offset": [
+            0.05,
+            0.96,
+            0.28
+          ],
+          "dist": 1320
+        },
+        {
+          "label": "Core Approach",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 264
+        }
       ]
     },
     {
