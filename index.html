@@ -23459,11 +23459,16 @@
 
       function installModuleEntry(entry) {
         if (entry.initialized) return;
-        const instance = entry.installer(ctx) || {};
-        entry.instance = {
-          update: typeof instance.update === 'function' ? instance.update : () => {},
-          dispose: typeof instance.dispose === 'function' ? instance.dispose : () => {}
-        };
+        try {
+          const instance = entry.installer(ctx) || {};
+          entry.instance = {
+            update: typeof instance.update === 'function' ? instance.update : () => {},
+            dispose: typeof instance.dispose === 'function' ? instance.dispose : () => {}
+          };
+        } catch (err) {
+          console.error(`Module "${entry.name}" init error:`, err);
+          entry.instance = { update: () => {}, dispose: () => {} };
+        }
         entry.initialized = true;
       }
 
@@ -25841,11 +25846,16 @@
       registry.register({ id: 'kuiper-belt', name: 'Kuiper Belt', type: 'Trans-Neptunian Belt', category: 'Asteroids', system: 'Solar System', galaxy: 'Milky Way', credibility: 'Established', layer: 'real', localOffset: [255, 0, 0], object: kuiperAnchor, viewDistance: 52, physical: { innerAU: 30, outerAU: 50 }, description: 'Outer circumstellar disc of icy trans-Neptunian bodies beyond Neptune.', facts: ['30 to 50 AU (rendered 224 to 304 u)'], tags: ['kuiper belt', 'ice', 'solar system', 'real'] });
 
       // Saturn ring icy stones/moonlets & Jupiter minor moonlet swarm
-      const saturnRingHolder = new THREE.Group();
-      saturnRingHolder.rotation.z = THREE.MathUtils.degToRad(26.73);
-      solarRefs.saturn.group.add(saturnRingHolder);
-      const saturnRingStones = buildAsteroidBelt({ parentGroup: saturnRingHolder, name: 'saturn-ring-stones', count: 480, rMin: 6.2, rMax: 10.7, ySpread: 0.16, periodBase: 14, periodSpan: 6, palette: icyPalette, scaleMin: 0.05, scalePow: 0.28 });
-      const jupiterMoonlets = buildAsteroidBelt({ parentGroup: solarRefs.jupiter.group, name: 'jupiter-moonlet-swarm', count: 160, rMin: 6.0, rMax: 16.5, ySpread: 0.65, periodBase: 18, periodSpan: 12, palette: rockyPalette, scaleMin: 0.055, scalePow: 0.32 });
+      const saturnObj = registry.get('saturn')?.object;
+      let saturnRingStones = null;
+      if (saturnObj) {
+        const saturnRingHolder = new THREE.Group();
+        saturnRingHolder.rotation.z = THREE.MathUtils.degToRad(26.73);
+        saturnObj.add(saturnRingHolder);
+        saturnRingStones = buildAsteroidBelt({ parentGroup: saturnRingHolder, name: 'saturn-ring-stones', count: 480, rMin: 6.2, rMax: 10.7, ySpread: 0.16, periodBase: 14, periodSpan: 6, palette: icyPalette, scaleMin: 0.05, scalePow: 0.28 });
+      }
+      const jupiterObj = registry.get('jupiter')?.object;
+      const jupiterMoonlets = jupiterObj ? buildAsteroidBelt({ parentGroup: jupiterObj, name: 'jupiter-moonlet-swarm', count: 160, rMin: 6.0, rMax: 16.5, ySpread: 0.65, periodBase: 18, periodSpan: 12, palette: rockyPalette, scaleMin: 0.055, scalePow: 0.32 }) : null;
 
       // 2. NACRE MINOR BODIES (layer: 'imaginary')
       const nacreMinorGroup = new THREE.Group();
@@ -25914,7 +25924,7 @@
       const ipPts = new THREE.Points(track(new THREE.BufferGeometry()).setAttribute('position', new THREE.BufferAttribute(ipPos, 3)), track(new THREE.PointsMaterial({ color: 0x99dce8, size: 0.55, map: factories.glowDotTex, transparent: true, opacity: 0.26, blending: THREE.AdditiveBlending, depthWrite: false })));
       ipPts.raycast = () => {}; nacreMinorGroup.add(ipPts);
 
-      updateAsteroidBelt(mainBelt, 0); updateAsteroidBelt(earthMarsBelt, 0); updateAsteroidBelt(kuiperBelt, 0); updateAsteroidBelt(saturnRingStones, 0); updateAsteroidBelt(jupiterMoonlets, 0); updateAsteroidBelt(shatterbelt, 0);
+      updateAsteroidBelt(mainBelt, 0); updateAsteroidBelt(earthMarsBelt, 0); updateAsteroidBelt(kuiperBelt, 0); if (saturnRingStones) updateAsteroidBelt(saturnRingStones, 0); if (jupiterMoonlets) updateAsteroidBelt(jupiterMoonlets, 0); updateAsteroidBelt(shatterbelt, 0);
 
       const antiSolar = new THREE.Vector3(), dustDir = new THREE.Vector3(), lookTargetWorld = new THREE.Vector3(), yAxis = new THREE.Vector3(0, 1, 0), secWorld = new THREE.Vector3();
       let beltTimer = 0;
@@ -25931,8 +25941,8 @@
               updateAsteroidBelt(mainBelt, days);
               updateAsteroidBelt(earthMarsBelt, days);
               updateAsteroidBelt(kuiperBelt, days);
-              updateAsteroidBelt(saturnRingStones, days);
-              updateAsteroidBelt(jupiterMoonlets, days);
+              if (saturnRingStones) updateAsteroidBelt(saturnRingStones, days);
+              if (jupiterMoonlets) updateAsteroidBelt(jupiterMoonlets, days);
             }
           }
           if (nacreMinorGroup.visible) {
