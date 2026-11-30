@@ -1,6 +1,6 @@
-# Abyssal Garden — Data & Object Audit + Preparation Plan (Opinion)
+# Universe Explorer — Data & Object Audit + Preparation Plan (Opinion)
 
-> Scope: audit of the current data/object model in `index.html`, `astronomical_data_base.json`, and `abyssal_universe_bible.md`. No code changes are proposed here; this is an opinion audit and preparation plan.
+> Scope: audit of the current data/object model in `index.html`, `astronomical_data_base.json`, and `abyssal_universe_bible.md`. This began as an opinion audit and preparation plan; §8–§9 now record the implemented phases and the final user test checklist.
 
 ## 1. Executive Summary
 
@@ -114,4 +114,49 @@ If the team is comfortable editing one large HTML file, phases 1–4 can ship wi
 
 ---
 
-*Prepared as an opinion audit. No code was modified.*
+## 8. Implemented Since Audit (Update)
+
+The following audit recommendations have now been implemented in `index.html`:
+
+- **Data unification**: `astronomical_data_base.json` is now the single runtime source; embedded inline as `#abyssal-data-base` and merged into the registry after module init (470 objects). Metadata is enriched while preserving visual `object` refs.
+- **Rename**: Product renamed from "Abyssal Garden" to "Universe Explorer" (title, brand, bible, JSON).
+- **Control improvements (audit §5 addendum)**:
+  - Double-click on a (pointer-locked or not) object selects it directly via center-screen raycast.
+  - `T` toggles a "boost toward pointed object" mode without changing the global `moveSpeed` default; `B` toggles free fast travel; the 4x–10x slider sets the multiplier; `Escape` unlocks.
+  - Crosshair gains a `.target` class and a `#target-label` while hovering a registered object; `#boost-indicator` shows the locked target.
+- **Cosmic expansion port**: 4 new fictional systems added (The Lantern Reef, The Pendulum Court, The Last Aperture, The Borrowed Star) via a `cosmic-expansion` module, with child stars/planet, animations, and registry entries (layer `imaginary`). Legacy systems were not re-registered to avoid conflicts.
+- **Map overlap fix**: added a `ZOOM MAP` / `LOCAL VIEW` toggle in the navigation panel; zoomed mode filters objects within 5000 units with sqrt radial spacing, larger hit targets, player chevron with heading, and `LOCAL VIEW` title. Fixes overlapping selectable points.
+- **Wormhole easter eggs**: paired wormholes `wormhole-alpha` (near Solar System) and `wormhole-beta` (near Nacre/imaginary) with torus + swirling shader; approaching shows "Press E to enter wormhole"; `E` plays a ~1.5s spin/fade then teleports to the paired exit (return trip supported). Both are included in the 470-object unified catalog.
+- **Phase 3 toggles & UX**: independent `GRID`, `CONST`, `LABELS`, `ECLIPTIC`, `NAMED` sky toggles with persisted state; global `X-RAY` see-through mode (opacity + depth-write reduction, persisted); `Habitable only` atlas filter backed by structured `habitable` metadata.
+- **Phase 4 content packs**: 12 real habitable-zone Earth-twin systems, 7 imaginary Earth variants (`duplicateOf: earth`), 10 scientific objects (nebulae, clusters, galaxies), all 88 IAU constellation asterisms, and a ~200-star named catalog. Catalog total: 470 objects.
+- **Phase 5 galaxy imaginary view**: `GALAXY VIEW` Real/Imaginary toggle; imaginary mode reduces dust opacity and adds a dark-matter halo, galactic-plane grid, bulge cutaway, and an "Imaginary view" label for near galaxies.
+- **Phase 6 performance & QA**:
+  - Picking is cached and throttled (~12 Hz): pick roots rebuild only on registry/layer changes, with a reusable NDC vector and object→entry map instead of per-frame `registry.getAll()` + `filter/map/find` allocations.
+  - Simulation clock DOM and navigation map/nav UI refresh are throttled (~10 Hz and ~8 Hz) instead of every frame.
+  - Deep-space LOD distance is cached (~6 Hz); named-star, constellation, label, ecliptic, and dust layers use distance-based visibility culling.
+  - Asteroid/Kuiper/Shatterbelt/Trojan `InstancedMesh` buffers use `DynamicDrawUsage`, are excluded from frustum pop-out, and refresh at ~30 Hz only while nearby and unpaused.
+  - Reusable camera quaternion/target-velocity vectors remove per-frame allocations in movement code; sector label DOM writes are diffed.
+  - Added a `PERF` overlay (FPS, frame ms, draw calls, triangles/points/lines, geometry/texture counts, quality/auto state) and a one-step auto-quality rescue when a balanced preset stays below ~30 FPS. Quality preset persists in `localStorage`; `ABYSSAL.getPerformanceInfo()` exposes the same metrics.
+  - Re-verified all extracted module scripts with `node --check`; JSON parses cleanly. Browser/Chrome testing intentionally left to the user per request.
+
+**Completed phases:** Phase 0 (audit), Phase 1 (data unification), Phase 2 (metadata enrichment: `habitable`, `constellation`, `experimental`, `seeThrough`, `duplicateOf`/`variant`), Phase 3 (toggles & UX), Phase 4 (content packs), Phase 5 (galaxy imaginary view), Phase 6 (performance & QA), Phase 7 (far-distance supercruise, `MAX_MOVE_SPEED: 250000`, `-`/`+` speed steppers, `ALIGN` / `G`), Phase 8 (3D HUD waypoint/compass arrow, nav map double-click warp, `◀ BACK` history), Phase 9 (mobile drawer tabs `NAV`/`INFO`, `100dvh`/safe-area HUD, upgraded `#mobile-touch-pad` with `⚡`/`+`/`-`/`◎`, coarse-pointer default quality, smooth canvas fade-in), plus **Multiverse & Deep-Cosmos Pack** (+12 objects: 6 real cosmological/remnant objects + 6 imaginary see-through multiverse apertures/bubbles → **482** unified objects). Final browser testing is pending on the user side.
+
+**Newly requested (added to task list):**
+- **Map overlap / local zoomed map**: In the navigation map, overlapping selectable points make selection hard. Add a zoomed-in local map view that clearly separates nearby objects/galaxies, shows the player position and heading, and allows selecting destinations. Also improve hit-testing (larger pick radius / declutter by distance). ✅ Implemented as `ZOOM MAP` / `LOCAL VIEW`.
+- **Wormhole easter eggs**: Create paired wormhole entrances in two different regions; when approaching one, show an "Enter" prompt; playing a travel-through-wormhole animation teleports the camera to the paired exit (return path included). Register both as theoretical/fictional objects in the unified data. ✅ Implemented as `wormhole-alpha` / `wormhole-beta`.
+
+## 9. Final Test Checklist (User)
+
+Static checks passed (`node --check` on all 13 module scripts, JSON parse, 482 unique IDs, inline data matches the JSON file). Browser testing was intentionally deferred per request; use this checklist when you open the app:
+
+1. **Boot & smooth start**: title shows "UNIVERSE EXPLORER"; canvas fades in smoothly; no console errors; registry log reports 482 unified objects.
+2. **Sky toggles**: `GRID`, `CONST`, `LABELS`, `ECLIPTIC`, `NAMED` each work independently; `X-RAY` makes solids translucent and restores correctly; `GALAXY VIEW: IMAGINARY` shows scale-adaptive close-up overlays (dark-matter halo, polar distance rings, radial spokes, core cutaway, and boosted star clarity) on Milky Way and all other galaxy sectors.
+3. **Atlas**: `Habitable only` filters to the 23 habitable-tagged objects; search/category tabs still work.
+4. **Map**: `ZOOM MAP` / `LOCAL VIEW` shows nearby points separated, a player chevron, and labels; click selection still works in both map modes.
+5. **Fast travel**: `T` locks a pointed target; `B` toggles free fast travel; the 4x–10x slider changes the multiplier; `Escape` releases.
+6. **Wormholes**: approach `wormhole-alpha` or `wormhole-beta`; "Press E or Tap to enter wormhole" appears; `E` (or tapping the prompt) plays the 3D Einstein-Rosen throat tunnel traversal into the paired exit wormhole's viewpoint and emerges in the destination region; entering the other returns.
+7. **Performance**: open `PERF`; check FPS, draw calls, triangles, geometry/texture counts while moving between a planet, a star system, and a galaxy. Use `QUAL` to cycle presets. If a balanced preset stays under ~30 FPS, auto-quality drops to PERFORMANCE once.
+8. **Layers/content**: toggle REAL / THEORY / IMAGINARY; visit one Earth-twin, one parallel Earth, one scientific nebula/cluster/galaxy, a constellation/named-star toggle, and one of the new real/multiverse objects (e.g. `laniakea-supercluster`, `ton-618`, `mirror-cosmos-window`, `emerald-brane-bubble`).
+9. **Navigation, speed & mobile**: test `SPD` `-`/`+` steppers, `FAST` supercruise + approach braking toward a distant target, `G` / `ALIGN`, `#abyssal-waypoint` on-screen/edge arrow, double-click warp on the nav map, `◀ BACK` history, and mobile (`<= 860px`) `NAV`/`INFO` drawer tabs + `#mobile-touch-pad` (`⚡`, `+`, `-`, `◎`).
+
+*Prepared as an opinion audit + implementation log.*

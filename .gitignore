@@ -4,3 +4,8 @@
 Thumbs.db
 workspace/
 
+# Environment variables
+.env
+.env.*
+
+

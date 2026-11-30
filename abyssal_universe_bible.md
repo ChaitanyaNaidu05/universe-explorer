@@ -1,6 +1,6 @@
-# ABYSSAL GARDEN — UNIVERSE BIBLE & MASTER COSMIC DESIGN
+# UNIVERSE EXPLORER — UNIVERSE BIBLE & MASTER COSMIC DESIGN
 
-> Canonical worldbuilding, spatial hierarchy, astronomical reference tables, and navigation architecture for **Abyssal Garden**.
+> Canonical worldbuilding, spatial hierarchy, astronomical reference tables, and navigation architecture for **Universe Explorer**.
 
 ---
 
@@ -49,7 +49,7 @@ Classification Legend:
 - **Established**: Well-characterized real system/structure with measured parameters.
 - **Theoretical**: Physically grounded theoretical astrophysical phenomenon or model.
 - **Speculative**: Scientifically inspired engineering/mega-scale concept (or existing Nacre universe).
-- **Fictional**: Original science-fiction discovery created for Abyssal Garden.
+- **Fictional**: Original science-fiction discovery created for Universe Explorer.
 
 | Stable ID | Name | Type | Parent System / Galaxy | Classification | Physical Distance / Semi-Major Axis | Canonical Position `(X, Y, Z)` | Rendered Scale / Radius | Viewing Distance |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -207,7 +207,7 @@ Both stars solve the same Keplerian anomaly $(E, e, i, \omega, \Omega)$ around t
 
 ## 8. Version 2.0 — Layered Cosmology, SDO Stars & Multi-View Galaxies
 
-Following live visual review of v1.0, **Abyssal Garden v2.0** separates observed astronomy from theoretical and fictional objects, stores verified catalog data in [`astronomical_data_base.json`](file:///c:/Users/chait/Projects/galaxy_visuals/astronomical_data_base.json), upgrades stellar and relativistic shaders, and eliminates startup blocking.
+Following live visual review of v1.0, **Universe Explorer v2.0** separates observed astronomy from theoretical and fictional objects, stores verified catalog data in [`astronomical_data_base.json`](file:///c:/Users/chait/Projects/galaxy_visuals/astronomical_data_base.json), upgrades stellar and relativistic shaders, and eliminates startup blocking.
 
 ### 8.1 Curated Reference Dataset & Layer Architecture
 - **Persisted Data Store**: [`astronomical_data_base.json`](file:///c:/Users/chait/Projects/galaxy_visuals/astronomical_data_base.json) records verified parameters and source URLs (`12` bibliography entries) covering the Solar System (`solarSystem`), `11` real star/exoplanet systems (`realStarAndExoplanetSystems`), `8` real extreme stellar/compact systems + `10` real galaxies (`realExtremeAndGalaxies`), and `5` relativistic theoretical systems (`theoreticalSystems`).
