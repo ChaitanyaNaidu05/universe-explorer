@@ -2458,7 +2458,7 @@
     },
     {
       "facts": [
-        "Spectral class: G1V · Anchor of Nacre at (0, 0, 0)"
+        "Spectral class: G1V · Anchor of Nacre at (-36000, -2400, -28000)"
       ],
       "tags": [
         "star",
@@ -2828,7 +2828,7 @@
     },
     {
       "facts": [
-        "(950, -140, 1200)"
+        "(-25800, -1800, -19600)"
       ],
       "tags": [
         "star",
@@ -3753,7 +3753,7 @@
     },
     {
       "facts": [
-        "(-16800, 1400, 11400) · 420 orbital resonant spire collectors"
+        "(-26800, 2200, 17400) · 420 orbital resonant spire collectors"
       ],
       "tags": [
         "dyson",
@@ -3802,7 +3802,7 @@
     },
     {
       "facts": [
-        "(-7200, 1100, -8400) · 2:1 mass ratio",
+        "(-27200, 2100, -24400) · 2:1 mass ratio",
         "Trigger Inspiral to witness chirp & coalesced ringdown remnant"
       ],
       "tags": [
@@ -3832,7 +3832,7 @@
     },
     {
       "facts": [
-        "(-5400, -640, 4800) · Chromatic Fresnel shader crystals"
+        "(-28400, -1640, 21800) · Chromatic Fresnel shader crystals"
       ],
       "tags": [
         "megastructure",
@@ -3859,7 +3859,7 @@
     },
     {
       "facts": [
-        "(12400, -1800, -11200)"
+        "(26400, -2200, -25200)"
       ],
       "tags": [
         "nebula",
@@ -3918,7 +3918,7 @@
     },
     {
       "facts": [
-        "(-14200, 2200, 9600)"
+        "(-27200, 2600, 18600)"
       ],
       "tags": [
         "rogue planet",
@@ -3944,7 +3944,7 @@
     },
     {
       "facts": [
-        "(16800, -1100, 12400)"
+        "(29800, -1800, 24400)"
       ],
       "tags": [
         "nebula",
@@ -4000,7 +4000,7 @@
     },
     {
       "facts": [
-        "(-11800, -1400, -16200)"
+        "(-24800, -1900, -24200)"
       ],
       "tags": [
         "three body",
@@ -5133,7 +5133,7 @@
       ],
       "description": "Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.",
       "facts": [
-        "(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant"
+        "(-29400, 2900, 14200) · Inner binary + outer tertiary + wide ringed giant"
       ],
       "tags": [
         "triple star",

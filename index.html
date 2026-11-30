@@ -2788,7 +2788,7 @@
     },
     {
       "facts": [
-        "Spectral class: G1V · Anchor of Nacre at (0, 0, 0)"
+        "Spectral class: G1V · Anchor of Nacre at (-36000, -2400, -28000)"
       ],
       "tags": [
         "star",
@@ -3158,7 +3158,7 @@
     },
     {
       "facts": [
-        "(950, -140, 1200)"
+        "(-25800, -1800, -19600)"
       ],
       "tags": [
         "star",
@@ -4083,7 +4083,7 @@
     },
     {
       "facts": [
-        "(-16800, 1400, 11400) · 420 orbital resonant spire collectors"
+        "(-26800, 2200, 17400) · 420 orbital resonant spire collectors"
       ],
       "tags": [
         "dyson",
@@ -4132,7 +4132,7 @@
     },
     {
       "facts": [
-        "(-7200, 1100, -8400) · 2:1 mass ratio",
+        "(-27200, 2100, -24400) · 2:1 mass ratio",
         "Trigger Inspiral to witness chirp & coalesced ringdown remnant"
       ],
       "tags": [
@@ -4162,7 +4162,7 @@
     },
     {
       "facts": [
-        "(-5400, -640, 4800) · Chromatic Fresnel shader crystals"
+        "(-28400, -1640, 21800) · Chromatic Fresnel shader crystals"
       ],
       "tags": [
         "megastructure",
@@ -4189,7 +4189,7 @@
     },
     {
       "facts": [
-        "(12400, -1800, -11200)"
+        "(26400, -2200, -25200)"
       ],
       "tags": [
         "nebula",
@@ -4248,7 +4248,7 @@
     },
     {
       "facts": [
-        "(-14200, 2200, 9600)"
+        "(-27200, 2600, 18600)"
       ],
       "tags": [
         "rogue planet",
@@ -4274,7 +4274,7 @@
     },
     {
       "facts": [
-        "(16800, -1100, 12400)"
+        "(29800, -1800, 24400)"
       ],
       "tags": [
         "nebula",
@@ -4330,7 +4330,7 @@
     },
     {
       "facts": [
-        "(-11800, -1400, -16200)"
+        "(-24800, -1900, -24200)"
       ],
       "tags": [
         "three body",
@@ -5463,7 +5463,7 @@
       ],
       "description": "Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.",
       "facts": [
-        "(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant"
+        "(-29400, 2900, 14200) · Inner binary + outer tertiary + wide ringed giant"
       ],
       "tags": [
         "triple star",
@@ -22837,6 +22837,16 @@
           if (!layers.real && !layers.theoretical && !layers.imaginary) {
             layers.real = true;
           }
+          if (!layers.imaginary && layers.real && !layers.theoretical && galaxyImaginaryMode) {
+            if (window.ABYSSAL && window.ABYSSAL.setGalaxyImaginaryMode) {
+              window.ABYSSAL.setGalaxyImaginaryMode(false);
+            } else {
+              galaxyImaginaryMode = false;
+              ctx.galaxyImaginaryMode = false;
+              window.galaxyImaginaryMode = false;
+              events.emit('galaxyView:changed', false);
+            }
+          }
           updateLayerUI();
           universe.syncAllSectors();
           events.emit('layers:changed', { ...layers });
@@ -23516,15 +23526,13 @@
                applyXrayMode();
              }
            } catch (e) { /* ignore */ }
-           try {
-             if (localStorage.getItem('galaxyImaginaryMode') === '1') {
-               galaxyImaginaryMode = true;
-               if (window.ABYSSAL) window.ABYSSAL.galaxyImaginaryMode = true;
-               if (typeof ctx !== 'undefined' && ctx) ctx.galaxyImaginaryMode = true;
-               window.galaxyImaginaryMode = true;
-             }
-           } catch (e) { /* ignore */ }
-           if (registry.has('sun')) ui.selectObject('sun');
+          // Always initialize in GALAXY VIEW: REAL on page load so Real-only mode never shows Imaginary overlays
+          galaxyImaginaryMode = false;
+          if (window.ABYSSAL) window.ABYSSAL.galaxyImaginaryMode = false;
+          if (typeof ctx !== 'undefined' && ctx) ctx.galaxyImaginaryMode = false;
+          window.galaxyImaginaryMode = false;
+          try { localStorage.setItem('galaxyImaginaryMode', '0'); } catch (e) { /* ignore */ }
+          if (registry.has('sun')) ui.selectObject('sun');
           events.emit('abyssal:ready', { modules: registeredModules.map((m) => m.name) });
           const canvasContainerEl = document.getElementById('abyssal-canvas-container');
           if (canvasContainerEl) requestAnimationFrame(() => canvasContainerEl.classList.add('ready'));
@@ -23652,7 +23660,15 @@
         }
       }
 
-      function isChainVisible(obj) { let c = obj; while (c) { if (!c.visible) return false; c = c.parent; } return true; }
+      function isChainVisible(obj) {
+        let c = obj, last = null;
+        while (c) {
+          if (!c.visible) return false;
+          last = c;
+          c = c.parent;
+        }
+        return last === scene;
+      }
 
       function invalidatePickRoots() { pickRootsDirty = true; }
       events.on('registry:added', invalidatePickRoots);
@@ -23665,7 +23681,7 @@
         const entries = registry.getAll();
         for (let i = 0; i < entries.length; i++) {
           const item = entries[i];
-          if (!item.object) continue;
+          if (!item.object || !universe.isLayerActive(item.layer)) continue;
           pickRoots.push(item.object);
           if (!entryByObject.has(item.object)) entryByObject.set(item.object, item);
         }
@@ -23677,6 +23693,8 @@
         visiblePickRoots.length = 0;
         for (let i = 0; i < pickRoots.length; i++) {
           const root = pickRoots[i];
+          const rec = entryByObject.get(root);
+          if (rec && !universe.isLayerActive(rec.layer)) continue;
           if (isChainVisible(root)) visiblePickRoots.push(root);
         }
         centerRaycaster.setFromCamera(centerPointer, camera);
@@ -24352,7 +24370,6 @@
         galaxyViewBtn.id = 'btn-galaxy-view';
         galaxyViewBtn.textContent = 'GALAXY VIEW: REAL';
         galaxyViewBtn.title = 'Toggle galaxy imaginary / see-through view';
-        try { if (localStorage.getItem('galaxyImaginaryMode') === '1') { window.ABYSSAL && window.ABYSSAL.setGalaxyImaginaryMode && window.ABYSSAL.setGalaxyImaginaryMode(true); } } catch (e) {}
         galaxyViewBtn.classList.toggle('active', !!(window.ABYSSAL && window.ABYSSAL.galaxyImaginaryMode));
         galaxyViewBtn.addEventListener('click', () => {
           const on = window.ABYSSAL ? window.ABYSSAL.toggleGalaxyView() : false;
@@ -25711,7 +25728,7 @@
       // 3. IMAGINARY / FICTIONAL PRESERVED SYSTEMS (layer: 'imaginary')
       // ===============================================================
       const nacreCanon = [-36000, -2400, -28000];
-      const nacreGroup = registerSectorGroup('nacre-system', 'Nacre System (Imaginary)', nacreCanon, 'imaginary', 32000);
+      const nacreGroup = registerSectorGroup('nacre-system', 'Nacre System (Imaginary)', nacreCanon, 'imaginary', 26000);
       nacreGroup.add(createStar({
         id: 'asterion', name: 'Asterion', displayType: 'G1V Yellow-White Star', position: [0, 0, 0], radius: 6.2,
         colorCore: 0xfff6d8, colorEdge: 0xf48c28, colorCorona: 0xffc66b, lightIntensity: 4.2, lightDistance: 460,
@@ -25732,14 +25749,14 @@
         addOrbitingBody({ parentGroup: orison.group, sectorGroup: nacreGroup, systemName: 'Nacre System', credibility: 'Fictional', layer: 'imaginary', orbitColor: 0x8b6cff, orbitOpacity: 0.16, orbit: { a: m.a, e: 0.02, i: 0.05, omega: 0.2, lan: 0.3, period: m.period, m0: m.m0 }, spec: { id: m.id, name: m.name, type: m.type, displayType: 'Gas Giant Moon', category: 'Moons', radius: m.r, seed: m.seed, clouds: false, atmosphere: true, rotationSpeed: 0.2, description: 'Resonant moon of Orison.', facts: [`Parent: Orison · ${m.a} u`], tags: ['moon', 'orison', 'nacre'] } });
       }
 
-      const vesperCanon = [-12800, -1400, -9600];
-      const vesperGroup = registerSectorGroup('vespers-lantern-system', "Vesper's Lantern (Imaginary)", vesperCanon, 'imaginary', 16000);
-      vesperGroup.add(createStar({ id: 'vespers-lantern', name: "Vesper's Lantern", displayType: 'M3V Red Dwarf', position: [0, 0, 0], radius: 4.2, colorCore: 0xff8a65, colorEdge: 0xb8291e, colorCorona: 0xff4530, lightIntensity: 2.8, lightDistance: 240, systemName: "Vesper's Lantern", credibility: 'Fictional', layer: 'imaginary', sectorCanonical: vesperCanon, description: 'Dim frontier red dwarf.', facts: ['(950, -140, 1200)'], tags: ['star', 'vesper', 'imaginary'] }));
+      const vesperCanon = [-25800, -1800, -19600];
+      const vesperGroup = registerSectorGroup('vespers-lantern-system', "Vesper's Lantern (Imaginary)", vesperCanon, 'imaginary', 20000);
+      vesperGroup.add(createStar({ id: 'vespers-lantern', name: "Vesper's Lantern", displayType: 'M3V Red Dwarf', position: [0, 0, 0], radius: 4.2, colorCore: 0xff8a65, colorEdge: 0xb8291e, colorCorona: 0xff4530, lightIntensity: 2.8, lightDistance: 240, systemName: "Vesper's Lantern", credibility: 'Fictional', layer: 'imaginary', sectorCanonical: vesperCanon, description: 'Dim frontier red dwarf.', facts: ['(-25800, -1800, -19600)'], tags: ['star', 'vesper', 'imaginary'] }));
       const emberfall = addOrbitingBody({ parentGroup: vesperGroup, sectorGroup: vesperGroup, systemName: "Vesper's Lantern", credibility: 'Fictional', layer: 'imaginary', orbitColor: 0xff6b57, orbitOpacity: 0.2, orbit: { a: 22, e: 0.05, i: 0.05, omega: 0.3, lan: 0.7, period: 48, m0: 1.4 }, spec: { id: 'emberfall', name: 'Emberfall', type: 'rocky', displayType: 'Rocky Planet', radius: 1.9, seed: 707, clouds: false, rotationSpeed: 0.14, description: 'Rusty silicate world.', facts: ['22 u'], tags: ['planet', 'vesper'] } });
       addOrbitingBody({ parentGroup: emberfall.group, sectorGroup: vesperGroup, systemName: "Vesper's Lantern", credibility: 'Fictional', layer: 'imaginary', orbitColor: 0xa6e4ff, orbitOpacity: 0.18, orbit: { a: 4.4, e: 0.02, i: 0.1, omega: 0, lan: 0, period: 12, m0: 0.9 }, spec: { id: 'glimmer', name: 'Glimmer', type: 'ice', displayType: 'Icy Moon', category: 'Moons', radius: 0.55, seed: 717, clouds: false, atmosphere: false, rotationSpeed: 0.16, description: 'Pale frost moon.', facts: ['Parent: Emberfall'], tags: ['moon', 'vesper'] } });
 
-      const twinwakeCanon = [-14200, 1200, -11400];
-      const twinwakeGroup = registerSectorGroup('twinwake-system', 'Twinwake (Imaginary)', twinwakeCanon, 'imaginary', 16000);
+      const twinwakeCanon = [-28200, 1600, -21400];
+      const twinwakeGroup = registerSectorGroup('twinwake-system', 'Twinwake (Imaginary)', twinwakeCanon, 'imaginary', 20000);
       createBinaryPair({
         parentGroup: twinwakeGroup, sectorCanonical: twinwakeCanon, systemName: 'Twinwake', aTotal: 18, e: 0.06, i: 0.04, omega: 0.2, lan: 0, period: 24, m0: 0, layer: 'imaginary',
         star1: { id: 'twinwake-a', name: 'Twinwake Alpha', displayType: 'B9V Cyan-Blue Star', mass: 1.45, radius: 4.5, colorCore: 0xd8f8ff, colorEdge: 0x38bdf8, colorCorona: 0x4de8e0, lightIntensity: 2.9, lightDistance: 260, credibility: 'Fictional', viewDistance: 28, description: 'Cyan-blue primary of Twinwake.', facts: ['1.45 M☉ · 24 d'], tags: ['star', 'binary', 'twinwake'] },
@@ -25862,7 +25879,7 @@
       const nacreMinorGroup = new THREE.Group();
       nacreMinorGroup.name = 'nacre-minor-bodies';
       rootGroup.add(nacreMinorGroup);
-      universe.attachSector(nacreMinorGroup, -36000, -2400, -28000, { maxRenderDist: 28000, layer: 'imaginary' });
+      universe.attachSector(nacreMinorGroup, -36000, -2400, -28000, { maxRenderDist: 26000, layer: 'imaginary' });
 
       const shatterbelt = buildAsteroidBelt({ parentGroup: nacreMinorGroup, name: 'shatterbelt-asteroids', count: 1200, rMin: 64, rMax: 83, ySpread: 4.6, periodBase: 195, periodSpan: 4.8, palette: rockyPalette });
       const shatterbeltAnchor = new THREE.Object3D(); shatterbeltAnchor.position.set(72, 0, 0); nacreMinorGroup.add(shatterbeltAnchor);
@@ -26210,8 +26227,8 @@
       // ===============================================================
       // B. THEORETICAL RELATIVISTIC PHENOMENA (layer: 'theoretical')
       // ===============================================================
-      // 1. Morris-Thorne Spherical Traversable Wormhole (14600, -950, -13500)
-      const mtGroup = makeSector('morris-thorne-sector', 'Morris-Thorne Wormhole', 14600, -950, -13500, 'theoretical', 28000);
+      // 1. Morris-Thorne Spherical Traversable Wormhole (27600, -1450, -23500)
+      const mtGroup = makeSector('morris-thorne-sector', 'Morris-Thorne Wormhole', 27600, -1450, -23500, 'theoretical', 22000);
       const mtMat = track(new THREE.ShaderMaterial({
         uniforms: { uTime: { value: 0 } },
         vertexShader: `
@@ -26277,7 +26294,7 @@
 
       // 2. Gargantua-Class Kerr SMBH + ISCO Blanets (-18500, 1400, -19800)
       const garCanon = [-18500, 1400, -19800];
-      const garGroup = makeSector('gargantua-blanet-sector', 'Gargantua Kerr SMBH & Blanets', ...garCanon, 'theoretical', 32000);
+      const garGroup = makeSector('gargantua-blanet-sector', 'Gargantua Kerr SMBH & Blanets', ...garCanon, 'theoretical', 24000);
       const garRig = createBlackHoleRig({ ehRadius: 16, diskInner: 21, diskOuter: 68, innerCol: [1.0, 0.94, 0.82], midCol: [1.0, 0.62, 0.24], outerCol: [0.85, 0.34, 0.08], lensColA: [1.0, 0.65, 0.25], lensColB: [1.0, 0.94, 0.72], doppler: 0.45, tiltX: Math.PI * 0.47, tiltY: 0.08, archedLensing: true });
       garGroup.add(garRig.group);
       const blanetLight = new THREE.PointLight(0xffcf88, 3.8, 220); garGroup.add(blanetLight); lights.register(blanetLight, 600, garCanon);
@@ -26348,9 +26365,9 @@
       registry.register({ id: 'the-cold-threshold', name: 'The Cold Threshold', type: 'Tidal Disruption Event', category: 'Black holes', system: 'Outer Halo', galaxy: 'Milky Way', credibility: 'Theoretical', layer: 'theoretical', object: ctGroup, viewDistance: 95, viewOffset: [0.42, 0.48, 0.77], description: 'Wandering black hole tearing apart a passing star inside its Hills tidal radius in a luminous tidal disruption flare.', facts: ['Tidal radius R_t ≈ R_* (M_BH / M_*)^(1/3)', 'Bound stellar debris forms a bright accretion flare ribbon'], tags: ['black hole', 'tde', 'theoretical'] });
       updatables.push((frame) => { if (ctGroup.visible) ctRig.update(frame); });
 
-      // 4. The Borrowed Star (15200, 1850, -5600) [THEORETICAL: Gravitational Microlensing Einstein Ring]
-      const bsCanon = [15200, 1850, -5600];
-      const bsGroup = makeSector('the-borrowed-star-sector', 'The Borrowed Star (Microlensing)', ...bsCanon, 'theoretical', 24000);
+      // 4. The Borrowed Star (28200, 2450, -21600) [THEORETICAL: Gravitational Microlensing Einstein Ring]
+      const bsCanon = [28200, 2450, -21600];
+      const bsGroup = makeSector('the-borrowed-star-sector', 'The Borrowed Star (Microlensing)', ...bsCanon, 'theoretical', 22000);
       bsGroup.add(factories.createStar({ id: 'borrowed-star-lens', name: 'Foreground Compact Lens', displayType: 'Gravitational Lens Star', category: 'Stars', position: [0, 0, 0], radius: 3.4, colorCore: 0xffe4b5, colorEdge: 0xd97706, colorCorona: 0xfbbf24, lightIntensity: 2.2, lightDistance: 140, systemName: 'The Borrowed Star', credibility: 'Theoretical', layer: 'theoretical', sectorCanonical: bsCanon, skipRegister: true }));
       const einMat = track(new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
@@ -26397,13 +26414,13 @@
       // ===============================================================
       // C. IMAGINARY / FICTIONAL DISCOVERIES (layer: 'imaginary')
       // ===============================================================
-      const qeGroup = makeSector('the-quiet-engine-sector', 'The Quiet Engine', -22500, 2800, -18500, 'imaginary');
+      const qeGroup = makeSector('the-quiet-engine-sector', 'The Quiet Engine', -22500, 2800, -18500, 'imaginary', 24000);
       const qeRig = createBlackHoleRig({ ehRadius: 18, diskInner: 23, diskOuter: 79.2, doppler: 0.22 });
       qeGroup.add(qeRig.group);
-      registry.register({ id: 'the-quiet-engine', name: 'The Quiet Engine', type: 'Supermassive Black Hole', category: 'Black holes', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: qeGroup, viewDistance: 135, viewOffset: [0.25, 0.38, 0.89], description: 'Please maintain a respectful distance. Colossal Nacre-sector singularity.', facts: ['(-800, 250, -1100)'], tags: ['black hole', 'quiet engine', 'imaginary'] });
+      registry.register({ id: 'the-quiet-engine', name: 'The Quiet Engine', type: 'Supermassive Black Hole', category: 'Black holes', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: qeGroup, viewDistance: 135, viewOffset: [0.25, 0.38, 0.89], description: 'Please maintain a respectful distance. Colossal Nacre-sector singularity.', facts: ['(-22500, 2800, -18500)'], tags: ['black hole', 'quiet engine', 'imaginary'] });
       updatables.push((frame) => { if (qeGroup.visible) qeRig.update(frame); });
 
-      const bwGroup = makeSector('bellwether-sector', 'Bellwether Pulsar', 18400, -1200, 14800, 'imaginary');
+      const bwGroup = makeSector('bellwether-sector', 'Bellwether Pulsar', 31400, -1800, 22800, 'imaginary', 20000);
       bwGroup.add(new THREE.Mesh(track(new THREE.SphereGeometry(4.2, 28, 20)), track(new THREE.MeshBasicMaterial({ color: 0xe6f9ff }))));
       const bwAura = new THREE.Mesh(track(new THREE.SphereGeometry(8.5, 28, 20)), track(new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, blending: THREE.AdditiveBlending, depthWrite: false }))); bwAura.raycast = () => {}; bwGroup.add(bwAura);
       const bwPivot = new THREE.Group(); bwPivot.rotation.z = 0.55; bwGroup.add(bwPivot);
@@ -26414,11 +26431,11 @@
       for (let i = 0; i < 320; i++) { const r = 10 + Math.random() * 28, a = Math.random() * Math.PI * 2; bwPos[i * 3] = Math.cos(a) * r; bwPos[i * 3 + 1] = (Math.random() - 0.5) * 14; bwPos[i * 3 + 2] = Math.sin(a) * r; }
       const bwPts = new THREE.Points(track(new THREE.BufferGeometry()).setAttribute('position', new THREE.BufferAttribute(bwPos, 3)), track(new THREE.PointsMaterial({ color: 0x93e6ff, size: 1.1, map: factories.glowDotTex, transparent: true, opacity: 0.65, blending: THREE.AdditiveBlending, depthWrite: false })));
       bwPts.raycast = () => {}; bwGroup.add(bwPts);
-      registry.register({ id: 'bellwether', name: 'Bellwether', type: 'Millisecond Pulsar', category: 'Neutron stars', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: bwGroup, viewDistance: 85, viewOffset: [0.32, 0.28, 0.90], description: 'Rapidly spinning neutron beacon on the Nacre frontier.', facts: ['(850, 120, -700)'], tags: ['pulsar', 'bellwether', 'imaginary'] });
+      registry.register({ id: 'bellwether', name: 'Bellwether', type: 'Millisecond Pulsar', category: 'Neutron stars', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: bwGroup, viewDistance: 85, viewOffset: [0.32, 0.28, 0.90], description: 'Rapidly spinning neutron beacon on the Nacre frontier.', facts: ['(31400, -1800, 22800)'], tags: ['pulsar', 'bellwether', 'imaginary'] });
       let pulsarPhase = 0;
       updatables.push((frame) => { if (!bwGroup.visible) return; if (!frame.paused) { pulsarPhase += frame.dt * 2.8; bwPivot.rotation.y += frame.dt * 2.6; } bwAura.scale.setScalar(1 + Math.sin(pulsarPhase * 3.0) * 0.14); });
 
-      const dysonGroup = makeSector('choir-of-needles-sector', 'Choir of Needles', -16800, 1400, 11400, 'imaginary');
+      const dysonGroup = makeSector('choir-of-needles-sector', 'Choir of Needles', -26800, 2200, 17400, 'imaginary', 22000);
       dysonGroup.add(new THREE.Mesh(track(new THREE.SphereGeometry(10, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0xffebb8 }))), new THREE.Mesh(track(new THREE.SphereGeometry(15.5, 28, 22)), track(new THREE.MeshBasicMaterial({ color: 0xe8b95a, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }))));
       const panelCount = 420, dysonMesh = new THREE.InstancedMesh(track(new THREE.ConeGeometry(0.45, 3.6, 6)), track(new THREE.MeshStandardMaterial({ color: 0x162b3d, emissive: 0x4de8e0, emissiveIntensity: 0.72, metalness: 0.9, roughness: 0.18 })), panelCount);
       dysonMesh.raycast = () => {}; dysonMesh.frustumCulled = false; dysonGroup.add(dysonMesh);
@@ -26434,7 +26451,7 @@
         dysonMesh.instanceMatrix.needsUpdate = true;
       }
       updateDysonSwarm(0);
-      registry.register({ id: 'choir-of-needles', name: 'Choir of Needles', type: 'Dyson Swarm Megastructure', category: 'Megastructures', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: dysonGroup, viewDistance: 80, viewOffset: [0.38, 0.34, 0.86], description: '420 tapered resonant Dyson needles harvesting stellar output in inclined shells.', facts: ['(-16800, 1400, 11400) · 420 orbital resonant spire collectors'], tags: ['dyson', 'megastructure', 'choir of needles', 'imaginary'] });
+      registry.register({ id: 'choir-of-needles', name: 'Choir of Needles', type: 'Dyson Swarm Megastructure', category: 'Megastructures', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: dysonGroup, viewDistance: 80, viewOffset: [0.38, 0.34, 0.86], description: '420 tapered resonant Dyson needles harvesting stellar output in inclined shells.', facts: ['(-26800, 2200, 17400) · 420 orbital resonant spire collectors'], tags: ['dyson', 'megastructure', 'choir of needles', 'imaginary'] });
       let dysonTime = 0;
       updatables.push((frame) => {
         if (!dysonGroup.visible) return;
@@ -26450,8 +26467,8 @@
       registry.register({ id: 'hush', name: 'Hush', type: 'Rogue Ice Planet', category: 'Planets', system: 'Deep Void', galaxy: 'Milky Way', credibility: 'Speculative', layer: 'imaginary', object: hushGroup, viewDistance: 28, description: 'Starless frozen wanderer with cyan exosphere.', facts: ['(-600, -200, -1600)'], tags: ['rogue planet', 'hush', 'imaginary'] });
       updatables.push((frame) => { if (hushGroup.visible && !frame.paused) hushGroup.rotation.y += frame.deltaDays * 0.08; });
 
-      // Binary Abyss (-7200, 1100, -8400) [IMAGINARY]
-      const baGroup = makeSector('the-binary-abyss-sector', 'The Binary Abyss', -7200, 1100, -8400, 'imaginary', 32000);
+      // Binary Abyss (-27200, 2100, -24400) [IMAGINARY]
+      const baGroup = makeSector('the-binary-abyss-sector', 'The Binary Abyss', -27200, 2100, -24400, 'imaginary', 24000);
       const baBhA = createBlackHoleRig({ ehRadius: 11, diskInner: 14, diskOuter: 28, innerCol: [1.0, 0.96, 0.88], midCol: [0.35, 0.88, 1.0], outerCol: [0.58, 0.36, 1.0], lensColA: [0.35, 0.88, 1.0], lensColB: [1.0, 0.72, 0.38], doppler: 0.35, tiltX: Math.PI * 0.48 });
       const baBhB = createBlackHoleRig({ ehRadius: 8, diskInner: 10.5, diskOuter: 21, innerCol: [1.0, 0.94, 0.84], midCol: [1.0, 0.52, 0.22], outerCol: [0.68, 0.32, 0.98], lensColA: [0.68, 0.32, 0.98], lensColB: [1.0, 0.76, 0.42], doppler: 0.35, tiltX: Math.PI * 0.48 });
       baGroup.add(baBhA.group, baBhB.group);
@@ -26470,7 +26487,7 @@
         resetBinaryInspiral() { baState.inspiraling = false; baState.merged = false; baState.sep = 52; baState.chirpProgress = 0; baState.ringdown = 0; baBhA.group.visible = true; baBhB.group.visible = true; baBhA.group.scale.setScalar(1); gwRing.material.opacity = 0; gwRing2.material.opacity = 0; },
         baState
       };
-      registry.register({ id: 'the-binary-abyss', name: 'The Binary Abyss', type: 'Binary Supermassive Black Holes', category: 'Black holes', system: 'Galactic Frontier', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: baGroup, viewDistance: 145, viewOffset: [0.32, 0.56, 0.76], hasInspiralAction: true, description: 'Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral coalescence.', facts: ['(-7200, 1100, -8400) · 2:1 mass ratio', 'Trigger Inspiral to witness chirp & coalesced ringdown remnant'], tags: ['binary black hole', 'binary abyss', 'inspiral', 'imaginary'] });
+      registry.register({ id: 'the-binary-abyss', name: 'The Binary Abyss', type: 'Binary Supermassive Black Holes', category: 'Black holes', system: 'Galactic Frontier', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: baGroup, viewDistance: 145, viewOffset: [0.32, 0.56, 0.76], hasInspiralAction: true, description: 'Two massive singularities orbiting inside a twisted circumbinary plasma disk with interactive Inspiral coalescence.', facts: ['(-27200, 2100, -24400) · 2:1 mass ratio', 'Trigger Inspiral to witness chirp & coalesced ringdown remnant'], tags: ['binary black hole', 'binary abyss', 'inspiral', 'imaginary'] });
       updatables.push((frame) => {
         if (!baGroup.visible) return;
         if (baState.inspiraling && !baState.merged && !frame.paused) {
@@ -26490,8 +26507,8 @@
         baOuterMat.uniforms.uTwist.value = 1.0 + baState.chirpProgress * 2.2 * (frame.paused ? 0 : 1);
       });
 
-      // Glass Cathedral (-5400, -640, 4800), Drowned Sun, Wandering Choir, Pelagic Nursery, Impossible Orbit, Silent Observatory, Pendulum Court [IMAGINARY]
-      const gcCanon = [-5400, -640, 4800], gcGroup = makeSector('the-glass-cathedral-sector', 'The Glass Cathedral', ...gcCanon, 'imaginary');
+      // Glass Cathedral (-28400, -1640, 21800), Drowned Sun, Wandering Choir, Pelagic Nursery, Impossible Orbit, Silent Observatory, Pendulum Court [IMAGINARY]
+      const gcCanon = [-28400, -1640, 21800], gcGroup = makeSector('the-glass-cathedral-sector', 'The Glass Cathedral', ...gcCanon, 'imaginary', 22000);
       gcGroup.add(factories.createStar({ id: 'cathedral-heart-star', name: 'Cathedral Heart', displayType: 'Caged Luminous Core', position: [0, 0, 0], radius: 6.2, colorCore: 0xf0ffff, colorEdge: 0x4de8e0, colorCorona: 0x8b6cff, lightIntensity: 3.4, lightDistance: 160, systemName: 'The Glass Cathedral', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: gcCanon, skipRegister: true }));
       const prismCount = 720;
       const prismMat = track(new THREE.ShaderMaterial({
@@ -26523,7 +26540,7 @@
       prismMesh.raycast = () => {}; prismMesh.frustumCulled = false; gcGroup.add(prismMesh);
       const prismData = [];
       for (let i = 0; i < prismCount; i++) { const sh = i % 3; prismData.push({ r: 22 + sh * 13, arch: (i % 12) / 12 * Math.PI * 2, lat: ((Math.floor(i / 12) % 20) / 19 - 0.5) * Math.PI * 0.86, speed: (0.14 - sh * 0.03) * (sh % 2 === 0 ? 1 : -1) }); }
-      registry.register({ id: 'the-glass-cathedral', name: 'The Glass Cathedral', type: 'Prismatic Orbital Megastructure', category: 'Megastructures', system: 'Outer Orion Spur', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: gcGroup, viewDistance: 92, viewOffset: [0.42, 0.38, 0.82], description: '720 chromatic Fresnel prism-panels suspended in counter-rotating cathedral shells.', facts: ['(-5400, -640, 4800) · Chromatic Fresnel shader crystals'], tags: ['megastructure', 'glass cathedral', 'imaginary'] });
+      registry.register({ id: 'the-glass-cathedral', name: 'The Glass Cathedral', type: 'Prismatic Orbital Megastructure', category: 'Megastructures', system: 'Outer Orion Spur', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: gcGroup, viewDistance: 92, viewOffset: [0.42, 0.38, 0.82], description: '720 chromatic Fresnel prism-panels suspended in counter-rotating cathedral shells.', facts: ['(-28400, -1640, 21800) · Chromatic Fresnel shader crystals'], tags: ['megastructure', 'glass cathedral', 'imaginary'] });
       let gcTime = 0; const gcDummy = new THREE.Object3D();
       function updateGlassCathedral(t) {
         for (let i = 0; i < prismCount; i++) {
@@ -26543,8 +26560,8 @@
         updateGlassCathedral(gcTime);
       });
 
-      const dsCanon = [12400, -1800, -11200], dsGroup = makeSector('the-drowned-sun-sector', 'The Drowned Sun', ...dsCanon, 'imaginary');
-      dsGroup.add(factories.createStar({ id: 'the-drowned-sun', name: 'The Drowned Sun', displayType: 'Nebula-Veiled Luminous Star', category: 'Stars', position: [0, 0, 0], radius: 5.8, colorCore: 0xdffef6, colorEdge: 0x10b981, colorCorona: 0x4de8e0, lightIntensity: 3.6, lightDistance: 220, systemName: 'The Drowned Sun', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: dsCanon, viewDistance: 96, viewOffset: [0.35, 0.30, 0.89], description: 'Emerald-gold star submerged in layered FBM ionized nebula veils.', facts: ['(12400, -1800, -11200)'], tags: ['nebula', 'drowned sun', 'imaginary'] }));
+      const dsCanon = [26400, -2200, -25200], dsGroup = makeSector('the-drowned-sun-sector', 'The Drowned Sun', ...dsCanon, 'imaginary', 22000);
+      dsGroup.add(factories.createStar({ id: 'the-drowned-sun', name: 'The Drowned Sun', displayType: 'Nebula-Veiled Luminous Star', category: 'Stars', position: [0, 0, 0], radius: 5.8, colorCore: 0xdffef6, colorEdge: 0x10b981, colorCorona: 0x4de8e0, lightIntensity: 3.6, lightDistance: 220, systemName: 'The Drowned Sun', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: dsCanon, viewDistance: 96, viewOffset: [0.35, 0.30, 0.89], description: 'Emerald-gold star submerged in layered FBM ionized nebula veils.', facts: ['(26400, -2200, -25200)'], tags: ['nebula', 'drowned sun', 'imaginary'] }));
       const dsVeilGeo = track(new THREE.PlaneGeometry(140, 140));
       const dsVeilMats = [], dsVeils = [];
       for (let i = 0; i < 3; i++) {
@@ -26586,7 +26603,7 @@
         bathyal.update(frame); silt.update(frame);
       });
 
-      const wcCanon = [-14200, 2200, 9600], wcGroup = makeSector('the-wandering-choir-sector', 'The Wandering Choir', ...wcCanon, 'imaginary');
+      const wcCanon = [-27200, 2600, 18600], wcGroup = makeSector('the-wandering-choir-sector', 'The Wandering Choir', ...wcCanon, 'imaginary', 22000);
       const wcLight = new THREE.PointLight(0x4de8e0, 2.0, 140); wcLight.position.set(0, 35, 30); wcGroup.add(wcLight); lights.register(wcLight, 500, wcCanon);
       const choirPlanets = [];
       for (let i = 0; i < 5; i++) {
@@ -26596,10 +26613,10 @@
         aur.rotation.x = Math.PI * 0.45; aur.position.y = (2.2 + (i % 3) * 0.75) * 0.75; aur.raycast = () => {};
         p.group.add(aur); wcGroup.add(p.group); wcGroup.userData.pendingBodies.push(p); choirPlanets.push(p);
       }
-      registry.register({ id: 'the-wandering-choir', name: 'The Wandering Choir', type: 'Rogue Planet Convoy', category: 'Planets', system: 'Interstellar Drift', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: wcGroup, viewDistance: 86, viewOffset: [0.38, 0.35, 0.86], description: 'Five co-moving rogue worlds drifting through interstellar night crowned by electric auroras.', facts: ['(-14200, 2200, 9600)'], tags: ['rogue planet', 'wandering choir', 'imaginary'] });
+      registry.register({ id: 'the-wandering-choir', name: 'The Wandering Choir', type: 'Rogue Planet Convoy', category: 'Planets', system: 'Interstellar Drift', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: wcGroup, viewDistance: 86, viewOffset: [0.38, 0.35, 0.86], description: 'Five co-moving rogue worlds drifting through interstellar night crowned by electric auroras.', facts: ['(-27200, 2600, 18600)'], tags: ['rogue planet', 'wandering choir', 'imaginary'] });
       updatables.push((frame) => { if (wcGroup.visible) for (const p of choirPlanets) p.update(frame); });
 
-      const pnGroup = makeSector('the-pelagic-nursery-sector', 'The Pelagic Nursery', 16800, -1100, 12400, 'imaginary', 28000);
+      const pnGroup = makeSector('the-pelagic-nursery-sector', 'The Pelagic Nursery', 29800, -1800, 24400, 'imaginary', 22000);
       for (let i = 0; i < 3; i++) {
         const h = 76 - i * 14, pil = new THREE.Mesh(track(new THREE.CylinderGeometry(5 + i, 14 - i * 2, h, 20, 6, true)), track(new THREE.MeshBasicMaterial({ color: [0x0d9488, 0x9333ea, 0xe8b95a][i], transparent: true, opacity: 0.24, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })));
         pil.position.set((i - 1) * 28, (i - 1) * 6, (i % 2 === 0 ? 1 : -1) * 14); pil.rotation.z = (i - 1) * 0.22; pil.raycast = () => {}; pnGroup.add(pil);
@@ -26609,16 +26626,16 @@
       for (let i = 0; i < 1400; i++) { pnPos[i * 3] = (Math.random() - 0.5) * 120; pnPos[i * 3 + 1] = (Math.random() - 0.5) * 95; pnPos[i * 3 + 2] = (Math.random() - 0.5) * 110; const c = pnPal[Math.floor(Math.random() * pnPal.length)]; pnCol[i * 3] = c.r; pnCol[i * 3 + 1] = c.g; pnCol[i * 3 + 2] = c.b; }
       const pnPts = new THREE.Points(track(new THREE.BufferGeometry()).setAttribute('position', new THREE.BufferAttribute(pnPos, 3)).setAttribute('color', new THREE.BufferAttribute(pnCol, 3)), track(new THREE.PointsMaterial({ size: 2.8, map: factories.glowDotTex, vertexColors: true, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false })));
       pnPts.raycast = () => {}; pnGroup.add(pnPts);
-      registry.register({ id: 'the-pelagic-nursery', name: 'The Pelagic Nursery', type: 'Star-Forming Pillar Nebula', category: 'Nebulae', system: 'Carina-Orion Arm', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: pnGroup, viewDistance: 135, viewOffset: [0.18, 0.14, 0.97], description: 'Sculpted cosmic dust pillars cradling embedded protostars and young OB stars.', facts: ['(16800, -1100, 12400)'], tags: ['nebula', 'pelagic nursery', 'imaginary'] });
+      registry.register({ id: 'the-pelagic-nursery', name: 'The Pelagic Nursery', type: 'Star-Forming Pillar Nebula', category: 'Nebulae', system: 'Carina-Orion Arm', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: pnGroup, viewDistance: 135, viewOffset: [0.18, 0.14, 0.97], description: 'Sculpted cosmic dust pillars cradling embedded protostars and young OB stars.', facts: ['(29800, -1800, 24400)'], tags: ['nebula', 'pelagic nursery', 'imaginary'] });
       updatables.push((frame) => { if (pnGroup.visible && !frame.paused) pnPts.rotation.y += frame.dt * 0.015; });
 
-      const ioGroup = makeSector('the-impossible-orbit-sector', 'The Impossible Orbit', -11800, -1400, -16200, 'imaginary');
+      const ioGroup = makeSector('the-impossible-orbit-sector', 'The Impossible Orbit', -24800, -1900, -24200, 'imaginary', 22000);
       const fig8Stars = [0x4de8e0, 0xfbbf24, 0xc084fc].map((c) => { const m = new THREE.Mesh(track(new THREE.SphereGeometry(2.8, 22, 16)), track(new THREE.MeshBasicMaterial({ color: c }))); ioGroup.add(m); return m; });
       const figPts = []; for (let k = 0; k <= 160; k++) { const t = (k / 160) * Math.PI * 2; figPts.push(new THREE.Vector3(34 * Math.sin(t), 0, 26 * Math.sin(2 * t) * 0.68)); }
       const figLine = new THREE.LineLoop(track(new THREE.BufferGeometry().setFromPoints(figPts)), track(new THREE.LineBasicMaterial({ color: 0x4de8e0, transparent: true, opacity: 0.25 }))); figLine.raycast = () => {}; ioGroup.add(figLine);
       const rosettePlanet = factories.createPlanet({ id: 'rosette-world', name: 'Pendulum', type: 'terrestrial', radius: 1.65, seed: 3333 });
       ioGroup.userData.pendingBodies.push(rosettePlanet); ioGroup.add(rosettePlanet.group);
-      registry.register({ id: 'the-impossible-orbit', name: 'The Impossible Orbit', type: 'Choreographed Three-Body System', category: 'Other discoveries', system: 'Outer Halo', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: ioGroup, viewDistance: 88, viewOffset: [0.25, 0.65, 0.72], description: 'Three dwarf suns executing a planar figure-eight choreography with a polar-weaving world.', facts: ['(-11800, -1400, -16200)'], tags: ['three body', 'impossible orbit', 'imaginary'] });
+      registry.register({ id: 'the-impossible-orbit', name: 'The Impossible Orbit', type: 'Choreographed Three-Body System', category: 'Other discoveries', system: 'Outer Halo', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: ioGroup, viewDistance: 88, viewOffset: [0.25, 0.65, 0.72], description: 'Three dwarf suns executing a planar figure-eight choreography with a polar-weaving world.', facts: ['(-24800, -1900, -24200)'], tags: ['three body', 'impossible orbit', 'imaginary'] });
       updatables.push((frame) => {
         if (!ioGroup.visible) return;
         const bt = frame.simDays * 0.08;
@@ -26653,9 +26670,9 @@
       registry.register({ id: 'the-silent-observatory', name: 'The Silent Observatory', type: 'Abandoned Intergalactic Array', category: 'Megastructures', system: 'Intergalactic Void', galaxy: 'Local Group Void', credibility: 'Fictional', layer: 'imaginary', object: soGroup, viewDistance: 105, viewOffset: [0.45, 0.35, 0.82], description: 'Abandoned gravitational-optical interferometer array of 240 baseline receiver nodes aligned toward Messier 87.', facts: ['(-48000, 9500, 62000) · 240 radial interferometric receiver nodes'], tags: ['megastructure', 'observatory', 'imaginary'] });
       updatables.push((frame) => { if (!soGroup.visible || frame.paused) return; for (let i = 0; i < soRings.length; i++) { soRings[i].rotation.x += frame.dt * (0.08 + i * 0.04); soRings[i].rotation.y += frame.dt * (0.11 - i * 0.03); } soBeams.rotation.z += frame.dt * 0.04; soNodes.rotation.z += frame.dt * 0.04; soCore.rotation.y -= frame.dt * 0.12; });
 
-      // Pendulum Court (-16400, 2600, 4200) [IMAGINARY: Hierarchical Triple Star + Wide World]
-      const pcCanon = [-16400, 2600, 4200];
-      const pcGroup = makeSector('the-pendulum-court-sector', 'The Pendulum Court', ...pcCanon, 'imaginary', 26000);
+      // Pendulum Court (-29400, 2900, 14200) [IMAGINARY: Hierarchical Triple Star + Wide World]
+      const pcCanon = [-29400, 2900, 14200];
+      const pcGroup = makeSector('the-pendulum-court-sector', 'The Pendulum Court', ...pcCanon, 'imaginary', 22000);
       const pcInnerPivot = new THREE.Group(); pcGroup.add(pcInnerPivot);
       const pcA = factories.createStar({ id: 'court-primary', name: 'Court Primary', displayType: 'F8V Inner Primary', position: [0, 0, 0], radius: 4.5, colorCore: 0xfff6db, colorEdge: 0xe8b95a, colorCorona: 0xffd27a, lightIntensity: 3.0, lightDistance: 240, systemName: 'The Pendulum Court', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: pcCanon, skipRegister: true });
       const pcB = factories.createStar({ id: 'court-companion', name: 'Court Companion', displayType: 'K2V Inner Companion', position: [0, 0, 0], radius: 3.1, colorCore: 0xffd89b, colorEdge: 0xe87a24, colorCorona: 0xff9f40, systemName: 'The Pendulum Court', credibility: 'Fictional', layer: 'imaginary', sectorCanonical: pcCanon, skipRegister: true });
@@ -26665,7 +26682,7 @@
       pcGroup.userData.pendingBodies.push(lwBody); pcGroup.add(lwBody.group);
       pcGroup.add(factories.createOrbitLine({ a: 84, e: 0.04, i: 0.05, omega: 0, lan: 0, period: 210 }, 0x4de8e0, 0.25, 96));
       pcGroup.add(factories.createOrbitLine({ a: 125, e: 0.02, i: 0.02, omega: 0, lan: 0, period: 560 }, 0xe8b95a, 0.22, 96));
-      registry.register({ id: 'the-pendulum-court', name: 'The Pendulum Court', type: 'Hierarchical Triple Star System', category: 'Stars', system: 'The Pendulum Court', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: pcGroup, viewDistance: 130, viewOffset: [0.30, 0.62, 0.72], description: 'Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.', facts: ['(-16400, 2600, 4200) · Inner binary + outer tertiary + wide ringed giant'], tags: ['triple star', 'pendulum court', 'imaginary'] });
+      registry.register({ id: 'the-pendulum-court', name: 'The Pendulum Court', type: 'Hierarchical Triple Star System', category: 'Stars', system: 'The Pendulum Court', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', object: pcGroup, viewDistance: 130, viewOffset: [0.30, 0.62, 0.72], description: 'Hierarchical triple star system: a close mass-weighted binary locked in wide counter-orbit with a blue tertiary and wide ringed world The Long Witness.', facts: ['(-29400, 2900, 14200) · Inner binary + outer tertiary + wide ringed giant'], tags: ['triple star', 'pendulum court', 'imaginary'] });
       registry.register({ id: 'the-long-witness', name: 'The Long Witness', type: 'Outer Circumtriple Ringed World', category: 'Planets', system: 'The Pendulum Court', galaxy: 'Milky Way', credibility: 'Fictional', layer: 'imaginary', localOffset: [125, 0, 0], object: lwBody.group, viewDistance: 14, description: 'Ringed giant planet circling outside all three suns of The Pendulum Court.', facts: ['Circumtriple orbit outside 3 stars'], tags: ['planet', 'rings', 'pendulum court', 'imaginary'] });
       // ===============================================================
       // PARALLEL-EARTH IMAGINARY VARIANTS (Phase 4)
@@ -26757,8 +26774,8 @@
       }
 
       // ---- The Lantern Reef ----
-      const lanternPos = [16400, 1600, -11200];
-      const lanternGroup = makeSector('lantern-reef', 'The Lantern Reef', ...lanternPos, 'imaginary', 12000);
+      const lanternPos = [30400, 2600, -24200];
+      const lanternGroup = makeSector('lantern-reef', 'The Lantern Reef', ...lanternPos, 'imaginary', 18000);
       for (let i = 0; i < 5; i++) {
         const m = new THREE.Mesh(
           track(new THREE.ConeGeometry(18, 120, 12, 1, true)),
@@ -26769,7 +26786,7 @@
         lanternGroup.add(m);
       }
       for (let i = 0; i < 5; i++) {
-        factories.createStar({
+        lanternGroup.add(factories.createStar({
           id: 'reef-protostar-' + i,
           name: 'Kindling ' + (i + 1),
           displayType: 'Protostar',
@@ -26787,7 +26804,7 @@
           description: 'Fictional protostar; infrared-bright, still contracting.',
           facts: ['Fictional protostar; infrared-bright, still contracting'],
           tags: ['star', 'protostar', 'lantern-reef', 'imaginary']
-        });
+        }));
       }
       const nurseryCount = 1200;
       const nurseryPos = new Float32Array(nurseryCount * 3);
@@ -26822,8 +26839,8 @@
       });
 
       // ---- The Pendulum Court ----
-      const courtPos = [-18600, 2200, 8400];
-      const courtGroup = makeSector('pendulum-court', 'The Pendulum Court', ...courtPos, 'imaginary', 12000);
+      const courtPos = [-31600, 2800, 16400];
+      const courtGroup = makeSector('pendulum-court', 'The Pendulum Court', ...courtPos, 'imaginary', 18000);
       const inner = new THREE.Group();
       courtGroup.add(inner);
       const cA = factories.createStar({
@@ -26936,8 +26953,8 @@
       });
 
       // ---- The Last Aperture ----
-      const aperturePos = [19500, 3200, -14200];
-      const apertureGroup = makeSector('last-aperture', 'The Last Aperture', ...aperturePos, 'imaginary', 12000);
+      const aperturePos = [29500, 3600, -21200];
+      const apertureGroup = makeSector('last-aperture', 'The Last Aperture', ...aperturePos, 'imaginary', 18000);
       const obsMat = track(new THREE.MeshStandardMaterial({ color: 0x162b3d, emissive: 0x1fa8b8, emissiveIntensity: 0.6, metalness: 0.9, roughness: 0.25 }));
       for (let i = 0; i < 3; i++) {
         const ring = new THREE.Mesh(track(new THREE.TorusGeometry(70 - i * 16, 1.6, 10, 96)), obsMat);
@@ -26978,9 +26995,9 @@
       });
 
       // ---- The Borrowed Star ----
-      const borrowedPos = [-15400, 1800, 9600];
-      const borrowedGroup = makeSector('borrowed-star', 'The Borrowed Star', ...borrowedPos, 'imaginary', 12000);
-      factories.createStar({
+      const borrowedPos = [-26400, 2400, 20600];
+      const borrowedGroup = makeSector('borrowed-star', 'The Borrowed Star', ...borrowedPos, 'imaginary', 18000);
+      borrowedGroup.add(factories.createStar({
         id: 'lens-foreground',
         name: 'Foreground Lens',
         displayType: 'Star',
@@ -26995,10 +27012,11 @@
         credibility: 'Theoretical',
         layer: 'imaginary',
         sectorCanonical: borrowedPos,
+        skipRegister: true,
         description: 'Foreground mass for microlensing demonstration.',
         facts: ['Theoretical visualization'],
         tags: ['star', 'lensing', 'borrowed-star', 'imaginary']
-      });
+      }));
       const einMat = track(new THREE.ShaderMaterial({
         transparent: true,
         depthWrite: false,
@@ -27181,7 +27199,7 @@
       }
 
       // 7. Mirror Cosmos Aperture (imaginary)
-      const mirror = makeSectorGroup('mirror-cosmos-window', 'Mirror Cosmos Aperture (Universe-B)', 14000, 4200, -14000, 'imaginary', 16000);
+      const mirror = makeSectorGroup('mirror-cosmos-window', 'Mirror Cosmos Aperture (Universe-B)', 26000, 5200, -26000, 'imaginary', 16000);
       const mirrorRing = new THREE.Mesh(track(new THREE.TorusGeometry(110, 3.2, 18, 96)), track(new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })));
       const mirrorRim = new THREE.Mesh(track(new THREE.TorusGeometry(114, 1.4, 12, 96)), track(new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })));
       const mirrorLensMat = track(new THREE.ShaderMaterial({
@@ -29219,14 +29237,14 @@ if (habitableEl) habitableEl.addEventListener('change', (e) => { habitableOnly =
       }
 
       const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2(); let downX = 0, downY = 0;
-      function isChainVisible(obj) { let c = obj; while (c) { if (!c.visible) return false; c = c.parent; } return true; }
+      function isChainVisible(obj) { let c = obj, last = null; while (c) { if (!c.visible) return false; last = c; c = c.parent; } return last === scene; }
       const canvas = renderer.domElement;
       const onPointerDown = (e) => { downX = e.clientX; downY = e.clientY; };
       const onPointerUp = (e) => {
         if (document.pointerLockElement === canvas || Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1; pointer.y = -(e.clientY / window.innerHeight) * 2 + 1;
         raycaster.setFromCamera(pointer, camera);
-        const entries = registry.getAll(), roots = entries.filter((item) => item.object && isChainVisible(item.object)).map((item) => item.object);
+        const entries = registry.getAll(), roots = entries.filter((item) => item.object && universe.isLayerActive(item.layer) && isChainVisible(item.object)).map((item) => item.object);
         const hits = raycaster.intersectObjects(roots, true);
         if (hits.length > 0) {
           let obj = hits[0].object;
@@ -29414,7 +29432,7 @@ if (habitableEl) habitableEl.addEventListener('change', (e) => { habitableOnly =
         });
       }
 
-      function isHierarchyVisible(obj) { let c = obj; while (c) { if (!c.visible) return false; c = c.parent; } return true; }
+      function isHierarchyVisible(obj) { let c = obj, last = null; while (c) { if (!c.visible) return false; last = c; c = c.parent; } return last === scene; }
       const targetWorldPos = new THREE.Vector3(), flareWorldPos = new THREE.Vector3(); let pulseTime = 0;
 
       return {
@@ -29423,7 +29441,7 @@ if (habitableEl) habitableEl.addEventListener('change', (e) => { habitableOnly =
           pulseTime += frame.dt;
           for (const f of flareSprites) {
             const entry = registry.get(f.id);
-            if (!entry || !entry.object || !isHierarchyVisible(entry.object)) { f.sprite.visible = false; continue; }
+            if (!entry || !entry.object || (ctx.universe && !ctx.universe.isLayerActive(entry.layer)) || !isHierarchyVisible(entry.object)) { f.sprite.visible = false; continue; }
             entry.object.getWorldPosition(flareWorldPos);
             const d = camera.position.distanceTo(flareWorldPos);
             if (d < 45 || d > 8000) { f.sprite.visible = false; continue; }
@@ -29433,7 +29451,7 @@ if (habitableEl) habitableEl.addEventListener('change', (e) => { habitableOnly =
             f.sprite.material.opacity = qualityMode === 'performance' ? 0.2 : 0.35;
           }
 
-          if (selectedTarget && selectedTarget.object && isHierarchyVisible(selectedTarget.object)) {
+          if (selectedTarget && selectedTarget.object && (!ctx.universe || ctx.universe.isLayerActive(selectedTarget.layer)) && isHierarchyVisible(selectedTarget.object)) {
             selectedTarget.object.getWorldPosition(targetWorldPos);
             if (camera.position.distanceTo(targetWorldPos) < 140000) {
               reticleMesh.visible = true; reticleMesh.position.copy(targetWorldPos); reticleMesh.lookAt(camera.position);
