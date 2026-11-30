@@ -3619,7 +3619,8 @@
     },
     {
       "facts": [
-        "(-1300, 300, 500)"
+        "(-31000, 3200, 22000) · General-relativistic traversable wormhole topology",
+        "Throat radius ~8 u · Outer funnel aperture ~28 u"
       ],
       "tags": [
         "wormhole",
@@ -3646,7 +3647,8 @@
     },
     {
       "facts": [
-        "(2200, 300, -900)"
+        "(34000, 4100, -24000) · Maximum extension of Schwarzschild spacetime",
+        "Emits continuous relativistic outflow shells"
       ],
       "tags": [
         "white hole",
@@ -3668,7 +3670,8 @@
     },
     {
       "facts": [
-        "(32000, 4200, 16500)"
+        "(32000, 4200, 16500) · Tidal disruption radius R_t ≈ R_* (M_BH / M_*)^(1/3)",
+        "Bound stellar debris forms a luminous accretion flare ribbon"
       ],
       "tags": [
         "black hole",
@@ -3695,7 +3698,8 @@
     },
     {
       "facts": [
-        "(-800, 250, -1100)"
+        "(-22500, 2800, -18500) · Deep-void SMBH horizon & plasma disk",
+        "Doppler-beamed relativistic accretion flow"
       ],
       "tags": [
         "black hole",
@@ -3722,7 +3726,8 @@
     },
     {
       "facts": [
-        "(850, 120, -700)"
+        "(18400, -1200, 14800) · Rapidly spinning pulsar beacon",
+        "Bipolar magnetic synchrotron beams"
       ],
       "tags": [
         "pulsar",
@@ -3748,7 +3753,7 @@
     },
     {
       "facts": [
-        "(1600, 0, 800)"
+        "(-16800, 1400, 11400) · 420 orbital resonant spire collectors"
       ],
       "tags": [
         "dyson",
@@ -3776,7 +3781,7 @@
     },
     {
       "facts": [
-        "(-600, -200, -1600)"
+        "(-17600, -1200, -13800) · Starless rogue ice planet with moonlets"
       ],
       "tags": [
         "rogue planet",
@@ -3962,7 +3967,36 @@
         0.97
       ],
       "experimental": true,
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 250
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 135
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 182
+        }
+      ]
     },
     {
       "facts": [
@@ -4008,14 +4042,34 @@
       "system": "Intergalactic Void",
       "galaxy": "Local Group Void",
       "credibility": "Fictional",
-      "viewDistance": 115,
+      "viewDistance": 105,
       "viewOffset": [
         0.45,
         0.35,
         0.82
       ],
       "experimental": true,
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Interferometer Core",
+          "offset": [
+            0.35,
+            0.25,
+            0.9
+          ],
+          "dist": 38
+        },
+        {
+          "label": "Full Array Aperture",
+          "offset": [
+            0.45,
+            0.35,
+            0.82
+          ],
+          "dist": 105
+        }
+      ]
     },
     {
       "facts": [
@@ -4036,7 +4090,7 @@
       "system": "Local Group",
       "galaxy": "Milky Way",
       "credibility": "Established",
-      "viewDistance": 62000,
+      "viewDistance": 24000,
       "viewOffset": [
         0.35,
         0.68,
@@ -4044,31 +4098,40 @@
       ],
       "views": [
         {
-          "label": "TOP-DOWN",
+          "label": "Core & Sgr A* Close",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 8500
+        },
+        {
+          "label": "Spiral Arm Dive",
+          "offset": [
+            0.45,
+            0.52,
+            0.72
+          ],
+          "dist": 24000
+        },
+        {
+          "label": "Top-Down Disk",
           "offset": [
             0.1,
             0.96,
             0.25
           ],
-          "dist": 64000
+          "dist": 52000
         },
         {
-          "label": "EDGE-ON",
+          "label": "Edge-On Profile",
           "offset": [
             0.95,
             0.06,
             0.3
           ],
-          "dist": 56000
-        },
-        {
-          "label": "ORION OBLIQUE",
-          "offset": [
-            0.35,
-            0.68,
-            0.64
-          ],
-          "dist": 62000
+          "dist": 46000
         }
       ],
       "physical": {
@@ -4109,31 +4172,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 9000
+          "dist": 5600
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 20000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 22000
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 4400
+          "dist": 27000
         }
       ]
     },
@@ -4165,7 +4228,36 @@
       "physical": {
         "distanceLy": 163000
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 770
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 2200
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 2970
+        }
+      ]
     },
     {
       "facts": [
@@ -4198,31 +4290,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 6300
+          "dist": 3920
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 14000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 15400
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 3080
+          "dist": 18900
         }
       ]
     },
@@ -4245,7 +4337,7 @@
       "system": "Local Group",
       "galaxy": "Andromeda (M31)",
       "credibility": "Established",
-      "viewDistance": 68000,
+      "viewDistance": 44000,
       "viewOffset": [
         0.28,
         0.34,
@@ -4253,31 +4345,31 @@
       ],
       "views": [
         {
-          "label": "TILTED (77°)",
+          "label": "Close Core & Arms",
+          "offset": [
+            0.28,
+            0.42,
+            0.86
+          ],
+          "dist": 18000
+        },
+        {
+          "label": "Tilted 77° Classic",
           "offset": [
             0.28,
             0.34,
             0.9
           ],
-          "dist": 68000
+          "dist": 44000
         },
         {
-          "label": "FACE-ON",
+          "label": "Face-On Spiral",
           "offset": [
             0.18,
             0.96,
             0.22
           ],
-          "dist": 72000
-        },
-        {
-          "label": "DUST EDGE",
-          "offset": [
-            0.92,
-            0.1,
-            0.38
-          ],
-          "dist": 60000
+          "dist": 56000
         }
       ],
       "physical": {
@@ -4316,31 +4408,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 2880
+          "dist": 1792
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 6400
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 7040
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 1408
+          "dist": 8640
         }
       ]
     },
@@ -4375,31 +4467,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 2790
+          "dist": 1736
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 6200
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 6820
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 1364
+          "dist": 8370
         }
       ]
     },
@@ -4434,31 +4526,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 3600
+          "dist": 2240
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 8000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 8800
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 1760
+          "dist": 10800
         }
       ]
     },
@@ -4481,7 +4573,7 @@
       "system": "Local Group",
       "galaxy": "Triangulum (M33)",
       "credibility": "Established",
-      "viewDistance": 34000,
+      "viewDistance": 26000,
       "viewOffset": [
         0.18,
         0.78,
@@ -4489,22 +4581,31 @@
       ],
       "views": [
         {
-          "label": "FACE-ON",
+          "label": "Near Spiral Close",
+          "offset": [
+            0.22,
+            0.72,
+            0.66
+          ],
+          "dist": 12000
+        },
+        {
+          "label": "Face-On View",
           "offset": [
             0.18,
             0.82,
             0.54
           ],
-          "dist": 34000
+          "dist": 26000
         },
         {
-          "label": "LOW ANGLE",
+          "label": "Low Oblique",
           "offset": [
             0.75,
             0.24,
             0.61
           ],
-          "dist": 32000
+          "dist": 28000
         }
       ],
       "physical": {
@@ -4541,7 +4642,36 @@
       "physical": {
         "distanceMly": 2.73
       },
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 560
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 1600
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 2160
+        }
+      ]
     },
     {
       "facts": [
@@ -4563,7 +4693,7 @@
       "system": "Centaurus Group",
       "galaxy": "Centaurus A",
       "credibility": "Established",
-      "viewDistance": 44000,
+      "viewDistance": 32000,
       "viewOffset": [
         0.35,
         0.16,
@@ -4571,22 +4701,31 @@
       ],
       "views": [
         {
-          "label": "DUST BAND VIEW",
+          "label": "Close Dust Lane & Jets",
+          "offset": [
+            0.35,
+            0.18,
+            0.92
+          ],
+          "dist": 16000
+        },
+        {
+          "label": "Dust Band View",
           "offset": [
             0.35,
             0.16,
             0.92
           ],
-          "dist": 44000
+          "dist": 32000
         },
         {
-          "label": "JET AXIS",
+          "label": "Jet Axis",
           "offset": [
             0.75,
             0.45,
             0.48
           ],
-          "dist": 48000
+          "dist": 36000
         }
       ],
       "physical": {
@@ -4614,7 +4753,7 @@
       "system": "Virgo II",
       "galaxy": "Sombrero (M104)",
       "credibility": "Established",
-      "viewDistance": 46000,
+      "viewDistance": 34000,
       "viewOffset": [
         0.22,
         0.09,
@@ -4622,22 +4761,31 @@
       ],
       "views": [
         {
-          "label": "SOMBRERO EDGE",
+          "label": "Near Dust Ring",
+          "offset": [
+            0.24,
+            0.14,
+            0.96
+          ],
+          "dist": 18000
+        },
+        {
+          "label": "Sombrero Edge",
           "offset": [
             0.22,
             0.09,
             0.97
           ],
-          "dist": 46000
+          "dist": 34000
         },
         {
-          "label": "TOP-DOWN RING",
+          "label": "Top-Down Ring",
           "offset": [
             0.1,
             0.96,
             0.25
           ],
-          "dist": 50000
+          "dist": 38000
         }
       ],
       "physical": {
@@ -4666,7 +4814,7 @@
       "system": "Canes Venatici",
       "galaxy": "Whirlpool (M51)",
       "credibility": "Established",
-      "viewDistance": 46000,
+      "viewDistance": 34000,
       "viewOffset": [
         0.16,
         0.88,
@@ -4674,22 +4822,31 @@
       ],
       "views": [
         {
-          "label": "FACE-ON SPIRAL",
+          "label": "Close Spiral & Bridge",
+          "offset": [
+            0.25,
+            0.78,
+            0.57
+          ],
+          "dist": 16000
+        },
+        {
+          "label": "Face-On Grand Design",
           "offset": [
             0.16,
             0.88,
             0.45
           ],
-          "dist": 46000
+          "dist": 34000
         },
         {
-          "label": "COMPANION BRIDGE",
+          "label": "Companion NGC 5195",
           "offset": [
-            0.68,
-            0.48,
-            0.55
+            0.72,
+            0.45,
+            0.53
           ],
-          "dist": 42000
+          "dist": 28000
         }
       ],
       "physical": {
@@ -4718,7 +4875,7 @@
       "system": "Virgo Cluster",
       "galaxy": "Messier 87",
       "credibility": "Established",
-      "viewDistance": 56000,
+      "viewDistance": 12000,
       "viewOffset": [
         0.62,
         0.28,
@@ -4726,31 +4883,31 @@
       ],
       "views": [
         {
-          "label": "HALO & JET",
-          "offset": [
-            0.62,
-            0.28,
-            0.73
-          ],
-          "dist": 56000
-        },
-        {
-          "label": "JET SPINE",
-          "offset": [
-            0.28,
-            0.65,
-            0.7
-          ],
-          "dist": 38000
-        },
-        {
-          "label": "M87* CORE",
+          "label": "M87* SMBH Core",
           "offset": [
             0.35,
             0.28,
             0.89
           ],
-          "dist": 155
+          "dist": 140
+        },
+        {
+          "label": "Close Relativistic Jet",
+          "offset": [
+            0.45,
+            0.35,
+            0.82
+          ],
+          "dist": 12000
+        },
+        {
+          "label": "Halo & Jet Panorama",
+          "offset": [
+            0.62,
+            0.28,
+            0.73
+          ],
+          "dist": 42000
         }
       ],
       "physical": {
@@ -4814,7 +4971,7 @@
       "system": "Serpens Void",
       "galaxy": "Hoag's Object",
       "credibility": "Established",
-      "viewDistance": 52000,
+      "viewDistance": 36000,
       "viewOffset": [
         0.15,
         0.82,
@@ -4822,22 +4979,31 @@
       ],
       "views": [
         {
-          "label": "RING FACE-ON",
+          "label": "Close Blue Ring",
+          "offset": [
+            0.2,
+            0.76,
+            0.62
+          ],
+          "dist": 16000
+        },
+        {
+          "label": "Ring Face-On",
           "offset": [
             0.15,
             0.82,
             0.55
           ],
-          "dist": 52000
+          "dist": 36000
         },
         {
-          "label": "OBLIQUE RING",
+          "label": "Oblique Ring",
           "offset": [
             0.62,
             0.35,
             0.7
           ],
-          "dist": 48000
+          "dist": 38000
         }
       ],
       "physical": {
@@ -4865,7 +5031,7 @@
       "system": "Intergalactic Void",
       "galaxy": "Fractured Pair",
       "credibility": "Fictional",
-      "viewDistance": 52000,
+      "viewDistance": 26000,
       "viewOffset": [
         0.35,
         0.58,
@@ -4875,31 +5041,31 @@
       "seeThrough": true,
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 23400
+          "dist": 7280
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 26000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 57200
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 11440
+          "dist": 35100
         }
       ]
     },
@@ -4929,8 +5095,8 @@
       ],
       "description": "Gravitational microlensing visualization: a compact foreground mass deflects a background star into sheared luminous Einstein arcs.",
       "facts": [
-        "(15200, 1850, -5600) · General-relativistic microlensing concept",
-        "Background source amplification peaks at alignment"
+        "(15200, 1850, -5600) · General-relativistic microlensing θ_E = sqrt(4GM / c²D)",
+        "Background source amplification peaks at exact alignment"
       ],
       "tags": [
         "microlensing",
@@ -5066,7 +5232,36 @@
         "imaginary"
       ],
       "experimental": true,
-      "seeThrough": true
+      "seeThrough": true,
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 250
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 340
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 459
+        }
+      ]
     },
     {
       "id": "last-aperture",
@@ -12031,7 +12226,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 12000,
+      "viewDistance": 4500,
       "description": "Closest massive star-forming H II region to Earth (~1,344 light-years), visible to the naked eye as the middle \"star\" in Orion's Sword and illuminated by the young Trapezium OB cluster.",
       "facts": [
         "Distance: ~1,344 light-years (412 pc) · Diameter: ~24 light-years",
@@ -12045,6 +12240,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
@@ -12056,7 +12280,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 12000,
+      "viewDistance": 4500,
       "description": "Young open star cluster and emission nebula in Serpens (~5,700 light-years away), famous for the towering \"Pillars of Creation\" imaged by Hubble and JWST.",
       "facts": [
         "Distance: ~5,700 light-years · Constellation: Serpens (Messier 16 / NGC 6611)",
@@ -12070,6 +12294,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-16/"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
@@ -12081,7 +12334,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 12000,
+      "viewDistance": 4500,
       "description": "Expanding supernova remnant in Taurus (~6,500 light-years away) from the guest star SN 1054 CE, powered by a central 30-Hz spinning neutron star.",
       "facts": [
         "Distance: ~6,500 light-years · Constellation: Taurus (Messier 1 / NGC 1952)",
@@ -12095,6 +12348,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-1/"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
@@ -12106,7 +12388,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 12000,
+      "viewDistance": 4500,
       "description": "Archetypal glowing planetary nebula in Lyra (~2,570 light-years away), formed by a dying Sun-like star shedding its ionized outer envelope around a hot white dwarf.",
       "facts": [
         "Distance: ~2,570 light-years · Constellation: Lyra (Messier 57 / NGC 6720)",
@@ -12120,6 +12402,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
@@ -12131,7 +12442,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 12000,
+      "viewDistance": 4500,
       "description": "One of the closest bright planetary nebulae to Earth (~655 light-years away in Aquarius), exhibiting thousands of cometary knots sculpted by stellar winds.",
       "facts": [
         "Distance: ~655 light-years · Constellation: Aquarius (NGC 7293 / Caldwell 63)",
@@ -12145,6 +12456,35 @@
       "seeThrough": true,
       "sources": [
         "https://science.nasa.gov/asset/hubble/the-helix-nebula-ngc-7293/"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
@@ -12204,7 +12544,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 46000,
+      "viewDistance": 26000,
       "description": "Grand-design face-on spiral galaxy in Ursa Major (~21 million light-years away), spanning ~170,000 light-years with prominent H II star-forming regions.",
       "facts": [
         "Distance: ~21 million light-years · Constellation: Ursa Major (Messier 101)",
@@ -12221,31 +12561,31 @@
       ],
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 20700
+          "dist": 7280
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 26000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 50600
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 10120
+          "dist": 35100
         }
       ]
     },
@@ -12258,7 +12598,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 46000,
+      "viewDistance": 26000,
       "description": "Grand-design spiral galaxy in Ursa Major (~11.8 million light-years away), gravitationally interacting with its starburst neighbor M82.",
       "facts": [
         "Distance: ~11.8 million light-years · Constellation: Ursa Major (Messier 81 / NGC 3031)",
@@ -12275,31 +12615,31 @@
       ],
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 20700
+          "dist": 7280
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 26000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 50600
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 10120
+          "dist": 35100
         }
       ]
     },
@@ -12312,7 +12652,7 @@
       "galaxy": "Milky Way",
       "credibility": "Established",
       "layer": "real",
-      "viewDistance": 46000,
+      "viewDistance": 26000,
       "description": "Edge-on starburst galaxy in Ursa Major (~12 million light-years away), experiencing intense star formation and galactic superwinds triggered by tidal interaction with M81.",
       "facts": [
         "Distance: ~12 million light-years · Constellation: Ursa Major (Messier 82 / NGC 3034)",
@@ -12329,31 +12669,31 @@
       ],
       "views": [
         {
-          "label": "Near Rim View",
+          "label": "Core Close-Up",
           "offset": [
-            0.55,
-            0.32,
-            0.77
+            0.28,
+            0.24,
+            0.93
           ],
-          "dist": 20700
+          "dist": 7280
+        },
+        {
+          "label": "Near Spiral View",
+          "offset": [
+            0.45,
+            0.38,
+            0.81
+          ],
+          "dist": 26000
         },
         {
           "label": "Top-Down Disk",
           "offset": [
-            0.05,
+            0.1,
             0.96,
-            0.28
+            0.25
           ],
-          "dist": 50600
-        },
-        {
-          "label": "Core Approach",
-          "offset": [
-            0.35,
-            0.18,
-            0.92
-          ],
-          "dist": 10120
+          "dist": 35100
         }
       ]
     },
@@ -12546,7 +12886,7 @@
         12000,
         -52000
       ],
-      "viewDistance": 2400,
+      "viewDistance": 1500,
       "seeThrough": true,
       "physical": {
         "distanceLy": 250000000,
@@ -12568,6 +12908,26 @@
         "cosmology",
         "real",
         "see-through"
+      ],
+      "views": [
+        {
+          "label": "Close Filament Flow",
+          "offset": [
+            0.4,
+            0.35,
+            0.85
+          ],
+          "dist": 650
+        },
+        {
+          "label": "Supercluster Basin",
+          "offset": [
+            0.3,
+            0.65,
+            0.7
+          ],
+          "dist": 1500
+        }
       ]
     },
     {
@@ -12584,7 +12944,7 @@
         -8000,
         -76000
       ],
-      "viewDistance": 2800,
+      "viewDistance": 1850,
       "seeThrough": true,
       "physical": {
         "distanceLy": 700000000,
@@ -12604,6 +12964,26 @@
         "cosmology",
         "real",
         "see-through"
+      ],
+      "views": [
+        {
+          "label": "Void Interior",
+          "offset": [
+            0.35,
+            0.3,
+            0.88
+          ],
+          "dist": 550
+        },
+        {
+          "label": "Void Boundary Shell",
+          "offset": [
+            0.4,
+            0.4,
+            0.82
+          ],
+          "dist": 1850
+        }
       ]
     },
     {
@@ -12640,6 +13020,26 @@
         "black hole",
         "smbh",
         "real"
+      ],
+      "views": [
+        {
+          "label": "Event Horizon Close",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 165
+        },
+        {
+          "label": "Relativistic Jet & Disk",
+          "offset": [
+            0.42,
+            0.32,
+            0.85
+          ],
+          "dist": 420
+        }
       ]
     },
     {
@@ -12656,7 +13056,7 @@
         22000,
         -68000
       ],
-      "viewDistance": 1200,
+      "viewDistance": 880,
       "physical": {
         "distanceLy": 32000000000,
         "redshift": 10.6
@@ -12678,31 +13078,22 @@
       ],
       "views": [
         {
-          "label": "Near Rim View",
-          "offset": [
-            0.55,
-            0.32,
-            0.77
-          ],
-          "dist": 540
-        },
-        {
-          "label": "Top-Down Disk",
-          "offset": [
-            0.05,
-            0.96,
-            0.28
-          ],
-          "dist": 1320
-        },
-        {
-          "label": "Core Approach",
+          "label": "Young Core Close-Up",
           "offset": [
             0.35,
-            0.18,
-            0.92
+            0.3,
+            0.88
           ],
-          "dist": 264
+          "dist": 320
+        },
+        {
+          "label": "Proto-Galaxy View",
+          "offset": [
+            0.35,
+            0.45,
+            0.82
+          ],
+          "dist": 880
         }
       ]
     },
@@ -12720,7 +13111,7 @@
         -14000,
         42000
       ],
-      "viewDistance": 1600,
+      "viewDistance": 1250,
       "seeThrough": true,
       "physical": {
         "distanceLy": 3700000000
@@ -12740,6 +13131,26 @@
         "chandra",
         "real",
         "see-through"
+      ],
+      "views": [
+        {
+          "label": "Shocked Plasma Core",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 550
+        },
+        {
+          "label": "Dark-Matter Halos",
+          "offset": [
+            0.2,
+            0.35,
+            0.91
+          ],
+          "dist": 1250
+        }
       ]
     },
     {
@@ -12927,6 +13338,35 @@
         "waves",
         "imaginary",
         "see-through"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 250
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 640
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 864
+        }
       ]
     },
     {
@@ -13409,7 +13849,7 @@
         -1800,
         14200
       ],
-      "viewDistance": 11500,
+      "viewDistance": 4500,
       "viewOffset": [
         0.35,
         0.35,
@@ -13436,6 +13876,35 @@
         "jwst",
         "hubble",
         "real"
+      ],
+      "views": [
+        {
+          "label": "Core Immersion",
+          "offset": [
+            0.25,
+            0.22,
+            0.94
+          ],
+          "dist": 1575
+        },
+        {
+          "label": "Full Nebula Cloud",
+          "offset": [
+            0.35,
+            0.35,
+            0.87
+          ],
+          "dist": 4500
+        },
+        {
+          "label": "Edge Rim View",
+          "offset": [
+            0.85,
+            0.18,
+            0.49
+          ],
+          "dist": 6075
+        }
       ]
     },
     {
